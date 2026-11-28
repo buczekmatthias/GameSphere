@@ -59,8 +59,8 @@ jobs:
       - name: Generate Application Key
         run: php artisan key:generate
 
-      - name: Publish Ziggy Configuration
-        run: php artisan ziggy:generate
+      - name: Publish Wayfinder Configuration
+        run: php artisan wayfinder:generate
 
       - name: Build Assets
         run: npm run build

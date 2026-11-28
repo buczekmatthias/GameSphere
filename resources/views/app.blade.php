@@ -30,11 +30,12 @@
             }
         </style>
 
-        @routes()
-        @vite(['resources/js/app.ts'])
-        @inertiaHead
+        @vite(['resources/css/app.css', 'resources/js/app.ts'])
+        <x-inertia::head>
+            <title>{{ config('app.name') }}</title>
+        </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
-        @inertia
+        <x-inertia::app />
     </body>
 </html>
