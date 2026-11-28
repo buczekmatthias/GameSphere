@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import { home } from '@/routes';
 import { Link } from '@inertiajs/vue3';
 
 defineProps<{
@@ -13,7 +14,7 @@ defineProps<{
         <div class="w-full max-w-sm">
             <div class="flex flex-col gap-8">
                 <div class="flex flex-col items-center gap-4">
-                    <Link :href="route('home')" class="duration-200 hover:-translate-y-1">
+                    <Link :href="home()" class="duration-200 hover:-translate-y-1">
                         <AppLogoIcon :size="64" />
                     </Link>
                     <div class="space-y-2 text-center">

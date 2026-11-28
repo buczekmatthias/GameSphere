@@ -22,7 +22,7 @@ dataset('admin routes', [
     'comments.index' => ['GET', 'admin.comments.index', []],
     'dashboard' => ['GET','admin.dashboard', []],
     'discussions.index' => ['GET', 'admin.discussions.index', []],
-    'join.requests.index' => ['GET', 'admin.game.creator.join', []],
+    'join.requests.index' => ['GET', 'admin.games.creator.join.index', []],
     'games.index' => ['GET', 'admin.games.index', []],
     'genres.index' => ['GET', 'admin.genres.index', []],
     'genres.store' => ['POST', 'admin.genres.store', []],

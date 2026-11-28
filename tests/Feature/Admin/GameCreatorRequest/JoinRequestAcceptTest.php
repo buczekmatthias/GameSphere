@@ -4,12 +4,12 @@ use App\Enum\UserRole;
 use App\Models\GameCreatorRequest;
 use App\Models\User;
 
-test('admin.game.creator.join.accept will update role of user to game creator and redirect', function () {
+test('admin.games.creator.join.accept will update role of user to game creator and redirect', function () {
     $request = GameCreatorRequest::factory()->create();
 
     $this
         ->actingAs(User::factory()->create(['role' => UserRole::ADMIN]))
-        ->patch(route("admin.game.creator.join.accept", ['user' => $request->user]))
+        ->patch(route("admin.games.creator.join.accept", ['user' => $request->user]))
         ->assertRedirect();
 
     $this->assertDatabaseHas('users', [
@@ -18,9 +18,9 @@ test('admin.game.creator.join.accept will update role of user to game creator an
     ]);
 });
 
-test('admin.game.creator.join.accept returns 404 for missing entry', function () {
+test('admin.games.creator.join.accept returns 404 for missing entry', function () {
     $this
         ->actingAs(User::factory()->create(['role' => UserRole::ADMIN]))
-        ->patch(route("admin.game.creator.join.accept", ['user' => 'inexistent-user']))
+        ->patch(route("admin.games.creator.join.accept", ['user' => 'inexistent-user']))
         ->assertNotFound();
 });

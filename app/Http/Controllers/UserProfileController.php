@@ -17,7 +17,7 @@ class UserProfileController extends Controller
             'tabs' => array_map(
                 fn (UserProfileTab $t) => [
                     'name'  => $t->value,
-                    'route' => route('user.profile', ['user' => $user, 'tab' => $t]),
+                    'route' => route('users.profile', ['user' => $user, 'tab' => $t]),
                 ],
                 UserProfileTab::cases()
             ),

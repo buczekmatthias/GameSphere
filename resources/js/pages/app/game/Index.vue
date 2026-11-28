@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
+import games from '@/routes/games';
 import { BreadcrumbItem, Game as GameType, Pagination, Ziggy } from '@/types';
 import { Deferred, Head, router } from '@inertiajs/vue3';
 import { computed, ComputedRef, ref } from 'vue';
@@ -28,7 +29,7 @@ export interface ZiggyWithGamesQuery extends Ziggy {
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: route('games.index'),
+        href: games.index(),
     },
 ];
 
@@ -58,7 +59,7 @@ const searchEntries = () => {
             .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {}),
     };
 
-    router.get(route(ziggy.value.current), data, { only: reloadOnly });
+    router.reload({ only: reloadOnly, data });
 };
 
 const reloadOnly = ['games', 'ziggy'];

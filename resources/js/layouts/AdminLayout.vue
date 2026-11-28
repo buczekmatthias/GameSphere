@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/app/AppHeaderLayout.vue';
+import admin from '@/routes/admin';
 import type { BreadcrumbItemType } from '@/types';
 
 interface Props {
@@ -16,7 +17,7 @@ withDefaults(defineProps<Props>(), {
         :breadcrumbs="[
             {
                 title: 'Dashboard',
-                href: route('admin.dashboard'),
+                href: admin.dashboard(),
             },
             ...breadcrumbs,
         ]"

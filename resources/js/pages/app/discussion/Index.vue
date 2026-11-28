@@ -49,6 +49,7 @@ const searchForm = useForm({
                     <Skeleton v-for="i in 10" :key="i" class="h-24 w-full" />
                 </template>
 
+                <!-- TODO -->
                 <form
                     @submit.prevent="searchForm.get(route(ziggy.current), { only: ['discussions', 'ziggy'] })"
                     class="grid grid-cols-[1fr_auto] gap-2"

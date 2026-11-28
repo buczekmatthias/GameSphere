@@ -16,6 +16,7 @@ import UserMenuContent from '@/components/UserMenuContent.vue';
 import { getInitials } from '@/composables/useInitials';
 import { getAdminNavigationElements } from '@/composables/useNavigation';
 import { useCurrentUser } from '@/composables/useUser';
+import { home } from '@/routes';
 import type { BreadcrumbItem, NavItem, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
 import { Menu } from 'lucide-vue-next';
@@ -79,7 +80,7 @@ const mainNavItems: NavItem[] = getAdminNavigationElements();
                     </Sheet>
                 </div>
 
-                <Link :href="route('home')" class="flex items-center gap-x-2" as="button">
+                <Link :href="home()" class="flex items-center gap-x-2" as="button">
                     <AppLogo />
                 </Link>
 

@@ -11,6 +11,8 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { TableCell, TableRow } from '@/components/ui/table';
+import admin from '@/routes/admin';
+import users from '@/routes/users';
 import type { User as UserType } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { Check, Ellipsis, User, X } from 'lucide-vue-next';
@@ -50,14 +52,14 @@ const reloadOnly: string[] = ['requests'];
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem as-child>
-                                <Link :href="route('user.profile', { user: request.user.username })" as="button" class="w-full cursor-pointer">
+                                <Link :href="users.profile({ user: request.user.username })" as="button" class="w-full cursor-pointer">
                                     <User class="size-4" />
                                     View user profile
                                 </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem as-child>
                                 <Link
-                                    :href="route('admin.game.creator.join.accept', { user: request.user.username })"
+                                    :href="admin.games.creator.join.accept({ user: request.user.username })"
                                     as="button"
                                     method="post"
                                     class="w-full cursor-pointer"
@@ -68,7 +70,7 @@ const reloadOnly: string[] = ['requests'];
                             </DropdownMenuItem>
                             <DropdownMenuItem as-child>
                                 <Link
-                                    :href="route('admin.game.creator.join.reject', { user: request.user.username })"
+                                    :href="admin.games.creator.join.reject({ user: request.user.username })"
                                     as="button"
                                     method="post"
                                     class="w-full cursor-pointer"

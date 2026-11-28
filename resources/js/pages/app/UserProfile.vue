@@ -11,6 +11,8 @@ import { userCanInteract } from '@/composables/useCanInteract';
 import { useInitials } from '@/composables/useInitials';
 import { useCurrentUser } from '@/composables/useUser';
 import AppLayout from '@/layouts/AppLayout.vue';
+import settings from '@/routes/settings';
+import users from '@/routes/users';
 import type { BreadcrumbItem, Discussion, DiscussionComment, Game, Genre, Pagination, Review, User } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { CheckCircle, Settings } from 'lucide-vue-next';
@@ -34,15 +36,15 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Users',
-        href: route('users.index'),
+        href: users.index(),
     },
     {
         title: props.user.username,
-        href: route('user.profile', { user: props.user.username }),
+        href: users.profile({ user: props.user.username }),
     },
     {
         title: capitalize(props.activeTab.replace('_', ' ')),
-        href: route('user.profile', { user: props.user.username, tab: props.activeTab }),
+        href: users.profile({ user: props.user.username, tab: props.activeTab }),
     },
 ];
 
@@ -68,7 +70,7 @@ const { getInitials } = useInitials();
                 <div class="flex flex-col gap-3 lg:col-start-3 lg:row-end-1">
                     <ReportModal :contentId="user.username" contentType="user" show-icon :show-text="false" />
                     <Button variant="outline" as-child v-if="useCurrentUser().value?.username === user.username">
-                        <Link :href="route('settings.profile.edit')" as="button">
+                        <Link :href="settings.profile.edit()" as="button">
                             <Settings class="size-4" />
                         </Link>
                     </Button>

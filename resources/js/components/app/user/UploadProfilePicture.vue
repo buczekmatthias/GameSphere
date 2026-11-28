@@ -4,6 +4,7 @@ import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import settings from '@/routes/settings';
 import { User } from '@/types';
 import { Link, useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -19,7 +20,7 @@ const updateProfilePictureForm = useForm({
 });
 
 const submitProfilePictureUpdateForm = () => {
-    updateProfilePictureForm.post(route('settings.profile.update.picture'), {
+    updateProfilePictureForm.submit(settings.profile.update.picture(), {
         preserveScroll: true,
         onSuccess: () => {
             updateProfilePictureForm.reset();
@@ -63,13 +64,9 @@ const submitProfilePictureUpdateForm = () => {
                 </Transition>
 
                 <Link
-                    :href="
-                        route('settings.profile.update.picture', {
-                            delete_pfp: true,
-                        })
-                    "
+                    :href="settings.profile.update.picture.remove()"
                     preserve-scroll
-                    method="post"
+                    method="patch"
                     as="button"
                     class="ml-auto text-sm text-red-700 dark:text-red-500"
                     v-if="user.avatar"

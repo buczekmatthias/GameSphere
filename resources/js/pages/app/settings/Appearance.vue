@@ -7,6 +7,7 @@ import { type BreadcrumbItem } from '@/types';
 
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import settings from '@/routes/settings';
 
 const breadcrumbItems: BreadcrumbItem[] = [
     {
@@ -15,7 +16,7 @@ const breadcrumbItems: BreadcrumbItem[] = [
     },
     {
         title: 'Appearance settings',
-        href: route('settings.appearance'),
+        href: settings.appearance(),
     },
 ];
 </script>

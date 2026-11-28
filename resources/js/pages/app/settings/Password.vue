@@ -9,6 +9,7 @@ import HeadingSmall from '@/components/HeadingSmall.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import settings from '@/routes/settings';
 import { type BreadcrumbItem } from '@/types';
 
 const breadcrumbItems: BreadcrumbItem[] = [
@@ -18,7 +19,7 @@ const breadcrumbItems: BreadcrumbItem[] = [
     },
     {
         title: 'Password settings',
-        href: route('settings.password.edit'),
+        href: settings.password.edit(),
     },
 ];
 
@@ -32,7 +33,7 @@ const form = useForm({
 });
 
 const updatePassword = () => {
-    form.put(route('settings.password.update'), {
+    form.submit(settings.password.update(), {
         preserveScroll: true,
         onSuccess: () => form.reset(),
         onError: (errors: any) => {

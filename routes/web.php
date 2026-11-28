@@ -16,12 +16,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/{type?}', HomepageController::class)->whereIn('type', array_column(HomepageSortingType::cases(), 'value'))->name('home');
 
-Route::get('/u/{user:username}/{tab?}', UserProfileController::class)->name('user.profile');
+Route::get('/u/{user:username}/{tab?}', UserProfileController::class)->name('users.profile');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/my-reports', UserReportsController::class)->name('user.reports');
+    Route::get('/my-reports', UserReportsController::class)->name('users.reports');
 
-    Route::post('/become-game-creator', GameCreatorRequestController::class)->middleware('non.game.creator')->name('game.creator.join');
+    Route::post('/become-game-creator', GameCreatorRequestController::class)->middleware('non.game.creator')->name('games.creator.join');
 
     Route::post('/reports', StoreReportController::class)->name('reports.store');
 

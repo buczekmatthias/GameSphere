@@ -5,6 +5,7 @@ import TextLink from '@/components/TextLink.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import security from '@/routes/security';
 import { Head, useForm } from '@inertiajs/vue3';
 
 defineProps<{
@@ -16,7 +17,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('security.password.email'));
+    form.submit(security.password.email());
 };
 </script>
 
@@ -43,7 +44,7 @@ const submit = () => {
 
             <div class="text-muted-foreground space-x-1 text-center text-sm">
                 <span>Or, return to</span>
-                <TextLink :href="route('security.login')">log in</TextLink>
+                <TextLink :href="security.login()">log in</TextLink>
             </div>
         </div>
     </AuthLayout>

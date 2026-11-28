@@ -1,31 +1,23 @@
 import { Constants } from '@/constants';
+import { RouteDefinition } from '@/wayfinder';
 import type { PageProps } from '@inertiajs/core';
 import type { LucideIcon } from 'lucide-vue-next';
-import type { Config } from 'ziggy-js';
 
 export interface BreadcrumbItem {
     title: string;
-    href: string;
+    href: RouteDefinition;
 }
 
 export interface NavItem {
     title: string;
-    href: string;
+    href: RouteDefinition;
     icon?: LucideIcon;
     isActive?: boolean;
     group?: string;
 }
 
-export interface Ziggy {
-    current: string;
-    ziggy: Config;
-    location: string;
-    query: object;
-}
-
 export interface SharedData extends PageProps {
     auth: Auth;
-    ziggy: Ziggy;
     sidebarOpen: boolean;
     can_user: {
         interact: boolean;

@@ -7,6 +7,8 @@ import MainContainer from '@/components/app/MainContainer.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import Heading from '@/components/Heading.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
+import discussions from '@/routes/discussions';
+import genres from '@/routes/genres';
 import type { BreadcrumbItem, Discussion as DiscussionType, Game as GameType, Genre, Pagination } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Gamepad2, MessageCircle, Plus, Star } from 'lucide-vue-next';
@@ -25,11 +27,11 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Genres',
-        href: route('genres.index'),
+        href: genres.index(),
     },
     {
         title: props.genre.shortName,
-        href: route('genres.show', { genre: props.genre.name }),
+        href: genres.show({ genre: props.genre.name }),
     },
 ];
 </script>
@@ -42,7 +44,7 @@ const breadcrumbs: BreadcrumbItem[] = [
             <div class="flex items-center justify-between gap-3">
                 <Heading :title="genre.name" :description="`${genre.games.meta.total} game(s) | ${genre.discussions.meta.total} discussion(s)`" />
                 <CanInteract>
-                    <Link :href="route('genres.favorite', { genre: genre.slug })" method="post" :only="['genre']">
+                    <Link :href="genres.favorite({ genre: genre.slug })" method="post" :only="['genre']">
                         <Star class="size-6" :class="genre.is_user_favorite ? 'text-amber-300' : 'text-slate-200'" />
                     </Link>
                 </CanInteract>
@@ -65,7 +67,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                     <MessageCircle class="mt-1 size-7" />
                     <p class="mr-auto text-2xl font-semibold">Discussions</p>
                     <CanInteract>
-                        <Link :href="route('discussions.create', { type: 'genre', slug: genre.slug })">
+                        <Link :href="discussions.create({ type: 'genre', slug: genre.slug })">
                             <FormActionTap>
                                 <Plus class="size-4" />
                                 Create discussion

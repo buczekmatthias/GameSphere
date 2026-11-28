@@ -18,6 +18,8 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { TableCell, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import admin from '@/routes/admin';
+import usersRoutes from '@/routes/users';
 import type { Pagination, User } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { ChevronDown, ChevronUp, Ellipsis, Eye, Trash } from 'lucide-vue-next';
@@ -75,7 +77,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                 />
 
                 <Button as-child class="max-md:mt-4">
-                    <Link :href="route('admin.game.creator.join')">View requests</Link>
+                    <Link :href="admin.games.creator.join()">View requests</Link>
                 </Button>
             </div>
             <Separator />
@@ -110,7 +112,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('user.profile', { user: user.username })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="usersRoutes.profile({ user: user.username })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View profile
                                         </Link>
@@ -118,7 +120,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                     <template v-if="canCurrentUserManageUser(user)">
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.users.destroy', { user: user.username })"
+                                                :href="admin.users.destroy({ user: user.username })"
                                                 as="button"
                                                 method="delete"
                                                 class="w-full cursor-pointer"
@@ -130,7 +132,8 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                         </DropdownMenuItem>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.users.destroy', { user: user.username, with_relations: true })"
+                                                :href="admin.users.destroy({ user: user.username })"
+                                                :data="{ with_relations: true }"
                                                 as="button"
                                                 method="delete"
                                                 class="w-full cursor-pointer"
@@ -143,7 +146,8 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                         <DropdownMenuSeparator v-if="getRolesAbove(user.role).length > 0" />
                                         <DropdownMenuItem as-child v-for="role in getRolesAbove(user.role)" :key="role">
                                             <Link
-                                                :href="route('admin.users.role', { user: user.username, role: role })"
+                                                :href="admin.users.role({ user: user.username })"
+                                                :data="{ role: role }"
                                                 as="button"
                                                 method="patch"
                                                 class="w-full cursor-pointer"
@@ -156,7 +160,8 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                         <DropdownMenuSeparator v-if="getRolesBelow(user.role).length > 0" />
                                         <DropdownMenuItem as-child v-for="role in getRolesBelow(user.role)" :key="role">
                                             <Link
-                                                :href="route('admin.users.role', { user: user.username, role: role })"
+                                                :href="admin.users.role({ user: user.username })"
+                                                :data="{ role: role }"
                                                 as="button"
                                                 method="patch"
                                                 class="w-full cursor-pointer"

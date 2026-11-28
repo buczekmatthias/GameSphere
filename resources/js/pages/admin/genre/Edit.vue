@@ -7,6 +7,7 @@ import InputError from '@/components/InputError.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import admin from '@/routes/admin';
 import type { Genre } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 
@@ -24,8 +25,8 @@ const updateForm = useForm({
 
     <AdminLayout>
         <MainContainer class="flex flex-col gap-4">
-            <GoBackLink :href="route('admin.genres.index')" />
-            <form @submit.prevent="updateForm.patch(route('admin.genres.update', { genre: genre.slug }))" class="flex flex-col gap-4">
+            <GoBackLink :href="admin.genres.index()" />
+            <form @submit.prevent="updateForm.submit(admin.genres.update({ genre: genre.slug }))" class="flex flex-col gap-4">
                 <p class="text-4xl">Edit genre</p>
                 <p class="text-foreground/60 text-sm">#{{ genre.slug }}</p>
                 <FormBox>

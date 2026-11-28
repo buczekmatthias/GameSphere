@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { transformDate } from '@/composables/useTransformDatePicker';
 import { ZiggyWithGamesQuery } from '@/pages/app/game/Index.vue';
+import games from '@/routes/games';
 import { Deferred } from '@inertiajs/vue3';
 import { DateValue, parseDate } from '@internationalized/date';
 import { useMediaQuery } from '@vueuse/core';
@@ -113,7 +114,7 @@ watch(
                     <FormActionTap @click="data.genre = ''" v-if="data.genre">Remove</FormActionTap>
                 </div>
             </Deferred>
-            <TextLink class="self-start" :href="route(ziggy.current)" v-if="Object.keys(ziggy.query).length > 0">Remove all filters</TextLink>
+            <TextLink class="self-start" :href="games.index()" v-if="Object.keys(ziggy.query).length > 0">Remove all filters</TextLink>
         </PopoverContent>
     </Popover>
 </template>

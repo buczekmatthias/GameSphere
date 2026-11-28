@@ -11,6 +11,7 @@ import GoBackLink from '@/components/app/GoBackLink.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import { constants } from '@/constants';
 import AppLayout from '@/layouts/AppLayout.vue';
+import games from '@/routes/games';
 import { BreadcrumbItem, Game, Genre, User } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 
@@ -23,11 +24,11 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Game',
-        href: route('games.index'),
+        href: games.index(),
     },
     {
         title: props.game.title,
-        href: route('games.show', { game: props.game.slug }),
+        href: games.show({ game: props.game.slug }),
     },
     {
         title: 'Edit',
@@ -64,7 +65,7 @@ const submitForm = (): void => {
         form.transform((data) => ({
             ...data,
             released_at: data.released_at.toString(),
-        })).post(route('games.update', { game: props.game.slug }));
+        })).submit(games.update({ game: props.game.slug }));
     }
 };
 </script>
@@ -74,7 +75,7 @@ const submitForm = (): void => {
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
-            <GoBackLink :href="route('games.show', { game: props.game.slug })" />
+            <GoBackLink :href="games.show({ game: props.game.slug })" />
 
             <GameTitle :error="form.errors.title" v-model="form.title" />
 

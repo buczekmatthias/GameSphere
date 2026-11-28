@@ -11,7 +11,7 @@ Route::middleware('auth')->name('settings.')->group(function () {
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('settings/profile/update-avatar', [ProfileController::class, 'updateAvatar'])->name('profile.update.picture');
-    Route::post('settings/profile/remove-avatar', [ProfileController::class, 'removeAvatar'])->name('profile.update.picture.remove');
+    Route::patch('settings/profile/remove-avatar', [ProfileController::class, 'removeAvatar'])->name('profile.update.picture.remove');
     Route::delete('settings/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('settings/password', [PasswordController::class, 'edit'])->name('password.edit');

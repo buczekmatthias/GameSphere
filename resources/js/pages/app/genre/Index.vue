@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
+import genresRoutes from '@/routes/genres';
 import type { BreadcrumbItem, Genre as GenreType, Pagination, Ziggy } from '@/types';
 import { Deferred, Head, useForm } from '@inertiajs/vue3';
 import { ComputedRef } from 'vue';
@@ -24,7 +25,7 @@ defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Genres',
-        href: route('genres.index'),
+        href: genresRoutes.index(),
     },
 ];
 
@@ -49,6 +50,7 @@ const searchForm = useForm({
                     <Skeleton v-for="i in 15" :key="i" class="h-24 w-full" />
                 </template>
 
+                <!-- TODO -->
                 <form @submit.prevent="searchForm.get(route(ziggy.current), { only: ['genres', 'ziggy'] })" class="grid grid-cols-[1fr_auto] gap-2">
                     <Input v-model="searchForm.name" placeholder="Search by name..." />
                     <Button>Search</Button>

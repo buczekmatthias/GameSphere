@@ -4,12 +4,12 @@ use App\Enum\UserRole;
 use App\Models\GameCreatorRequest;
 use App\Models\User;
 
-test('admin.game.creator.join.reject will remove request and redirect', function () {
+test('admin.games.creator.join.reject will remove request and redirect', function () {
     $request = GameCreatorRequest::factory()->create();
 
     $this
         ->actingAs(User::factory()->create(['role' => UserRole::ADMIN]))
-        ->patch(route("admin.game.creator.join.reject", ['user' => $request->user]))
+        ->patch(route("admin.games.creator.join.reject", ['user' => $request->user]))
         ->assertRedirect();
 
     $this->assertDatabaseMissing('users', [
@@ -20,9 +20,9 @@ test('admin.game.creator.join.reject will remove request and redirect', function
     $this->assertDatabaseCount('game_creator_requests', 0);
 });
 
-test('admin.game.creator.join.reject returns 404 for missing entry', function () {
+test('admin.games.creator.join.reject returns 404 for missing entry', function () {
     $this
         ->actingAs(User::factory()->create(['role' => UserRole::ADMIN]))
-        ->patch(route("admin.game.creator.join.reject", ['user' => 'inexistent-user']))
+        ->patch(route("admin.games.creator.join.reject", ['user' => 'inexistent-user']))
         ->assertNotFound();
 });

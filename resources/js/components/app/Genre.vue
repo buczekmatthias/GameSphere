@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TextLink from '@/components/TextLink.vue';
 import { Card } from '@/components/ui/card';
+import genres from '@/routes/genres';
 import { Genre } from '@/types';
 import { Gamepad2, MessageCircle, Star } from 'lucide-vue-next';
 
@@ -26,6 +27,6 @@ defineProps<{
                 <p>Favorite</p>
             </div>
         </div>
-        <TextLink :href="route('genres.show', { genre: genre.slug })" class="self-start">View genre</TextLink>
+        <TextLink :href="genres.show({ genre: genre.slug })" class="self-start">View genre</TextLink>
     </Card>
 </template>

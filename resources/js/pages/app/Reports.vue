@@ -5,6 +5,7 @@ import Heading from '@/components/Heading.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import AppLayout from '@/layouts/AppLayout.vue';
+import users from '@/routes/users';
 import type { BreadcrumbItem, Pagination, Report } from '@/types';
 import { Head } from '@inertiajs/vue3';
 import { capitalize } from 'vue';
@@ -12,7 +13,7 @@ import { capitalize } from 'vue';
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'My reports',
-        href: route('user.reports'),
+        href: users.reports(),
     },
 ];
 

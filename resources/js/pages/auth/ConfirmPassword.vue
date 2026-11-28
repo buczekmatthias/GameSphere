@@ -4,6 +4,7 @@ import InputError from '@/components/InputError.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import security from '@/routes/security';
 import { Head, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
@@ -11,7 +12,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('security.password.confirm'), {
+    form.submit(security.password.confirm(), {
         onFinish: () => {
             form.reset();
         },

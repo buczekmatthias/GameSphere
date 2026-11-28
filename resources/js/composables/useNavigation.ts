@@ -1,5 +1,11 @@
 import { userCanAddGame, userHasSpecialPermissions } from '@/composables/useCanInteract';
 import { useCurrentUser } from '@/composables/useUser';
+import { home } from '@/routes';
+import admin from '@/routes/admin';
+import discussions from '@/routes/discussions';
+import games from '@/routes/games';
+import genres from '@/routes/genres';
+import users from '@/routes/users';
 import { NavItem } from '@/types';
 import {
     Blocks,
@@ -23,35 +29,35 @@ export function getNavigationElements(): { [key: string]: NavItem[] } {
         app: [
             {
                 title: 'Home',
-                href: route('home'),
+                href: home(),
                 icon: Home,
             },
         ],
         games: [
             {
                 title: 'List of games',
-                href: route('games.index'),
+                href: games.index(),
                 icon: Gamepad2,
             },
         ],
         discussions: [
             {
                 title: 'List of discussions',
-                href: route('discussions.index'),
+                href: discussions.index(),
                 icon: Rss,
             },
         ],
         genres: [
             {
                 title: 'List of genres',
-                href: route('genres.index'),
+                href: genres.index(),
                 icon: Blocks,
             },
         ],
         users: [
             {
                 title: 'List of users',
-                href: route('users.index'),
+                href: users.index(),
                 icon: UserIcon,
             },
         ],
@@ -61,14 +67,14 @@ export function getNavigationElements(): { [key: string]: NavItem[] } {
         if (currentUser.value.role !== 'guest') {
             items['app'].push({
                 title: 'My reports',
-                href: route('user.reports'),
+                href: users.reports(),
                 icon: MessageCircleWarning,
             });
         }
         if (userHasSpecialPermissions()) {
             items['app'].push({
                 title: 'Dashboard',
-                href: route('admin.dashboard'),
+                href: admin.dashboard(),
                 icon: LayoutDashboard,
             });
         }
@@ -76,7 +82,7 @@ export function getNavigationElements(): { [key: string]: NavItem[] } {
         if (userCanAddGame()) {
             items['games'].push({
                 title: 'Add new game',
-                href: route('games.create'),
+                href: games.create(),
                 icon: Plus,
             });
         }
@@ -89,48 +95,48 @@ export function getAdminNavigationElements(): NavItem[] {
     return [
         {
             title: 'Dashboard',
-            href: route('admin.dashboard'),
+            href: admin.dashboard(),
             icon: ChartNoAxesCombined,
         },
         {
             title: 'Games',
-            href: route('admin.games.index'),
+            href: admin.games.index(),
             icon: Gamepad2,
             group: 'admin.games',
         },
         {
             title: 'Reviews',
-            href: route('admin.reviews.index'),
+            href: admin.reviews.index(),
             icon: Star,
             group: 'admin.reviews',
         },
         {
             title: 'Discussions',
-            href: route('admin.discussions.index'),
+            href: admin.discussions.index(),
             icon: Rss,
             group: 'admin.discussions',
         },
         {
             title: 'Comments',
-            href: route('admin.comments.index'),
+            href: admin.comments.index(),
             icon: MessageCircle,
             group: 'admin.comments',
         },
         {
             title: 'Genres',
-            href: route('admin.genres.index'),
+            href: admin.genres.index(),
             icon: Blocks,
             group: 'admin.genres',
         },
         {
             title: 'Users',
-            href: route('admin.users.index'),
+            href: admin.users.index(),
             icon: UserIcon,
             group: 'admin.users',
         },
         {
             title: 'Reports',
-            href: route('admin.reports.index'),
+            href: admin.reports.index(),
             icon: MessageCircleWarning,
             group: 'admin.reports',
         },

@@ -11,6 +11,8 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import admin from '@/routes/admin';
+import users from '@/routes/users';
 import type { Report } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { Ban, CircleX, Ellipsis, Eye } from 'lucide-vue-next';
@@ -25,7 +27,7 @@ defineProps<{
     <div class="dark:bg-card col-span-full border dark:border-none">
         <div class="border-b-card-foreground/20 flex items-center justify-between gap-4 border-b border-solid px-3 py-4">
             <p class="text-xl">Active reports</p>
-            <Link :href="route('admin.reports.index')" v-if="active_reports.length > 0">
+            <Link :href="admin.reports.index()" v-if="active_reports.length > 0">
                 <FormActionTap>View all</FormActionTap>
             </Link>
         </div>
@@ -46,7 +48,7 @@ defineProps<{
                         <TableCell>{{ report.slug }}</TableCell>
                         <TableCell>{{ report.reason }}</TableCell>
                         <TableCell>
-                            <TextLink :href="route('user.profile', { user: report.user.username })">{{ report.user.name }}</TextLink>
+                            <TextLink :href="users.profile({ user: report.user.username })">{{ report.user.name }}</TextLink>
                         </TableCell>
                         <TableCell>{{ capitalize(report.reportable_type) }}</TableCell>
                         <TableCell>{{ report.created_at }}</TableCell>
@@ -69,7 +71,8 @@ defineProps<{
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="route('admin.reports.update', { report: report.slug, status: 'closed' })"
+                                            :href="admin.reports.update({ report: report.slug })"
+                                            :data="{ status: 'closed' }"
                                             method="patch"
                                             as="button"
                                             class="w-full cursor-pointer"
@@ -80,7 +83,8 @@ defineProps<{
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="route('admin.reports.update', { report: report.slug, status: 'rejected' })"
+                                            :href="admin.reports.update({ report: report.slug })"
+                                            :data="{ status: 'rejected' }"
                                             method="patch"
                                             as="button"
                                             class="w-full cursor-pointer"

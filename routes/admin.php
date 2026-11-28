@@ -23,9 +23,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
     Route::patch('/users/{user}/role', [UserController::class, 'updateRole'])->name('users.role');
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-    Route::get('game-creator-join-requests', [GameCreatorJoinRequestController::class, 'index'])->name('game.creator.join');
-    Route::patch('game-creator-join-requests/{user}/accept', [GameCreatorJoinRequestController::class, 'acceptRequest'])->name('game.creator.join.accept');
-    Route::patch('game-creator-join-requests/{user}/reject', [GameCreatorJoinRequestController::class, 'rejectRequest'])->name('game.creator.join.reject');
+    Route::get('game-creator-join-requests', [GameCreatorJoinRequestController::class, 'index'])->name('games.creator.join.index');
+    Route::patch('game-creator-join-requests/{user}/accept', [GameCreatorJoinRequestController::class, 'acceptRequest'])->name('games.creator.join.accept');
+    Route::patch('game-creator-join-requests/{user}/reject', [GameCreatorJoinRequestController::class, 'rejectRequest'])->name('games.creator.join.reject');
 
     Route::get('/discussions', DiscussionController::class)->name('discussions.index');
 

@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthBase from '@/layouts/AuthLayout.vue';
+import security from '@/routes/security';
 import { Head, useForm } from '@inertiajs/vue3';
 
 defineProps<{
@@ -20,7 +21,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('security.login'), {
+    form.submit(security.login(), {
         onFinish: () => form.reset('password'),
     });
 };
@@ -54,7 +55,7 @@ const submit = () => {
                 <div class="grid gap-2">
                     <div class="flex items-center justify-between">
                         <Label for="password">Password</Label>
-                        <TextLink v-if="canResetPassword" :href="route('security.password.request')" class="text-sm" :tabindex="5">
+                        <TextLink v-if="canResetPassword" :href="security.password.request()" class="text-sm" :tabindex="5">
                             Forgot password?
                         </TextLink>
                     </div>
@@ -82,7 +83,7 @@ const submit = () => {
 
             <div class="text-muted-foreground text-center text-sm">
                 Don't have an account?
-                <TextLink :href="route('security.register')" :tabindex="5">Sign up</TextLink>
+                <TextLink :href="security.register()" :tabindex="5">Sign up</TextLink>
             </div>
         </form>
     </AuthBase>

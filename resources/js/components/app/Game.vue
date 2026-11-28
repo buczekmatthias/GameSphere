@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import LazyAvatar from '@/components/app/LazyAvatar.vue';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import games from '@/routes/games';
 import { Game } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { CircleCheckBig, Coins, Gamepad2, Heart, ListCheck, LucideIcon, Star } from 'lucide-vue-next';
@@ -22,7 +23,7 @@ const formatListName = (name: string): string => capitalize(name).replace('_', '
 </script>
 
 <template>
-    <Link :href="route('games.show', { game: game.slug })" class="group flex flex-col" as="button">
+    <Link :href="games.show({ game: game.slug })" class="group flex flex-col" as="button">
         <div class="relative">
             <LazyAvatar
                 :src="game.thumbnail"

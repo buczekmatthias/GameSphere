@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { RouteDefinition } from '@/wayfinder';
 import { Method } from '@inertiajs/core';
 import { Link } from '@inertiajs/vue3';
 
 interface Props {
-    href: string;
+    href: RouteDefinition<any>;
     tabindex?: number;
     method?: Method;
     as?: string;
@@ -16,7 +17,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <Link
-        :href="href"
+        :href="href.url"
         :tabindex="tabindex"
         :method="method"
         :as="as"

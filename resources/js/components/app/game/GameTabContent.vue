@@ -4,13 +4,14 @@ import ContentWithFallback from '@/components/app/ContentWithFallback.vue';
 import FormActionTap from '@/components/app/FormActionTap.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import { Discussion, Pagination, Review } from '@/types';
+import { RouteDefinition } from '@/wayfinder';
 import { Link } from '@inertiajs/vue3';
 import { Plus } from 'lucide-vue-next';
 import { capitalize } from 'vue';
 
 defineProps<{
     data: 'review' | 'discussion';
-    actionHref: string;
+    actionHref: RouteDefinition<any>;
     pagination?: Pagination & { data: Review[] | Discussion[] };
 }>();
 </script>

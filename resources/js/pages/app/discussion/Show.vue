@@ -7,6 +7,7 @@ import LoginRequired from '@/components/app/LoginRequired.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
+import discussions from '@/routes/discussions';
 import type { BreadcrumbItem, Discussion as DiscussionType } from '@/types';
 import { Head } from '@inertiajs/vue3';
 
@@ -17,11 +18,11 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Discussions',
-        href: route('discussions.index'),
+        href: discussions.index(),
     },
     {
         title: props.discussion.shortTitle,
-        href: route('discussions.show', { discussion: props.discussion.slug }),
+        href: discussions.show({ discussion: props.discussion.slug }),
     },
 ];
 </script>

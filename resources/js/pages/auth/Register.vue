@@ -5,6 +5,7 @@ import TextLink from '@/components/TextLink.vue';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthBase from '@/layouts/AuthLayout.vue';
+import security from '@/routes/security';
 import { Head, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
@@ -16,7 +17,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.post(route('security.register'), {
+    form.submit(security.register(), {
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 };
@@ -79,7 +80,7 @@ const submit = () => {
 
             <div class="text-muted-foreground text-center text-sm">
                 Already have an account?
-                <TextLink :href="route('security.login')" class="underline underline-offset-4" :tabindex="6">Log in</TextLink>
+                <TextLink :href="security.login()" class="underline underline-offset-4" :tabindex="6">Log in</TextLink>
             </div>
         </form>
     </AuthBase>

@@ -9,6 +9,9 @@ import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import AppLayout from '@/layouts/AppLayout.vue';
+import discussions from '@/routes/discussions';
+import games from '@/routes/games';
+import reviews from '@/routes/reviews';
 import type { BreadcrumbItem, Game } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { useMediaQuery } from '@vueuse/core';
@@ -28,11 +31,11 @@ const props = withDefaults(
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: route('games.index'),
+        href: games.index(),
     },
     {
         title: props.game.shortTitle,
-        href: route('games.show', { game: props.game.slug }),
+        href: games.show({ game: props.game.slug }),
     },
 ];
 
@@ -68,7 +71,7 @@ const teleportId = 'tab_switch_teleport';
                                 }"
                                 as-child
                             >
-                                <Link :href="route('games.show', { game: game.slug, tab: name })" preserve-scroll :only="['game', 'tab']" as="button">
+                                <Link :href="games.show({ game: game.slug, tab: name })" preserve-scroll :only="['game', 'tab']" as="button">
                                     <component :is="icon" class="mr-1"></component>
                                     {{ name }}
                                 </Link>
@@ -76,16 +79,11 @@ const teleportId = 'tab_switch_teleport';
                         </div>
                     </Teleport>
                 </ClientOnly>
-                <GameTabContent
-                    v-if="'reviews' in game"
-                    :action-href="route('reviews.create', { game: game.slug })"
-                    data="review"
-                    :pagination="game.reviews"
-                >
+                <GameTabContent v-if="'reviews' in game" :action-href="reviews.create({ game: game.slug })" data="review" :pagination="game.reviews">
                     <Review v-for="review in game.reviews.data" :key="review.slug" :review />
                 </GameTabContent>
                 <GameTabContent
-                    :action-href="route('discussions.create', { type: 'game', slug: game.slug })"
+                    :action-href="discussions.create({ type: 'game', slug: game.slug })"
                     data="discussion"
                     :pagination="game.discussions"
                     v-if="'discussions' in game"

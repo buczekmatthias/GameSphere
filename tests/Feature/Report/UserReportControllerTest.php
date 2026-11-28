@@ -4,13 +4,13 @@ use App\Models\Report;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia;
 
-test('user.reports redirects for guest', function () {
+test('users.reports redirects for guest', function () {
     $this
-        ->get(route("user.reports"))
+        ->get(route("users.reports"))
         ->assertRedirect(route('security.login'));
 });
 
-test('user.reports passes for authenticated users and returns list of content reported by user', function () {
+test('users.reports passes for authenticated users and returns list of content reported by user', function () {
     [$user, $user2, $user3] = User::factory(3)->create();
     Report::factory()->create([
         'user_id' => $user->id,
@@ -23,7 +23,7 @@ test('user.reports passes for authenticated users and returns list of content re
 
     $this
         ->actingAs($user)
-        ->get(route("user.reports"))
+        ->get(route("users.reports"))
         ->assertSuccessful()
         ->assertInertia(
             fn (AssertableInertia $page) => $page
