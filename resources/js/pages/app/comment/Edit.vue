@@ -9,20 +9,13 @@ import InputError from '@/components/InputError.vue';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
-import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
 import comments from '@/routes/comments';
 import discussions from '@/routes/discussions';
-import type { BreadcrumbItem, DiscussionComment, Ziggy } from '@/types';
+import type { BreadcrumbItem, DiscussionComment } from '@/types';
 import { RouteDefinition } from '@/wayfinder';
 import { Head, useForm } from '@inertiajs/vue3';
-import { computed, ComputedRef } from 'vue';
-
-interface ZiggyWithBackLink extends Ziggy {
-    query: {
-        back_to_discussion?: string;
-    };
-}
+import { computed } from 'vue';
 
 const props = defineProps<{
     comment: DiscussionComment;
@@ -47,8 +40,6 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const ziggy: ComputedRef<ZiggyWithBackLink> = useZiggy();
-
 const updateCommentForm = useForm({
     content: props.comment.content,
     media_to_delete: [] as string[],
@@ -59,7 +50,7 @@ const isFormValid = computed(() => updateCommentForm.content.length > 0);
 
 const submitForm = () => {
     if (isFormValid.value) {
-        updateCommentForm.submit(comments.update({ comment: props.comment.slug, ...ziggy.value.query }), {
+        updateCommentForm.submit(comments.update({ comment: props.comment.slug, ...{} }), {
             preserveState: false,
             preserveScroll: true,
         });
@@ -75,7 +66,7 @@ const toggleItem = (filename: string) => {
 };
 
 const getBackLinkHref = (): RouteDefinition<'get'> =>
-    Object.keys(ziggy.value.query).includes('back_to_discussion')
+    Object.keys({}).includes('back_to_discussion')
         ? discussions.show({ discussion: props.comment.discussion.slug })
         : comments.show({ comment: props.comment.slug });
 </script>

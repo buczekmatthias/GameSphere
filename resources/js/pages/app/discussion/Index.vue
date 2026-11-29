@@ -5,17 +5,10 @@ import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, Discussion as DiscussionType, Pagination, Ziggy } from '@/types';
+import discussionsRoutes from '@/routes/discussions';
+import type { BreadcrumbItem, Discussion as DiscussionType, Pagination } from '@/types';
 import { Deferred, Head, useForm } from '@inertiajs/vue3';
-import { ComputedRef } from 'vue';
-
-interface ZiggyWithGamesQuery extends Ziggy {
-    query: {
-        title?: string;
-    };
-}
 
 defineProps<{
     discussions?: Pagination & { data: DiscussionType[] };
@@ -28,10 +21,8 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const ziggy: ComputedRef<ZiggyWithGamesQuery> = useZiggy();
-
 const searchForm = useForm({
-    title: ziggy.value.query.title || '',
+    title: '',
 });
 </script>
 
@@ -49,9 +40,8 @@ const searchForm = useForm({
                     <Skeleton v-for="i in 10" :key="i" class="h-24 w-full" />
                 </template>
 
-                <!-- TODO -->
                 <form
-                    @submit.prevent="searchForm.get(route(ziggy.current), { only: ['discussions', 'ziggy'] })"
+                    @submit.prevent="searchForm.submit(discussionsRoutes.index(), { only: ['discussions'] })"
                     class="grid grid-cols-[1fr_auto] gap-2"
                 >
                     <Input v-model="searchForm.title" placeholder="Search by title..." />

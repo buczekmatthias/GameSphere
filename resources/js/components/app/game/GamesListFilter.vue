@@ -7,7 +7,6 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { transformDate } from '@/composables/useTransformDatePicker';
-import { ZiggyWithGamesQuery } from '@/pages/app/game/Index.vue';
 import games from '@/routes/games';
 import { Deferred } from '@inertiajs/vue3';
 import { DateValue, parseDate } from '@internationalized/date';
@@ -25,15 +24,14 @@ const isMediumLarge = useMediaQuery('(min-width: 848px)');
 
 const emit = defineEmits(['updateSearchConditions']);
 
-const props = defineProps<{
-    ziggy: ZiggyWithGamesQuery;
+defineProps<{
     genres?: string[];
 }>();
 
 const data = ref<FilterData>({
-    released_after: props.ziggy.query.released_after,
-    released_before: props.ziggy.query.released_before,
-    genre: props.ziggy.query.genre || '',
+    // released_after: props.ziggy.query.released_after,
+    // released_before: props.ziggy.query.released_before,
+    // genre: props.ziggy.query.genre || '',
 });
 
 const handleClose = (isOpen: boolean) => {
@@ -114,7 +112,7 @@ watch(
                     <FormActionTap @click="data.genre = ''" v-if="data.genre">Remove</FormActionTap>
                 </div>
             </Deferred>
-            <TextLink class="self-start" :href="games.index()" v-if="Object.keys(ziggy.query).length > 0">Remove all filters</TextLink>
+            <TextLink class="self-start" :href="games.index()" v-if="Object.keys({}).length > 0">Remove all filters</TextLink>
         </PopoverContent>
     </Popover>
 </template>

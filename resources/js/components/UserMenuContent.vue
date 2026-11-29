@@ -3,7 +3,7 @@ import UserInfo from '@/components/UserInfo.vue';
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import security from '@/routes/security';
 import settings from '@/routes/settings';
-import userRoutes from '@/routes/user';
+import users from '@/routes/users';
 import type { User } from '@/types';
 import { Link, router } from '@inertiajs/vue3';
 import { LogIn, LogOut, Settings, UserRoundPlus } from 'lucide-vue-next';
@@ -45,7 +45,7 @@ defineProps<Props>();
     </template>
     <template v-else>
         <DropdownMenuItem :as-child="true">
-            <Link :href="userRoutes.profile({ user: user.username })" class="block w-full cursor-pointer px-1 py-1.5" as="button">
+            <Link :href="users.profile({ user: user.username })" class="block w-full cursor-pointer px-1 py-1.5" as="button">
                 <UserInfo :user="user" :show-username="user.role === 'guest' ? false : true" />
             </Link>
         </DropdownMenuItem>

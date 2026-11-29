@@ -13,12 +13,13 @@ import {
 } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import UserMenuContent from '@/components/UserMenuContent.vue';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
 import { getAdminNavigationElements } from '@/composables/useNavigation';
 import { useCurrentUser } from '@/composables/useUser';
 import { home } from '@/routes';
-import type { BreadcrumbItem, NavItem, SharedData } from '@/types';
-import { Link, usePage } from '@inertiajs/vue3';
+import type { BreadcrumbItem, NavItem } from '@/types';
+import { Link } from '@inertiajs/vue3';
 import { Menu } from 'lucide-vue-next';
 import { computed } from 'vue';
 
@@ -30,14 +31,14 @@ withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
 });
 
-const page = usePage<SharedData>();
 const user = useCurrentUser();
 
-const isCurrentRoute = computed(() => (url: string) => page.props.ziggy.location === url);
+const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 
-const isActiveGroup = computed(() => (group: string) => !page.props.ziggy.current.includes('index') && page.props.ziggy.current.includes(group));
+// TODO
+const isActiveGroup = computed(() => (group: string) => !isCurrentOrParentUrl('index') && isCurrentOrParentUrl(group));
 
-const activeItemStyles = computed(() => (url: string) => (isCurrentRoute.value(url) ? 'text-slate-50 bg-primary/75 pointer-events-none' : ''));
+const activeItemStyles = computed(() => (url: string) => (isCurrentUrl(url) ? 'text-slate-50 bg-primary/75 pointer-events-none' : ''));
 
 const mainNavItems: NavItem[] = getAdminNavigationElements();
 </script>

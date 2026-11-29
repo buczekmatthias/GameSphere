@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useZiggy } from '@/composables/useZiggy';
-import { Pagination, Ziggy } from '@/types';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
+import { Pagination } from '@/types';
 import { Link, router } from '@inertiajs/vue3';
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next';
-import { computed, ComputedRef, ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = withDefaults(
     defineProps<{
@@ -33,7 +33,7 @@ const isNumber = (e: any) => {
     }
 };
 
-const ziggy: ComputedRef<Ziggy> = useZiggy();
+const { currentUrl } = useCurrentUrl();
 
 const currentPage = ref<number>(props.pagination.meta.current_page);
 
@@ -43,7 +43,7 @@ const rangeString = computed(
 );
 
 const changePage = () => {
-    router.reload({ only: props.reloadOnly, data: { ...ziggy.value.query, [props.pageName]: currentPage.value } });
+    router.reload({ only: props.reloadOnly, data: { [props.pageName]: currentUrl.value } });
 };
 </script>
 

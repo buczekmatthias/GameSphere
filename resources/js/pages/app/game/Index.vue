@@ -8,12 +8,11 @@ import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import GameSkeleton from '@/components/fallbacks/GameSkeleton.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
-import games from '@/routes/games';
-import { BreadcrumbItem, Game as GameType, Pagination, Ziggy } from '@/types';
+import gamesRoutes from '@/routes/games';
+import { BreadcrumbItem, Game as GameType, Pagination } from '@/types';
 import { Deferred, Head, router } from '@inertiajs/vue3';
-import { computed, ComputedRef, ref } from 'vue';
+import { ref } from 'vue';
 
 export interface SearchData {
     title?: string;
@@ -22,14 +21,10 @@ export interface SearchData {
     genre?: string;
 }
 
-export interface ZiggyWithGamesQuery extends Ziggy {
-    query: SearchData;
-}
-
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: games.index(),
+        href: gamesRoutes.index(),
     },
 ];
 
@@ -38,13 +33,11 @@ defineProps<{
     genres?: string[];
 }>();
 
-const ziggy: ComputedRef<ZiggyWithGamesQuery> = useZiggy();
-
-const title = ref<string>(ziggy.value.query.title || '');
+const title = ref<string>('');
 const searchConditions = ref<FilterData>({
-    released_after: ziggy.value.query.released_after,
-    released_before: ziggy.value.query.released_before,
-    genre: ziggy.value.query.genre,
+    released_after: '',
+    released_before: '',
+    genre: '',
 });
 
 const searchEntries = () => {
@@ -62,15 +55,15 @@ const searchEntries = () => {
     router.reload({ only: reloadOnly, data });
 };
 
-const reloadOnly = ['games', 'ziggy'];
+const reloadOnly = ['games'];
 
-const isQueried = computed(
-    (): boolean =>
-        ziggy.value.query.title !== undefined ||
-        ziggy.value.query.released_after !== undefined ||
-        ziggy.value.query.released_before !== undefined ||
-        ziggy.value.query.genre !== undefined,
-);
+// const isQueried = computed(
+//     (): boolean =>
+//         ziggy.value.query.title !== undefined ||
+//         ziggy.value.query.released_after !== undefined ||
+//         ziggy.value.query.released_before !== undefined ||
+//         ziggy.value.query.genre !== undefined,
+// );
 </script>
 
 <template>
@@ -80,15 +73,15 @@ const isQueried = computed(
         <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
             <div class="ml:grid-cols-[1fr_auto_auto] grid grid-cols-2 gap-2">
                 <Input type="text" v-model="title" class="max-ml:col-span-full" placeholder="Game title" @keyup.enter="searchEntries" />
-                <GamesListFilter @update-search-conditions="searchConditions = $event" :ziggy :genres />
+                <GamesListFilter @update-search-conditions="searchConditions = $event" :genres />
                 <Button type="submit" @click="searchEntries"> Search </Button>
             </div>
             <Deferred data="games">
                 <template #fallback>
-                    <GameSkeleton :has-queries="isQueried" />
+                    <GameSkeleton />
                 </template>
 
-                <SearchHeaderText :total="games!.meta.total" :query="ziggy.query" v-if="isQueried" />
+                <SearchHeaderText :total="games!.meta.total" :query="{}" />
                 <ContentWithFallback :has-value="games!.data.length > 0">
                     <PaginatedContent container-class="games-grid" :pagination="games!" :reload-only pagination-position="bottom">
                         <Game v-for="game in games!.data" :key="game.title" :game />

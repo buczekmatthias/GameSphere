@@ -51,10 +51,9 @@ Route::prefix('security')->name('security.')->group(function () {
         Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
             ->name('password.confirm');
 
-        Route::post('confirm-password', [ConfirmablePasswordController::class, 'store'])
-            ->name('password.confirm');
-
         Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
             ->name('logout');
     });
 });
+
+Route::post('confirm-password', [ConfirmablePasswordController::class, 'store'])->prefix("security")->middleware('auth');
