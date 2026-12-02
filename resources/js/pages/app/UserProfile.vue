@@ -11,22 +11,16 @@ import { userCanInteract } from '@/composables/useCanInteract';
 import { useInitials } from '@/composables/useInitials';
 import { useCurrentUser } from '@/composables/useUser';
 import AppLayout from '@/layouts/AppLayout.vue';
+import settings from '@/routes/settings';
+import users from '@/routes/users';
 import type { BreadcrumbItem, Discussion, DiscussionComment, Game, Genre, Pagination, Review, User } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { CheckCircle, Settings } from 'lucide-vue-next';
 import { capitalize } from 'vue';
 
-interface UserProfile extends User {
-    created_games: Pagination & { data: Game[] };
-    games: Pagination & { data: Game[] };
-    genres: Pagination & { data: Genre[] };
-    reviews: Pagination & { data: Review[] };
-    discussions: Pagination & { data: Discussion[] };
-    comments: Pagination & { data: DiscussionComment[] };
-}
-
 const props = defineProps<{
-    user: UserProfile;
+    user: User;
+    content: Pagination & { data: Game[] | Genre[] | Review[] | Discussion[] | DiscussionComment[] };
     tabs: TabNavigationItem[];
     activeTab: 'created_games' | 'games' | 'genres' | 'reviews' | 'discussions' | 'comments';
 }>();
@@ -34,15 +28,15 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Users',
-        href: route('users.index'),
+        href: users.index(),
     },
     {
         title: props.user.username,
-        href: route('user.profile', { user: props.user.username }),
+        href: users.profile({ user: props.user.username }),
     },
     {
         title: capitalize(props.activeTab.replace('_', ' ')),
-        href: route('user.profile', { user: props.user.username, tab: props.activeTab }),
+        href: users.profile({ user: props.user.username, tab: props.activeTab }),
     },
 ];
 
@@ -53,7 +47,7 @@ const { getInitials } = useInitials();
     <Head :title="`${user.name}\'s profile | ${capitalize(activeTab)}`" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
+        <MainContainer class="flex flex-col gap-4">
             <div
                 class="grid gap-4"
                 :class="userCanInteract() ? 'ml:grid-cols-[auto_1fr_auto] grid-cols-[1fr_auto]' : 'grid-cols-1 md:grid-cols-[auto_1fr]'"
@@ -68,7 +62,7 @@ const { getInitials } = useInitials();
                 <div class="flex flex-col gap-3 lg:col-start-3 lg:row-end-1">
                     <ReportModal :contentId="user.username" contentType="user" show-icon :show-text="false" />
                     <Button variant="outline" as-child v-if="useCurrentUser().value?.username === user.username">
-                        <Link :href="route('settings.profile.edit')" as="button">
+                        <Link :href="settings.profile.edit()" as="button">
                             <Settings class="size-4" />
                         </Link>
                     </Button>
@@ -78,7 +72,7 @@ const { getInitials } = useInitials();
                         <div>
                             <div class="mb-0.5 flex items-center gap-2">
                                 <p class="text-2xl">{{ user.name }}</p>
-                                <TooltipProvider v-if="user.email_verified_at">
+                                <TooltipProvider v-if="user.is_verified">
                                     <Tooltip>
                                         <TooltipTrigger as-child>
                                             <CheckCircle class="text-primary mt-1 size-4" />
@@ -96,8 +90,8 @@ const { getInitials } = useInitials();
                     <p>Joined {{ user.created_at }}</p>
                 </div>
             </div>
-            <TabNavigation :tabs="tabs" :active-tab :reload-only="['activeTab', 'user']" />
-            <UserProfileTab :type="activeTab" :content="user[activeTab]" />
+            <TabNavigation :tabs="tabs" :active-tab :reload-only="['activeTab', 'content']" />
+            <UserProfileTab :type="activeTab" :content />
         </MainContainer>
     </AppLayout>
 </template>

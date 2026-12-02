@@ -9,17 +9,13 @@ import InputError from '@/components/InputError.vue';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
-import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, DiscussionComment, Ziggy } from '@/types';
+import comments from '@/routes/comments';
+import discussions from '@/routes/discussions';
+import type { BreadcrumbItem, DiscussionComment } from '@/types';
+import { RouteDefinition } from '@/wayfinder';
 import { Head, useForm } from '@inertiajs/vue3';
-import { computed, ComputedRef } from 'vue';
-
-interface ZiggyWithBackLink extends Ziggy {
-    query: {
-        back_to_discussion?: string;
-    };
-}
+import { computed } from 'vue';
 
 const props = defineProps<{
     comment: DiscussionComment;
@@ -28,11 +24,11 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Discussions',
-        href: route('discussions.index'),
+        href: discussions.index(),
     },
     {
         title: props.comment.discussion.title,
-        href: route('discussions.show', { discussion: props.comment.discussion.slug }),
+        href: discussions.show({ discussion: props.comment.discussion.slug }),
     },
     {
         title: 'Comments',
@@ -40,11 +36,9 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: props.comment.slug,
-        href: route('comments.show', { comment: props.comment.slug }),
+        href: comments.show({ comment: props.comment.slug }),
     },
 ];
-
-const ziggy: ComputedRef<ZiggyWithBackLink> = useZiggy();
 
 const updateCommentForm = useForm({
     content: props.comment.content,
@@ -56,7 +50,7 @@ const isFormValid = computed(() => updateCommentForm.content.length > 0);
 
 const submitForm = () => {
     if (isFormValid.value) {
-        updateCommentForm.patch(route('comments.update', { comment: props.comment.slug, ...ziggy.value.query }), {
+        updateCommentForm.submit(comments.update({ comment: props.comment.slug, ...{} }), {
             preserveState: false,
             preserveScroll: true,
         });
@@ -71,10 +65,10 @@ const toggleItem = (filename: string) => {
     }
 };
 
-const getBackLinkHref = (): string =>
-    Object.keys(ziggy.value.query).includes('back_to_discussion')
-        ? route('discussions.show', { discussion: props.comment.discussion.slug })
-        : route('comments.show', { comment: props.comment.slug });
+const getBackLinkHref = (): RouteDefinition<'get'> =>
+    Object.keys({}).includes('back_to_discussion')
+        ? discussions.show({ discussion: props.comment.discussion.slug })
+        : comments.show({ comment: props.comment.slug });
 </script>
 
 <template>

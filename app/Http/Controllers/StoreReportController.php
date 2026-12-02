@@ -13,32 +13,32 @@ use Illuminate\Support\Str;
 
 class StoreReportController extends Controller
 {
-	/**
-	 * Handle the incoming request.
-	 */
-	public function __invoke(StoreReportRequest $request): RedirectResponse
-	{
-		$data = $request->validated();
+    /**
+     * Handle the incoming request.
+     */
+    public function __invoke(StoreReportRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
 
-		$entryClass = match ($data['type']) {
-			'comment' => new Comment,
-			'discussion' => new Discussion,
-			'game' => new Game,
-			'user' => new User,
-			'review' => new Review
-		};
+        $entryClass = match ($data['type']) {
+            'comment' => new Comment,
+            'discussion' => new Discussion,
+            'game' => new Game,
+            'user' => new User,
+            'review' => new Review
+        };
 
-		$entry = $entryClass::where($data['type'] === 'user' ? 'username' : 'slug', $data['id'])->first();
+        $entryClass::where($data['type'] === 'user' ? 'username' : 'slug', $data['id'])
+            ->firstOrFail()
+            ->reports()
+            ->make([
+                'slug' => Str::orderedUuid(),
+                'reason' => $data['reason']
+            ])
+            ->user()
+            ->associate($request->user())
+            ->save();
 
-		$report = $entry->reports()->make([
-			'slug' => Str::uuid(),
-			'reason' => $data['reason']
-		]);
-
-		$report->user()->associate($request->user());
-
-		$report->save();
-
-		return back();
-	}
+        return back();
+    }
 }

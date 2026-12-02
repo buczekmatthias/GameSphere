@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Storage;
 
 test('settings.profile.update.picture.remove redirects guest to login page', function () {
     $this
-        ->post(route("settings.profile.update.picture.remove"))
+        ->patch(route("settings.profile.update.picture.remove"))
         ->assertRedirect(route("security.login"));
 });
 
@@ -19,7 +19,7 @@ test('settings.profile.update.picture.remove removes avatar and redirects to set
 
     $this
         ->actingAs($user)
-        ->post(route("settings.profile.update.picture.remove"))
+        ->patch(route("settings.profile.update.picture.remove"))
         ->assertRedirect(route("settings.profile.edit"))
         ->assertSessionHasNoErrors();
 

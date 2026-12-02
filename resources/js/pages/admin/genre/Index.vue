@@ -17,6 +17,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { TableCell, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import admin from '@/routes/admin';
+import genresRoutes from '@/routes/genres';
 import type { Genre, Pagination } from '@/types';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { Ellipsis, Eye, Pen, Plus, Trash } from 'lucide-vue-next';
@@ -41,7 +43,7 @@ const newGenreForm = useForm({
 });
 
 const submit = () => {
-    newGenreForm.post(route('admin.genres.store'), {
+    newGenreForm.submit(admin.genres.store(), {
         onFinish: () => (openDialog.value = false),
     });
 };
@@ -96,23 +98,19 @@ const submit = () => {
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('genres.show', { genre: genre.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="genresRoutes.show({ genre: genre.slug })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('admin.genres.edit', { genre: genre.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="admin.genres.edit({ genre: genre.slug })" as="button" class="w-full cursor-pointer">
                                             <Pen class="size-4" />
                                             Edit
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link
-                                            :href="route('admin.genres.destroy', { genre: genre.slug })"
-                                            method="delete"
-                                            class="w-full cursor-pointer"
-                                        >
+                                        <Link :href="admin.genres.destroy({ genre: genre.slug })" method="delete" class="w-full cursor-pointer">
                                             <Trash class="size-4" />
                                             Delete
                                         </Link>

@@ -14,14 +14,14 @@ use App\Http\Controllers\UserListController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/{type?}', HomepageController::class)->whereIn('type', array_column(HomepageSortingType::cases(), 'value'))->name('home');
+Route::get('/{type?}', HomepageController::class)->whereIn('type', array_column(HomepageSortingType::cases(), 'value'))->name('app.home');
 
-Route::get('/u/{user:username}/{tab?}', UserProfileController::class)->name('user.profile');
+Route::get('/u/{user:username}/{tab?}', UserProfileController::class)->name('users.profile');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('/my-reports', UserReportsController::class)->name('user.reports');
+    Route::get('/my-reports', UserReportsController::class)->name('users.reports');
 
-    Route::post('/become-game-creator', GameCreatorRequestController::class)->middleware('non.game.creator')->name('game.creator.join');
+    Route::post('/become-game-creator', GameCreatorRequestController::class)->middleware('non.game.creator')->name('games.creator.join');
 
     Route::post('/reports', StoreReportController::class)->name('reports.store');
 
@@ -44,7 +44,7 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/users', UserListController::class)->name('users.index');
 Route::controller(GameController::class)->name('games.')->prefix('games')->group(function () {
     Route::get('/', 'index')->name('index');
-    Route::get('/{game}/{tab?}', 'show')->name('show');
+    Route::get('/{game}/{tab?}', 'show')->name('show')->whereIn('tab', ['reviews', 'discussions']);
 });
 Route::resource('reviews', ReviewController::class)->only(['show']);
 Route::resource('discussions', DiscussionController::class)->only(['index', 'show']);

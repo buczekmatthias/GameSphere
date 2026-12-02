@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\Genre\GenreListResource;
-use App\Http\Resources\Genre\ShowGenreResource;
+use App\Http\Requests\Genre\GenreListSearchRequest;
+use App\Http\Resources\Discussion\ListDiscussionResource;
+use App\Http\Resources\Games\GamesListResource;
+use App\Http\Resources\Genre\BaseGenreResource;
+use App\Models\Game;
 use App\Models\Genre;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -15,23 +19,23 @@ class GenreController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(): Response
+    public function index(GenreListSearchRequest $request): Response
     {
-        request()->user()?->load(['genres:slug']);
+        $filter = $request->validated();
+
+        $request->user()?->load(['genres:slug']);
 
         return Inertia::render('app/genre/Index', [
             'genres' => Inertia::defer(
                 fn () => GenreListResource::collection(
                     Genre::select(['name', 'slug'])
                         ->withCount(['discussions', 'games'])
-                        ->when(
-                            request()->has('name'),
-                            fn (Builder $query) => $query->whereLike('name', "%".request()->get('name')."%")
-                        )
+                        ->when($filter['name'] ?? null, fn (Builder $query, string $contains) => $query->whereLike('name', "%{$contains}%"))
                         ->orderBy('name', 'ASC')
                         ->paginate(30),
                 )
-            )
+            ),
+            'filters' => $filter
         ]);
     }
 
@@ -41,7 +45,22 @@ class GenreController extends Controller
     public function show(Genre $genre): Response
     {
         return Inertia::render('app/genre/Show', [
-            'genre' => ShowGenreResource::make($genre)
+            'genre' => BaseGenreResource::make($genre),
+            'games' => Inertia::defer(fn () => GamesListResource::collection(
+                Game::query()
+                    ->gamesListContent()
+                    ->where('games.genre_id', $genre->id)
+                    ->orderBy('released_at', 'DESC')
+                    ->paginate(15, pageName: 'games')
+            ), 'games'),
+            'discussions' => Inertia::defer(fn () => ListDiscussionResource::collection(
+                $genre
+                    ->discussions()
+                    ->with('author')
+                    ->withCount('comments')
+                    ->orderBy('created_at', 'DESC')
+                    ->paginate(15, pageName: 'discussions')
+            ), 'discussions')
         ]);
     }
 

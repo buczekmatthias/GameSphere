@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Game\EditRequest;
 use App\Http\Requests\Game\IndexRequest;
 use App\Http\Requests\Game\StoreRequest;
+use App\Http\Requests\Game\ToggleGameOnListRequest;
 use App\Http\Resources\Games\EditGameResource;
+use App\Http\Resources\Games\GameDiscussionResource;
+use App\Http\Resources\Games\GameReviewResource;
 use App\Http\Resources\Games\GamesListResource;
 use App\Http\Resources\Games\ShowGameResource;
 use App\Models\Game;
@@ -14,7 +17,6 @@ use App\Services\UserGameListsServices;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -35,7 +37,8 @@ class GameController extends Controller
 
         return Inertia::render('app/game/Index', [
             'games' => Inertia::defer(fn () => GamesListResource::collection(
-                Game::gamesWithScore()
+                Game::query()
+                    ->gamesListContent()
                     ->orderBy('title')
                     ->when($filters['title'] ?? null, fn (Builder $q, string $title) => $q->whereLike('title', "%{$title}%"))
                     ->when($filters['genre'] ?? null, fn (Builder $q, string $genre) => $q->whereHas('genre', fn (Builder $sq) => $sq->whereRaw('LOWER(name) = ?', [mb_strtolower($genre)])))
@@ -43,7 +46,12 @@ class GameController extends Controller
                     ->when($filters['released_before'] ?? null, fn (Builder $q, string $date) => $q->whereDate('released_at', '<=', $date))
                     ->paginate(30)
             )),
-            'genres' => Inertia::defer(fn () => Cache::flexible('games_index_genres', [180, 300], fn () => Genre::select('name')->orderBy('name', 'ASC')->pluck('name')))
+            'genres' => Inertia::defer(fn () => Cache::flexible(
+                'games_index_genres',
+                [180, 300],
+                fn () => Genre::select('name')->orderBy('name', 'ASC')->pluck('name')
+            )),
+            'filters' => $filters
         ]);
     }
 
@@ -142,8 +150,30 @@ class GameController extends Controller
             ->withCount(['reviews'])
             ->firstOrFail();
 
+        $tab = $g->isGameReleased() ? $tab : 'discussions';
+
+        [$resource, $query] = match($tab) {
+            'reviews' => [
+                GameReviewResource::class,
+                $g
+                    ->reviews()
+                    ->with(['user:id,username,name,avatar,role'])
+                    ->orderBy('created_at', 'DESC')
+            ],
+            'discussions' => [
+                GameDiscussionResource::class,
+                $g
+                    ->discussions()
+                    ->with('author:id,username,name,role,avatar')
+                    ->withCount('comments')
+                    ->orderBy('created_at', 'DESC')
+                    ->orderBy('id', 'DESC')
+            ]
+        };
+
         return Inertia::render('app/game/Show', [
             'game' => ShowGameResource::make($g),
+            'content' => Inertia::defer(fn () => $resource::collection($query->paginate(30))),
             'userLists' => Inertia::defer(fn () => UserGameListsServices::checkIfGameIsInAnyUserGamesList($g), 'lists'),
             'tab' => $tab,
         ]);
@@ -258,11 +288,9 @@ class GameController extends Controller
         return to_route('games.index');
     }
 
-    public function toggleGameOnList(Game $game, Request $request): RedirectResponse
+    public function toggleGameOnList(Game $game, ToggleGameOnListRequest $request): RedirectResponse
     {
-        $list = $request->validate([
-            'list' => ['string', 'required', 'in:'.implode(",", UserGameListsServices::getList($game))]
-        ])['list'];
+        $list = $request->validated()['list'];
 
         /** @var \App\Models\User */
         $user = $request->user();

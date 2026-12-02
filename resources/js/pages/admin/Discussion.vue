@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { TableCell, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import discussionsRoutes from '@/routes/discussions';
 import type { Discussion, Pagination } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Ellipsis, Eye, Trash } from 'lucide-vue-next';
@@ -70,7 +71,7 @@ const reloadOnly: string[] = ['discussions'];
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="route('discussions.show', { discussion: discussion.slug })"
+                                            :href="discussionsRoutes.show({ discussion: discussion.slug })"
                                             as="button"
                                             class="w-full cursor-pointer"
                                         >
@@ -80,7 +81,8 @@ const reloadOnly: string[] = ['discussions'];
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="route('discussions.destroy', { discussion: discussion.slug, return_back: true })"
+                                            :href="discussionsRoutes.destroy({ discussion: discussion.slug })"
+                                            :data="{ return_back: true }"
                                             method="delete"
                                             class="w-full cursor-pointer"
                                         >

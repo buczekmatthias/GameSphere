@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/drawer';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import discussions from '@/routes/discussions';
 import { useForm } from '@inertiajs/vue3';
 import { createReusableTemplate, useMediaQuery } from '@vueuse/core';
 import { ref } from 'vue';
@@ -37,7 +38,7 @@ const updateDiscussionForm = useForm({
 
 const submitForm = () => {
     if (updateDiscussionForm.title.length > 0) {
-        updateDiscussionForm.patch(route('discussions.update', { discussion: props.slug }), {
+        updateDiscussionForm.submit(discussions.update({ discussion: props.slug }), {
             onSuccess: () => (isOpen.value = false),
         });
     }

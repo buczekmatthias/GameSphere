@@ -12,6 +12,8 @@ import { Label } from '@/components/ui/label';
 import { useCurrentUser } from '@/composables/useUser';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
+import security from '@/routes/security';
+import settings from '@/routes/settings';
 import { type BreadcrumbItem } from '@/types';
 
 interface Props {
@@ -29,7 +31,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Profile settings',
-        href: route('settings.profile.edit'),
+        href: settings.profile.edit(),
     },
 ];
 
@@ -41,7 +43,7 @@ const updateProfileForm = useForm({
 });
 
 const submitProfileUpdateForm = () => {
-    updateProfileForm.patch(route('settings.profile.update'), {
+    updateProfileForm.submit(settings.profile.update(), {
         preserveScroll: true,
     });
 };
@@ -87,7 +89,7 @@ const submitProfileUpdateForm = () => {
                         <p class="text-muted-foreground -mt-4 text-sm">
                             Your email address is unverified.
                             <Link
-                                :href="route('security.verification.send')"
+                                :href="security.verification.send()"
                                 method="post"
                                 as="button"
                                 class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"

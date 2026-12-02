@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Discussion\DiscussionListSearchRequest;
 use App\Http\Requests\Discussion\StoreRequest;
 use App\Http\Requests\Discussion\UpdateRequest;
+use App\Http\Resources\Discussion\DiscussionCommentResource;
 use App\Http\Resources\Discussion\ListDiscussionResource;
 use App\Http\Resources\Discussion\ShowDiscussionResource;
 use App\Models\Comment;
@@ -23,22 +25,22 @@ use Inertia\Response;
 
 class DiscussionController extends Controller
 {
-    public function index(): Response
+    public function index(DiscussionListSearchRequest $request): Response
     {
+        $filters = $request->validated();
+
         return Inertia::render('app/discussion/Index', [
             'discussions' => Inertia::defer(fn () => ListDiscussionResource::collection(
                 Discussion::with([
                     'author:id,avatar,username,name', 'discussable'
                 ])
-                    ->when(
-                        request()->has('title'),
-                        fn (Builder $query) => $query->whereLike('title', "%".request()->get('title')."%")
-                    )
+                    ->when($filters['title'] ?? null, fn (Builder $query, string $title) => $query->whereLike('title', "%{$title}%"))
                     ->withCount('comments')
                     ->orderBy('created_at', 'DESC')
                     ->orderBy('id', 'ASC')
                     ->paginate(15)
-            ))
+            )),
+            'filters' => $filters
         ]);
     }
 
@@ -129,6 +131,15 @@ class DiscussionController extends Controller
 
         return Inertia::render('app/discussion/Show', [
             'discussion' => ShowDiscussionResource::make($discussion),
+            'comments' => Inertia::defer(fn () => DiscussionCommentResource::collection(
+                $discussion
+                    ->comments()
+                    ->select(['id', 'content', 'media', 'created_at', 'slug', 'user_id'])
+                    ->with('user:id,name,username,avatar')
+                    ->orderBy('created_at', 'ASC')
+                    ->orderBy('id', 'ASC')
+                    ->paginate(10)
+            ))
         ]);
     }
 

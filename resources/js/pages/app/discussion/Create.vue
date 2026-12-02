@@ -9,6 +9,9 @@ import HeadingSmall from '@/components/HeadingSmall.vue';
 import InputError from '@/components/InputError.vue';
 import Textarea from '@/components/ui/textarea/Textarea.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
+import discussions from '@/routes/discussions';
+import games from '@/routes/games';
+import genres from '@/routes/genres';
 import type { BreadcrumbItem, Game, Genre } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { capitalize, computed } from 'vue';
@@ -21,14 +24,14 @@ const props = defineProps<{
 const isGameType = computed(() => props.type === 'game');
 const computedItem = computed(() =>
     isGameType.value
-        ? { display: (props.item as Game).title, route: route('games.show', { game: props.item.slug }) }
-        : { display: (props.item as Genre).name, route: route('genres.show', { genre: props.item.slug }) },
+        ? { display: (props.item as Game).title, route: games.show({ game: props.item.slug }) }
+        : { display: (props.item as Genre).name, route: genres.show({ genre: props.item.slug }) },
 );
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: capitalize(`${props.type}s`),
-        href: route(isGameType.value ? 'games.index' : 'genres.index'),
+        href: isGameType.value ? games.index() : genres.index(),
     },
     {
         title: computedItem.value.display,
@@ -36,7 +39,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Create discussion',
-        href: route('discussions.create', { type: props.type, slug: props.item.slug }),
+        href: discussions.create({ type: props.type, slug: props.item.slug }),
     },
 ];
 
@@ -52,7 +55,7 @@ const isFormValid = computed(() => newDiscussionForm.title.length > 0 && newDisc
 
 const submitForm = () => {
     if (isFormValid.value) {
-        newDiscussionForm.post(route('discussions.store'));
+        newDiscussionForm.submit(discussions.store());
     }
 };
 </script>

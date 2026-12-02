@@ -4,6 +4,7 @@ import FormButton from '@/components/app/FormButton.vue';
 import { buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import reports from '@/routes/reports';
 import { ReportableType, SharedData } from '@/types';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { AlertTriangle } from 'lucide-vue-next';
@@ -36,7 +37,7 @@ const reportForm = useForm({
 
 const handleSubmit = (e: Event) => {
     e.preventDefault();
-    reportForm.post(route('reports.store'), {
+    reportForm.submit(reports.store(), {
         preserveScroll: true,
         onFinish: () => {
             reportForm.reason = '';

@@ -10,13 +10,17 @@ import { Separator } from '@/components/ui/separator';
 import UserInfo from '@/components/UserInfo.vue';
 import { userHasSpecialPermissions } from '@/composables/useCanInteract';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, Review } from '@/types';
-import { Head, Link } from '@inertiajs/vue3';
+import games from '@/routes/games';
+import reviews from '@/routes/reviews';
+import users from '@/routes/users';
+import type { BreadcrumbItem, Pagination, Report, Review } from '@/types';
+import { Deferred, Head, Link } from '@inertiajs/vue3';
 import { Calendar, CheckCircle, Star } from 'lucide-vue-next';
 import { computed } from 'vue';
 
 const props = defineProps<{
     review: Review;
+    reports?: Pagination & { data: Report[] };
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -25,7 +29,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '',
     },
     {
-        title: props.review.shortSlug,
+        title: props.review.slug,
         href: '',
     },
 ];
@@ -41,7 +45,7 @@ const avgRating = computed(() =>
     <AppLayout :breadcrumbs="breadcrumbs">
         <MainContainer class="mx-auto flex max-w-4xl flex-col gap-6">
             <div class="flex items-center gap-3">
-                <Link class="flex gap-3" :href="route('user.profile', { user: review.user.username })">
+                <Link class="flex gap-3" :href="users.profile({ user: review.user.username })">
                     <UserInfo :show-username="true" :user="review.user" />
                 </Link>
                 <UserRole v-if="review.user.role !== 'user'" :role="review.user.role" class="text-sm" :show-user-role-tag="false" />
@@ -55,12 +59,12 @@ const avgRating = computed(() =>
                     <Calendar class="size-5" />
                     <span>{{ review.created_at }}</span>
                 </div>
-                <div class="flex items-center gap-1.5" v-if="review.user.is_email_verified">
+                <div class="flex items-center gap-1.5" v-if="review.user.is_verified">
                     <CheckCircle class="size-5" />
                     <span>Verified user</span>
                 </div>
             </div>
-            <Link as="button" class="hover:bg-card/50 duration-150" :href="route('games.show', { game: review.game.slug })">
+            <Link as="button" class="hover:bg-card/50 duration-150" :href="games.show({ game: review.game.slug })">
                 <div class="flex gap-4 rounded-md border p-2">
                     <LazyAvatar :src="review.game.thumbnail" :alt="review.game.title" class="h-48 w-40" />
                     <Heading class="text-left" :title="review.game.title" :description="review.game.description" />
@@ -74,12 +78,22 @@ const avgRating = computed(() =>
                 </div>
             </div>
             <div class="text-destructive flex gap-6 text-sm [&>*]:cursor-pointer">
-                <DeleteActionLink :href="route('reviews.destroy', { review: review.slug, to_route: 'home' })" v-if="review.permissions.destroy" />
+                <DeleteActionLink
+                    :href="reviews.destroy({ review: review.slug })"
+                    :data="{ to_route: 'app.home' }"
+                    v-if="review.permissions.destroy"
+                />
                 <ReportModal :reload-only="['review']" :contentId="review.slug" contentType="review" trigger-class="text-destructive text-sm" />
             </div>
             <template v-if="userHasSpecialPermissions()">
                 <Separator />
-                <ReportsTable :reports="review.reports" />
+                <Deferred data="reports">
+                    <template #fallback></template>
+
+                    <template v-if="reports">
+                        <ReportsTable :reports="reports" />
+                    </template>
+                </Deferred>
             </template>
         </MainContainer>
     </AppLayout>

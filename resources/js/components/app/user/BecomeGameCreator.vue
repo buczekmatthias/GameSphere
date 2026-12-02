@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import HeadingSmall from '@/components/HeadingSmall.vue';
 import { Button } from '@/components/ui/button';
+import games from '@/routes/games';
 import { Link } from '@inertiajs/vue3';
 
 defineProps<{
@@ -18,9 +19,7 @@ defineProps<{
             <p class="text-sm">Become game creator and gain access to adding new games</p>
 
             <Button as-child class="mt-4 bg-emerald-900" v-if="!appliedToBecomeGameCreator">
-                <Link :href="route('game.creator.join')" :only="['appliedToBecomeGameCreator']" preserve-scroll method="post">
-                    Become game creator
-                </Link>
+                <Link :href="games.creator.join()" :only="['appliedToBecomeGameCreator']" preserve-scroll method="post"> Become game creator </Link>
             </Button>
             <p v-else class="mt-4 text-sm">You have applied to become game creator.</p>
         </div>
@@ -29,7 +28,7 @@ defineProps<{
             <p class="text-sm">You are a game creator!</p>
 
             <Button as-child class="mt-4">
-                <Link :href="route('games.create')">Create game</Link>
+                <Link :href="games.create()">Create game</Link>
             </Button>
         </div>
     </div>

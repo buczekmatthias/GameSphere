@@ -5,6 +5,9 @@ import FallbackContentAuthor from '@/components/app/FallbackContentAuthor.vue';
 import FormActionTap from '@/components/app/FormActionTap.vue';
 import ReportModal from '@/components/app/ReportModal.vue';
 import TextLink from '@/components/TextLink.vue';
+import discussions from '@/routes/discussions';
+import games from '@/routes/games';
+import genres from '@/routes/genres';
 import { DiscussableGame, DiscussableGenre, Discussion } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { Blocks, Calendar, Gamepad2, Lock, MessageCircle } from 'lucide-vue-next';
@@ -35,13 +38,13 @@ defineProps<{
                 <template v-if="discussion.discussable">
                     <template v-if="discussion.discussable_type === 'game'">
                         <Gamepad2 class="size-5" />
-                        <TextLink :href="route('games.show', { game: discussion.discussable.slug })">
+                        <TextLink :href="games.show({ game: discussion.discussable.slug })">
                             {{ (discussion.discussable as DiscussableGame).title }}
                         </TextLink>
                     </template>
                     <template v-else>
                         <Blocks class="size-5" />
-                        <TextLink :href="route('genres.show', { genre: discussion.discussable.slug })">
+                        <TextLink :href="genres.show({ genre: discussion.discussable.slug })">
                             {{ (discussion.discussable as DiscussableGenre).name }}
                         </TextLink>
                     </template>
@@ -52,13 +55,8 @@ defineProps<{
         <div class="flex gap-5">
             <ReportModal trigger-class="text-destructive text-sm" :contentId="discussion.slug" contentType="discussion" />
             <UpdateDiscussionForm v-if="discussion.permissions.update" :old-title="discussion.title" :slug="discussion.slug" />
-            <DeleteActionLink :href="route('discussions.destroy', { discussion: discussion.slug })" v-if="discussion.permissions.destroy" />
-            <Link
-                :href="route('discussions.lock.toggle', { discussion: discussion.slug })"
-                v-if="discussion.permissions.lock"
-                method="patch"
-                as="button"
-            >
+            <DeleteActionLink :href="discussions.destroy({ discussion: discussion.slug })" v-if="discussion.permissions.destroy" />
+            <Link :href="discussions.lock.toggle({ discussion: discussion.slug })" v-if="discussion.permissions.lock" method="patch" as="button">
                 <FormActionTap>
                     {{ discussion.is_locked ? 'Unlock' : 'Lock' }}
                 </FormActionTap>

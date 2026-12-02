@@ -6,7 +6,10 @@ import ReportModal from '@/components/app/ReportModal.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card } from '@/components/ui/card';
+import games from '@/routes/games';
+import reviews from '@/routes/reviews';
 import { Review } from '@/types';
+import { Link } from '@inertiajs/vue3';
 import { Star } from 'lucide-vue-next';
 
 withDefaults(
@@ -28,12 +31,15 @@ withDefaults(
         <p>{{ review.content }}</p>
         <div class="flex gap-4 text-sm">
             <p class="text-muted-foreground text-sm">{{ review.created_at }}</p>
-            <DeleteActionLink :href="route('reviews.destroy', { review: review.slug })" v-if="review.permissions.destroy" />
+            <template v-if="review.permissions.destroy">
+                <DeleteActionLink :href="reviews.destroy({ review: review.slug })" />
+                <Link :href="reviews.show({ review })" as="button">View</Link>
+            </template>
             <ReportModal :contentId="review.slug" contentType="review" trigger-class="text-destructive text-sm" />
             <TextLink
                 v-if="withLink && review.game"
                 as="button"
-                :href="route('games.show', { game: review.game.slug })"
+                :href="games.show({ game: review.game.slug })"
                 class="flex items-center gap-2 self-start"
             >
                 View "{{ review.game.title }}" game

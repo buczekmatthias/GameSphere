@@ -5,20 +5,16 @@ import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useZiggy } from '@/composables/useZiggy';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, Discussion as DiscussionType, Pagination, Ziggy } from '@/types';
-import { Deferred, Head, useForm } from '@inertiajs/vue3';
-import { ComputedRef } from 'vue';
+import discussionsRoutes from '@/routes/discussions';
+import type { BreadcrumbItem, Discussion as DiscussionType, Pagination } from '@/types';
+import { DiscussionListSearchData } from '@/types/filters';
+import { Deferred, Head, router } from '@inertiajs/vue3';
+import { ref } from 'vue';
 
-interface ZiggyWithGamesQuery extends Ziggy {
-    query: {
-        title?: string;
-    };
-}
-
-defineProps<{
+const props = defineProps<{
     discussions?: Pagination & { data: DiscussionType[] };
+    filters: DiscussionListSearchData;
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -28,18 +24,17 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-const ziggy: ComputedRef<ZiggyWithGamesQuery> = useZiggy();
+const title = ref<string>(props.filters.title || '');
 
-const searchForm = useForm({
-    title: ziggy.value.query.title || '',
-});
+const searchByTitle = () =>
+    router.visit(discussionsRoutes.index(title.value ? { query: { title: title.value } } : {}), { only: ['discussions', 'filters'] });
 </script>
 
 <template>
     <Head title="Discussions" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-4xl flex-col gap-4">
+        <MainContainer class="flex flex-col gap-4">
             <Deferred data="discussions">
                 <template #fallback>
                     <div class="flex gap-2">
@@ -49,16 +44,15 @@ const searchForm = useForm({
                     <Skeleton v-for="i in 10" :key="i" class="h-24 w-full" />
                 </template>
 
-                <form
-                    @submit.prevent="searchForm.get(route(ziggy.current), { only: ['discussions', 'ziggy'] })"
-                    class="grid grid-cols-[1fr_auto] gap-2"
-                >
-                    <Input v-model="searchForm.title" placeholder="Search by title..." />
-                    <Button>Search</Button>
-                </form>
-                <PaginatedContent :pagination="discussions!" pagination-position="bottom">
-                    <Discussion :discussion="discussion" v-for="discussion in discussions!.data" :key="discussion.slug" />
-                </PaginatedContent>
+                <template v-if="discussions">
+                    <div class="grid grid-cols-[1fr_auto] gap-2">
+                        <Input v-model="title" placeholder="Search by title..." @keydown.enter="searchByTitle" />
+                        <Button @click="searchByTitle">Search</Button>
+                    </div>
+                    <PaginatedContent :pagination="discussions" pagination-position="bottom">
+                        <Discussion :discussion v-for="discussion in discussions.data" :key="discussion.slug" />
+                    </PaginatedContent>
+                </template>
             </Deferred>
         </MainContainer>
     </AppLayout>

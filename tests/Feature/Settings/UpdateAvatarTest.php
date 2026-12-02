@@ -50,6 +50,6 @@ test("settings.profile.update.picture redirects with error on invalid payload", 
 
     Storage::disk('public')->assertMissing("users/{$user->avatar}");
 })->with([
-    'wrong extension' => UploadedFile::fake()->create('note.txt', 250, 'plain/text'),
+    'wrong extension' => UploadedFile::fake()->create('note.txt', 250, 'plain/txt'),
     'file too big' => UploadedFile::fake()->image('avatar.png')->size(150000)
 ]);

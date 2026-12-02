@@ -7,12 +7,14 @@ import TextLink from '@/components/TextLink.vue';
 import { Separator } from '@/components/ui/separator';
 import { userHasSpecialPermissions } from '@/composables/useCanInteract';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, DiscussionComment } from '@/types';
-import { Head } from '@inertiajs/vue3';
+import discussions from '@/routes/discussions';
+import type { BreadcrumbItem, DiscussionComment, Pagination, Report } from '@/types';
+import { Deferred, Head } from '@inertiajs/vue3';
 import { Calendar } from 'lucide-vue-next';
 
 const props = defineProps<{
     comment: DiscussionComment;
+    reports?: Pagination & { data: Report[] };
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -21,7 +23,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '',
     },
     {
-        title: props.comment.shortSlug,
+        title: props.comment.slug,
         href: '',
     },
 ];
@@ -31,7 +33,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head :title="comment.user ? `Comment by ${comment.user.name}` : 'Discussion comment'" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
+        <MainContainer class="flex flex-col gap-4">
             <Comment :comment :as-card="false" />
 
             <div class="flex flex-col gap-4">
@@ -43,11 +45,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                             <Calendar class="mt-0.5 size-4" />
                             <p>{{ comment.discussion.created_at }}</p>
                         </div>
-                        <TextLink
-                            :href="route('discussions.show', { discussion: comment.discussion.slug })"
-                            v-if="'discussion' in comment"
-                            class="text-sm"
-                        >
+                        <TextLink :href="discussions.show({ discussion: comment.discussion.slug })" v-if="'discussion' in comment" class="text-sm">
                             View discussion
                         </TextLink>
                     </div>
@@ -56,7 +54,13 @@ const breadcrumbs: BreadcrumbItem[] = [
 
             <template v-if="userHasSpecialPermissions()">
                 <Separator />
-                <ReportsTable :reports="comment.reports" />
+                <Deferred data="reports">
+                    <template #fallback></template>
+
+                    <template v-if="reports">
+                        <ReportsTable :reports="reports" />
+                    </template>
+                </Deferred>
             </template>
         </MainContainer>
     </AppLayout>

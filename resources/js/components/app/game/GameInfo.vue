@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import MediaPreview from '@/components/app/MediaPreview.vue';
 import TextLink from '@/components/TextLink.vue';
+import games from '@/routes/games';
+import genres from '@/routes/genres';
+import users from '@/routes/users';
 import { Game } from '@/types';
 import { Blocks, Calendar, Star, User } from 'lucide-vue-next';
 
@@ -23,17 +26,17 @@ defineProps<{
         <div class="flex flex-wrap gap-4 lg:gap-6">
             <div class="flex items-center gap-2">
                 <Blocks class="mt-0.5 size-4" />
-                <TextLink :href="route('genres.show', { genre: game.genre.slug })">{{ game.genre.name }}</TextLink>
+                <TextLink :href="genres.show({ genre: game.genre.slug })">{{ game.genre.name }}</TextLink>
             </div>
             <div class="flex items-center gap-2">
                 <Calendar class="mt-0.5 size-4" />
-                <TextLink :href="route('games.index', { released_after: game.released_at, released_before: game.released_at })">
+                <TextLink :href="games.index()" :data="{ released_after: game.released_at, released_before: game.released_at }">
                     {{ game.released_at }}
                 </TextLink>
             </div>
             <div class="flex items-center gap-2 max-lg:col-span-full">
                 <User class="mt-0.5 size-4" />
-                <TextLink :href="route('user.profile', { user: game.creator.username })">{{ game.creator.name }}</TextLink>
+                <TextLink :href="users.profile({ user: game.creator.username })">{{ game.creator.name }}</TextLink>
             </div>
         </div>
 

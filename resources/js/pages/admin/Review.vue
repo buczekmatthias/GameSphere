@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { TableCell, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import games from '@/routes/games';
+import reviewsRoutes from '@/routes/reviews';
 import type { Pagination, Review, ReviewRatings } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Ellipsis, Eye, Trash } from 'lucide-vue-next';
@@ -55,7 +57,7 @@ const getScore = (ratings: ReviewRatings) => {
                     <TableRow v-for="review in reviews.data" :key="review.slug">
                         <TableCell>{{ review.content }}</TableCell>
                         <TableCell>
-                            <TextLink :href="route('games.show', { game: review.game.slug })">{{ review.game.title }}</TextLink>
+                            <TextLink :href="games.show({ game: review.game.slug })">{{ review.game.title }}</TextLink>
                         </TableCell>
                         <TableCell class="min-w-56">
                             <FallbackContentAuthor :user="review.user" />
@@ -74,13 +76,13 @@ const getScore = (ratings: ReviewRatings) => {
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('reviews.show', { review: review.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="reviewsRoutes.show({ review: review.slug })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('reviews.destroy', { review: review.slug })" method="delete" class="w-full cursor-pointer">
+                                        <Link :href="reviewsRoutes.destroy({ review: review.slug })" method="delete" class="w-full cursor-pointer">
                                             <Trash class="size-4" />
                                             Delete
                                         </Link>

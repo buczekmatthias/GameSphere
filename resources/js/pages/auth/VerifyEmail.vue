@@ -2,6 +2,7 @@
 import FormButton from '@/components/app/FormButton.vue';
 import TextLink from '@/components/TextLink.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import security from '@/routes/security';
 import { Head, useForm } from '@inertiajs/vue3';
 
 defineProps<{
@@ -11,7 +12,7 @@ defineProps<{
 const form = useForm({});
 
 const submit = () => {
-    form.post(route('security.verification.send'));
+    form.submit(security.verification.send());
 };
 </script>
 
@@ -26,7 +27,7 @@ const submit = () => {
         <form @submit.prevent="submit" class="space-y-6 text-center">
             <FormButton label="Resend verification email" :is-processing="form.processing" variant="secondary" />
 
-            <TextLink :href="route('security.logout')" method="post" as="button" class="mx-auto block text-sm"> Log out </TextLink>
+            <TextLink :href="security.logout()" method="post" as="button" class="mx-auto block text-sm"> Log out </TextLink>
         </form>
     </AuthLayout>
 </template>

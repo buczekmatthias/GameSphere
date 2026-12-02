@@ -1,22 +1,28 @@
 <script setup lang="ts">
-import ClientOnly from '@/components/app/ClientOnly.vue';
+import CanInteract from '@/components/app/CanInteract.vue';
 import Discussion from '@/components/app/Discussion.vue';
+import FormActionTap from '@/components/app/FormActionTap.vue';
 import GameDetails from '@/components/app/game/GameDetails.vue';
-import GameTabContent from '@/components/app/game/GameTabContent.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
+import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import Review from '@/components/app/Review.vue';
 import Heading from '@/components/Heading.vue';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 import AppLayout from '@/layouts/AppLayout.vue';
-import type { BreadcrumbItem, Game } from '@/types';
-import { Head, Link } from '@inertiajs/vue3';
-import { useMediaQuery } from '@vueuse/core';
-import { LucideIcon, Rss, Star } from 'lucide-vue-next';
+import discussionsRoutes from '@/routes/discussions';
+import games from '@/routes/games';
+import reviewsRoutes from '@/routes/reviews';
+import type { BreadcrumbItem, Discussion as DiscussionType, Game, Pagination, Review as ReviewType } from '@/types';
+import { RouteDefinition } from '@/wayfinder';
+import { Deferred, Head, Link } from '@inertiajs/vue3';
+import { LucideIcon, Plus, Rss, Star } from 'lucide-vue-next';
+import { computed } from 'vue';
 
 const props = withDefaults(
     defineProps<{
         game: Game;
+        content?: Pagination & { data: ReviewType[] | DiscussionType[] };
         userLists?: { [key: string]: boolean };
         tab: 'reviews' | 'discussions';
     }>(),
@@ -28,11 +34,11 @@ const props = withDefaults(
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: route('games.index'),
+        href: games.index(),
     },
     {
-        title: props.game.shortTitle,
-        href: route('games.show', { game: props.game.slug }),
+        title: props.game.title,
+        href: games.show({ game: props.game.slug }),
     },
 ];
 
@@ -41,66 +47,84 @@ const tabs: { [key: string]: LucideIcon } = {
     discussions: Rss,
 };
 
-const shouldTeleport = useMediaQuery('(min-width: 1024px)');
+const reviews = computed(() => props.content?.data as ReviewType[]);
+const discussions = computed(() => props.content?.data as DiscussionType[]);
 
-const teleportId = 'tab_switch_teleport';
+const getAction = computed(
+    (): RouteDefinition<any> =>
+        props.tab === 'reviews' ? reviewsRoutes.create({ game: props.game.slug }) : discussionsRoutes.create({ type: 'game', slug: props.game.slug }),
+);
 </script>
 
 <template>
     <Head :title="game.title" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
-            <GameDetails :teleport-id :game :user-lists />
+        <MainContainer class="flex flex-col gap-4">
+            <GameDetails :game :user-lists />
 
             <template v-if="game.is_released">
-                <ClientOnly>
-                    <Teleport :to="`#${teleportId}`" :disabled="!shouldTeleport">
-                        <div class="bg-muted text-muted-foreground grid h-auto w-full grid-cols-2 items-center justify-center rounded-lg p-[3px]">
-                            <Button
+                <Deferred data="content">
+                    <template #fallback>
+                        <Skeleton class="h-12 w-2/3 md:w-1/4" />
+                    </template>
+
+                    <template v-if="content">
+                        <div class="flex items-center gap-4">
+                            <Link
                                 v-for="[name, icon] in Object.entries(tabs)"
-                                :variant="tab === name ? 'default' : 'ghost'"
-                                :value="name"
                                 :key="name"
-                                class="py-2 capitalize"
+                                :href="games.show({ game: game.slug, tab: name })"
+                                preserve-scroll
+                                :only="['content', 'tab']"
+                                class="flex items-center gap-1 border-b-4 p-2 capitalize"
                                 :class="{
-                                    'bg-primary/70 pointer-events-none': tab === name,
+                                    'border-b-primary pointer-events-none': name === tab,
+                                    'hover:border-b-primary/50 border-b-transparent duration-150': name !== tab,
                                 }"
-                                as-child
+                                as="button"
                             >
-                                <Link :href="route('games.show', { game: game.slug, tab: name })" preserve-scroll :only="['game', 'tab']" as="button">
-                                    <component :is="icon" class="mr-1"></component>
-                                    {{ name }}
+                                <component :is="icon" class="mr-1"></component>
+                                {{ name }}
+                            </Link>
+                            <CanInteract>
+                                <Link :href="getAction.url" class="mb-2 ml-auto">
+                                    <FormActionTap>
+                                        <Plus class="size-4" />
+                                        Create {{ tab === 'reviews' ? 'review' : 'discussion' }}
+                                    </FormActionTap>
                                 </Link>
-                            </Button>
+                            </CanInteract>
                         </div>
-                    </Teleport>
-                </ClientOnly>
-                <GameTabContent
-                    v-if="'reviews' in game"
-                    :action-href="route('reviews.create', { game: game.slug })"
-                    data="review"
-                    :pagination="game.reviews"
-                >
-                    <Review v-for="review in game.reviews.data" :key="review.slug" :review />
-                </GameTabContent>
-                <GameTabContent
-                    :action-href="route('discussions.create', { type: 'game', slug: game.slug })"
-                    data="discussion"
-                    :pagination="game.discussions"
-                    v-if="'discussions' in game"
-                >
-                    <Discussion v-for="discussion in game.discussions.data" :key="discussion.slug" :discussion />
-                </GameTabContent>
+                        <template v-if="content.data.length > 0">
+                            <PaginatedContent :page-name="`${tab}_page`" :pagination="content">
+                                <template v-if="tab === 'reviews'">
+                                    <Review v-for="review in reviews" :key="review.slug" :review />
+                                </template>
+                                <template v-else-if="tab === 'discussions'">
+                                    <Discussion v-for="discussion in discussions" :key="discussion.slug" :discussion />
+                                </template>
+                            </PaginatedContent>
+                        </template>
+                        <template v-else>
+                            <p>Nothing to show</p>
+                        </template>
+                    </template>
+                </Deferred>
             </template>
             <template v-else>
-                <Separator />
-                <Heading
-                    title="Game unreleased"
-                    description="No reviews can be posted nor discussions created until release date listed above."
-                    class="mb-0!"
-                />
-                <Discussion v-for="discussion in game.discussions.data" :key="discussion.slug" :discussion />
+                <template v-if="discussions?.length > 0">
+                    <Separator />
+                    <Heading
+                        title="Game unreleased"
+                        description="No reviews can be posted nor discussions created until release date listed above."
+                        class="mb-0!"
+                    />
+                    <Discussion v-for="discussion in discussions" :key="discussion.slug" :discussion />
+                </template>
+                <template v-else>
+                    <p>Nothing to show</p>
+                </template>
             </template>
         </MainContainer>
     </AppLayout>

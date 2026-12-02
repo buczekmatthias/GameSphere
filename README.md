@@ -13,8 +13,8 @@ A community-driven platform where gamers can review games, discover new titles, 
 
 - PHP 8.4
 - Laravel 12, Pest
-- Vue 3 with shadcn/vue, VueUse, Lucide Vue and ziggy.js
-- Inertia.js v2
+- Vue 3 with shadcn/vue, VueUse, Lucide Vue and wayfinder (earlier ziggy.js)
+- Inertia.js v3 (earlier v2)
 - TypeScript
 - PostgreSQL 18
 - Tailwind v4

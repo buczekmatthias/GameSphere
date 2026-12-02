@@ -16,6 +16,8 @@ import {
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import gamesRoutes from '@/routes/games';
+import genres from '@/routes/genres';
 import type { Game, Pagination } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Ellipsis, Eye, Pen, Trash } from 'lucide-vue-next';
@@ -49,8 +51,8 @@ const reloadOnly: string[] = ['games'];
                         <TableCell>
                             <TooltipProvider>
                                 <Tooltip>
-                                    <TooltipTrigger as-child>
-                                        <p>{{ game.short_description }}</p>
+                                    <TooltipTrigger as-child class="max-w-80 truncate">
+                                        <p>{{ game.description }}</p>
                                     </TooltipTrigger>
                                     <TooltipContent class="max-w-[70vw] text-wrap lg:max-w-[40vw]">
                                         <p>{{ game.description }}</p>
@@ -60,7 +62,7 @@ const reloadOnly: string[] = ['games'];
                         </TableCell>
                         <TableCell class="text-center">{{ game.media_count }}</TableCell>
                         <TableCell>
-                            <TextLink :href="route('genres.show', { genre: game.genre.slug })" v-if="game.genre"> {{ game.genre.name }} </TextLink>
+                            <TextLink :href="genres.show({ genre: game.genre.slug })" v-if="game.genre"> {{ game.genre.name }} </TextLink>
                             <p class="text-sm italic" v-else>Deleted genre</p>
                         </TableCell>
                         <TableCell class="min-w-56">
@@ -79,19 +81,19 @@ const reloadOnly: string[] = ['games'];
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('games.show', { game: game.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="gamesRoutes.show({ game: game.slug })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('games.edit', { game: game.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="gamesRoutes.edit({ game: game.slug })" as="button" class="w-full cursor-pointer">
                                             <Pen class="size-4" />
                                             Edit
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('games.destroy', { game: game.slug })" method="delete" class="w-full cursor-pointer">
+                                        <Link :href="gamesRoutes.destroy({ game: game.slug })" method="delete" class="w-full cursor-pointer">
                                             <Trash class="size-4" />
                                             Delete
                                         </Link>

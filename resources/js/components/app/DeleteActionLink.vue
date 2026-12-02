@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { cn } from '@/lib/utils';
+import { RouteDefinition } from '@/wayfinder';
 import { router } from '@inertiajs/vue3';
 import { HTMLAttributes } from 'vue';
 
 const props = defineProps<{
     class?: HTMLAttributes['class'];
-    href: string;
+    href: RouteDefinition<any>;
 }>();
 
 const confirmBeforeAction = () => {
     if (confirm('Are you sure you want to delete this?')) {
-        router.visit(props.href, {
+        router.visit(props.href.url, {
             method: 'delete',
             preserveScroll: true,
         });

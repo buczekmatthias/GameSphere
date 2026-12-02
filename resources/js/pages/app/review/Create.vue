@@ -8,6 +8,8 @@ import InputError from '@/components/InputError.vue';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import AppLayout from '@/layouts/AppLayout.vue';
+import games from '@/routes/games';
+import reviews from '@/routes/reviews';
 import type { BreadcrumbItem, Game, ReviewRatings } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Star } from 'lucide-vue-next';
@@ -20,15 +22,15 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: route('games.index'),
+        href: games.index(),
     },
     {
         title: props.game.title,
-        href: route('games.show', { game: props.game.slug }),
+        href: games.show({ game: props.game.slug }),
     },
     {
         title: 'Create review',
-        href: route('reviews.create', { game: props.game.slug }),
+        href: reviews.create({ game: props.game.slug }),
     },
 ];
 
@@ -49,7 +51,7 @@ const isFormValid = computed(() => newReviewForm.content.length > 0 && Object.va
 
 const submitForm = () => {
     if (isFormValid.value) {
-        newReviewForm.post(route('reviews.store'));
+        newReviewForm.submit(reviews.store());
     }
 };
 </script>
@@ -59,7 +61,7 @@ const submitForm = () => {
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <MainContainer class="mx-auto flex max-w-3xl flex-col gap-6">
-            <GoBackLink :href="route('games.show', { game: game.slug })" />
+            <GoBackLink :href="games.show({ game: game.slug })" />
             <HeadingSmall title="Create new review" :description="`Game: ${game.title} (${game.slug})`" />
             <FormBox>
                 <Label html-for="content">Content</Label>

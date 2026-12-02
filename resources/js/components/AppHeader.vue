@@ -13,11 +13,12 @@ import {
 } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import UserMenuContent from '@/components/UserMenuContent.vue';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { getInitials } from '@/composables/useInitials';
 import { getAdminNavigationElements } from '@/composables/useNavigation';
 import { useCurrentUser } from '@/composables/useUser';
-import type { BreadcrumbItem, NavItem, SharedData } from '@/types';
-import { Link, usePage } from '@inertiajs/vue3';
+import type { BreadcrumbItem, NavItem } from '@/types';
+import { Link } from '@inertiajs/vue3';
 import { Menu } from 'lucide-vue-next';
 import { computed } from 'vue';
 
@@ -29,14 +30,11 @@ withDefaults(defineProps<Props>(), {
     breadcrumbs: () => [],
 });
 
-const page = usePage<SharedData>();
 const user = useCurrentUser();
 
-const isCurrentRoute = computed(() => (url: string) => page.props.ziggy.location === url);
+const { isCurrentUrl } = useCurrentUrl();
 
-const isActiveGroup = computed(() => (group: string) => !page.props.ziggy.current.includes('index') && page.props.ziggy.current.includes(group));
-
-const activeItemStyles = computed(() => (url: string) => (isCurrentRoute.value(url) ? 'text-slate-50 bg-primary/75 pointer-events-none' : ''));
+const activeItemStyles = computed(() => (url: string) => (isCurrentUrl(url) ? 'text-slate-50 bg-primary/75 pointer-events-none' : ''));
 
 const mainNavItems: NavItem[] = getAdminNavigationElements();
 </script>
@@ -70,8 +68,6 @@ const mainNavItems: NavItem[] = getAdminNavigationElements();
                                     >
                                         <component v-if="item.icon" :is="item.icon" class="h-5 w-5" />
                                         {{ item.title }}
-
-                                        <div v-if="isActiveGroup(item.group!)" class="bg-primary ml-auto w-0.5 self-stretch"></div>
                                     </Link>
                                 </nav>
                             </div>
@@ -79,7 +75,7 @@ const mainNavItems: NavItem[] = getAdminNavigationElements();
                     </Sheet>
                 </div>
 
-                <Link :href="route('home')" class="flex items-center gap-x-2" as="button">
+                <Link href="/" class="flex items-center gap-x-2">
                     <AppLogo />
                 </Link>
 
@@ -95,7 +91,6 @@ const mainNavItems: NavItem[] = getAdminNavigationElements();
                                         {{ item.title }}
                                     </NavigationMenuLink>
                                 </Link>
-                                <div v-if="isActiveGroup(item.group!)" class="bg-primary absolute bottom-0 left-0 h-0.5 w-full translate-y-px"></div>
                             </NavigationMenuItem>
                         </NavigationMenuList>
                     </NavigationMenu>

@@ -18,8 +18,8 @@ if [ "$(php artisan tinker --execute='echo App\Models\User::count();' 2>/dev/nul
     php artisan db:seed --force
 fi
 
-if ! -f config/ziggy.php; then
-    php artisan ziggy:generate
+if [ ! -f resources/js/wayfinder/index.ts ]; then
+    php artisan wayfinder:generate
 fi
 
 php artisan storage:link

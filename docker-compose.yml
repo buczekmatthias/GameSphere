@@ -48,11 +48,13 @@ services:
     working_dir: /app
     networks:
       - internal
+    environment:
+      WAYFINDER_DISABLED: '1'
     volumes:
       - .:/app
     ports:
       - '5173:5173'
-    command: sh -c "[ node_modules/.package-lock.json -nt package-lock.json ] || npm install; npm run dev -- --host"
+    command: sh -c "[ node_modules/.package-lock.json -nt package-lock.json ] || npm install; until [ -f resources/js/wayfinder/index.ts ]; do sleep 1; done; npm run dev -- --host"
     healthcheck:
       test: ['CMD-SHELL', 'curl -fs http://localhost:5173/@vite/client > /dev/null || exit 1']
       interval: 5s

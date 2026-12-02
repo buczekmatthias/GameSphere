@@ -9,6 +9,7 @@ import GameTitle from '@/components/app/game/edit/GameTitle.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import { constants } from '@/constants';
 import AppLayout from '@/layouts/AppLayout.vue';
+import games from '@/routes/games';
 import type { BreadcrumbItem, Genre } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { getLocalTimeZone, today } from '@internationalized/date';
@@ -29,11 +30,11 @@ const form = useForm({
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Games',
-        href: route('games.index'),
+        href: games.index(),
     },
     {
         title: 'Add new game',
-        href: route('games.create'),
+        href: games.create(),
     },
 ];
 
@@ -51,7 +52,7 @@ const submitForm = () => {
     form.transform((data) => ({
         ...data,
         released_at: data.released_at.toString(),
-    })).post(route('games.store'));
+    })).submit(games.store());
 };
 </script>
 

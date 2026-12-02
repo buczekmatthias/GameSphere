@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Game;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EditRequest extends FormRequest
 {
@@ -32,9 +33,9 @@ class EditRequest extends FormRequest
             'description' => ['string', 'required', 'min:50'],
             'thumbnail' => ['image', 'nullable'],
             'media' => ['array', 'max:'.$availableMediaSlots],
-            'media.*' => ['file', 'required', 'mimes:jpg,png,webp,mp4', 'max:20000'],
+            'media.*' => ['file', 'required', 'mimetypes:'.config("globals.form.files.media.accept_type"), 'max:20000'],
             'released_at' => ['date', 'nullable'],
-            'genre' => ['uuid', 'exists:genres,slug', 'nullable'],
+            'genre' => ['uuid', Rule::exists('genres', 'slug'), 'nullable'],
             'media_to_delete' => ['array', 'max:'.$sizeOfExistingMedia],
             'media_to_delete.*' => ['string', 'required'],
         ];

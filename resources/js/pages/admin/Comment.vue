@@ -16,6 +16,8 @@ import {
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import commentsRoutes from '@/routes/comments';
+import discussions from '@/routes/discussions';
 import type { DiscussionComment, Pagination } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Ellipsis, Eye, Trash } from 'lucide-vue-next';
@@ -23,7 +25,6 @@ import { Ellipsis, Eye, Trash } from 'lucide-vue-next';
 interface CommentWithReportsCount extends Omit<DiscussionComment, 'media'> {
     reports_count: number;
     media: number;
-    shortContent: string;
 }
 
 defineProps<{
@@ -53,8 +54,8 @@ const reloadOnly: string[] = ['comments'];
                         <TableCell class="min-w-56">
                             <TooltipProvider>
                                 <Tooltip>
-                                    <TooltipTrigger as-child>
-                                        <p>{{ comment.shortContent }}</p>
+                                    <TooltipTrigger as-child class="max-w-60 truncate">
+                                        <p>{{ comment.content }}</p>
                                     </TooltipTrigger>
                                     <TooltipContent class="max-w-[75vw]">
                                         <p>{{ comment.content }}</p>
@@ -66,7 +67,7 @@ const reloadOnly: string[] = ['comments'];
                             <FallbackContentAuthor :user="comment.user" />
                         </TableCell>
                         <TableCell>
-                            <TextLink :href="route('discussions.show', { discussion: comment.discussion.slug })">
+                            <TextLink :href="discussions.show({ discussion: comment.discussion.slug })">
                                 {{ comment.discussion.title }}
                             </TextLink>
                         </TableCell>
@@ -84,14 +85,15 @@ const reloadOnly: string[] = ['comments'];
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="route('comments.show', { comment: comment.slug })" class="w-full cursor-pointer">
+                                        <Link :href="commentsRoutes.show({ comment: comment.slug })" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="route('comments.destroy', { comment: comment.slug, return_back: true })"
+                                            :href="commentsRoutes.destroy({ comment: comment.slug })"
+                                            :data="{ return_back: true }"
                                             method="delete"
                                             class="w-full cursor-pointer"
                                         >

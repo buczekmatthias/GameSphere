@@ -6,7 +6,7 @@ use App\Models\User;
 
 test('guest will be redirected to login page', function () {
     $this
-        ->post(route('game.creator.join'))
+        ->post(route('games.creator.join'))
         ->assertRedirect(route('security.login'));
 });
 
@@ -21,7 +21,7 @@ test('only regular user who did not apply to become game creator yet can apply',
 
     $this
         ->actingAs($user)
-        ->post(route('game.creator.join'))
+        ->post(route('games.creator.join'))
         ->assertStatus($status);
 
     $this->assertDatabaseCount('game_creator_requests', match($actor) {

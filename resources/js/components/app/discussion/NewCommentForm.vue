@@ -7,6 +7,7 @@ import InputError from '@/components/InputError.vue';
 import { Textarea } from '@/components/ui/textarea';
 import { useInitials } from '@/composables/useInitials';
 import { constants } from '@/constants';
+import comments from '@/routes/comments';
 import { SharedData, User } from '@/types';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -32,7 +33,7 @@ const isFormValid = () => {
 const submitForm = () => {
     newCommentForm
         .transform((data) => ({ ...data }))
-        .post(route('comments.store'), {
+        .submit(comments.store(), {
             preserveScroll: true,
             onSuccess: () => newCommentForm.reset(),
         });

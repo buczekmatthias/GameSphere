@@ -11,7 +11,6 @@ import { Deferred } from '@inertiajs/vue3';
 defineProps<{
     game: Game;
     userLists: { [key: string]: boolean };
-    teleportId: string;
 }>();
 </script>
 
@@ -35,6 +34,5 @@ defineProps<{
         </CanInteract>
 
         <GameInfo :game />
-        <div :id="teleportId" class="self-end lg:col-start-2 lg:col-end-4 lg:row-end-2" v-if="game.is_released"></div>
     </div>
 </template>

@@ -30,7 +30,8 @@ class UserListController extends Controller
 
         return Inertia::render('app/Users', [
             'users' => Inertia::defer(fn () => SimpleProfileResource::collection($users)),
-            'roles' => array_filter(array_reverse(array_column(UserRole::cases(), 'value')), fn ($r) => $r !== UserRole::USER),
+            'roles' => Inertia::once(fn () => array_column(UserRole::cases(), 'value')),
+            'filters' => $filters
         ]);
     }
 }

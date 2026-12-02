@@ -24,17 +24,8 @@ class UserListFilterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'contains' => ['string', 'sometimes'],
-            'role' => [
-                'sometimes',
-                'string',
-                Rule::in(
-                    array_column(
-                        UserRole::cases(),
-                        'value'
-                    )
-                )
-            ]
+            'contains' => ['string', 'nullable'],
+            'role' => ['nullable', 'string',  Rule::in(array_column(UserRole::cases(), 'value'))]
         ];
     }
 }

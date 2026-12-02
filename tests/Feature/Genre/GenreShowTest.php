@@ -29,6 +29,11 @@ test('genres.show returns inertia response with genre content', function () {
                 ->has('genre')
                 ->where('genre.slug', $genre->slug)
                 ->where('genre.name', $genre->name)
+                ->loadDeferredProps(
+                    fn (AssertableInertia $reload) => $reload
+                        ->has('games')
+                        ->has('discussions')
+                )
         );
 });
 
@@ -46,6 +51,11 @@ test('genre returned by genres.show contain is_user_favorite field if user is au
                 ->has('genre.is_user_favorite')
                 ->where('genre.slug', $genre->slug)
                 ->where('genre.name', $genre->name)
+                ->loadDeferredProps(
+                    fn (AssertableInertia $reload) => $reload
+                        ->has('games')
+                        ->has('discussions')
+                )
         );
 });
 

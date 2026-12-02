@@ -1,14 +1,11 @@
 <?php
 
 use App\Models\Discussion;
-use App\Models\Genre;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia;
 
 beforeEach(function () {
-    Discussion::factory(5)
-        ->for(Genre::factory()->create(), 'discussable')
-        ->create();
+    Discussion::factory(5)->create();
 });
 
 test('anyone can visit discussions.index', function () {

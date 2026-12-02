@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { TableCell, TableRow } from '@/components/ui/table';
 import AdminLayout from '@/layouts/AdminLayout.vue';
+import admin from '@/routes/admin';
 import type { Pagination, Report } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import { Ban, Circle, CircleX, Ellipsis, Eye, Trash } from 'lucide-vue-next';
@@ -71,7 +72,8 @@ const reloadOnly: string[] = ['reports'];
                                     <template v-if="report.status !== 'open'">
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.reports.update', { report: report.slug, status: 'open' })"
+                                                :href="admin.reports.update({ report: report.slug })"
+                                                :data="{ status: 'open' }"
                                                 method="patch"
                                                 as="button"
                                                 class="w-full cursor-pointer"
@@ -82,7 +84,7 @@ const reloadOnly: string[] = ['reports'];
                                         </DropdownMenuItem>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.reports.destroy', { report: report.slug })"
+                                                :href="admin.reports.destroy({ report: report.slug })"
                                                 method="delete"
                                                 as="button"
                                                 class="w-full cursor-pointer"
@@ -95,7 +97,8 @@ const reloadOnly: string[] = ['reports'];
                                     <template v-else>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.reports.update', { report: report.slug, status: 'closed' })"
+                                                :href="admin.reports.update({ report: report.slug })"
+                                                :data="{ status: 'closed' }"
                                                 method="patch"
                                                 as="button"
                                                 class="w-full cursor-pointer"
@@ -106,7 +109,8 @@ const reloadOnly: string[] = ['reports'];
                                         </DropdownMenuItem>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="route('admin.reports.update', { report: report.slug, status: 'rejected' })"
+                                                :href="admin.reports.update({ report: report.slug })"
+                                                :data="{ status: 'rejected' }"
                                                 method="patch"
                                                 as="button"
                                                 class="w-full cursor-pointer"

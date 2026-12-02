@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { RouteDefinition } from '@/wayfinder';
 import { Link } from '@inertiajs/vue3';
 import { ArrowLeft } from 'lucide-vue-next';
 
 defineProps<{
-    href: string;
+    href: RouteDefinition<any>;
 }>();
 </script>
 

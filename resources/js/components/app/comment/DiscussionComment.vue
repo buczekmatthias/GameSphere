@@ -4,6 +4,7 @@ import FallbackContentAuthor from '@/components/app/FallbackContentAuthor.vue';
 import FormActionTap from '@/components/app/FormActionTap.vue';
 import MediaPreview from '@/components/app/MediaPreview.vue';
 import ReportModal from '@/components/app/ReportModal.vue';
+import comments from '@/routes/comments';
 import { DiscussionComment } from '@/types';
 import { Link } from '@inertiajs/vue3';
 
@@ -30,14 +31,18 @@ withDefaults(
         <div class="flex w-full items-center gap-5">
             <p class="text-muted-foreground text-sm">{{ comment.created_at }}</p>
             <ReportModal :contentId="comment.slug" contentType="comment" triggerClass="text-destructive text-sm" />
+            <template v-if="comment.permissions.destroy">
+                <Link :href="comments.show({ comment })" as="button">View</Link>
+            </template>
             <Link
                 as="button"
-                :href="route('comments.edit', backToDiscussion ? { comment: comment.slug, back_to_discussion: true } : { comment: comment.slug })"
+                :href="comments.edit({ comment: comment.slug })"
+                :data="backToDiscussion ? { back_to_discussion: true } : {}"
                 v-if="comment.permissions.update"
             >
                 <FormActionTap>Edit</FormActionTap>
             </Link>
-            <DeleteActionLink :href="route('comments.destroy', { comment: comment.slug })" v-if="comment.permissions.destroy" />
+            <DeleteActionLink :href="comments.destroy({ comment: comment.slug })" v-if="comment.permissions.destroy" />
         </div>
     </div>
 </template>
