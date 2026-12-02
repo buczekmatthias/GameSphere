@@ -14,6 +14,14 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: testing
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+
     services:
       postgres:
         image: postgres:18
@@ -59,18 +67,14 @@ jobs:
       - name: Generate Application Key
         run: php artisan key:generate
 
-      - name: Publish Wayfinder Configuration
-        run: php artisan wayfinder:generate
+      - name: Run migrations
+        run: php artisan migrate --force
+
+      - name: Generate Wayfinder types
+        run: php artisan wayfinder:generate --skip-database
 
       - name: Build Assets
         run: npm run build
 
       - name: Tests
         run: ./vendor/bin/pest
-        env:
-          DB_CONNECTION: pgsql
-          DB_HOST: 127.0.0.1
-          DB_PORT: 5432
-          DB_DATABASE: testing
-          DB_USERNAME: postgres
-          DB_PASSWORD: password
