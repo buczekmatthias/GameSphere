@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enum\DiscussableType;
 use App\Http\Requests\Discussion\DiscussionListSearchRequest;
 use App\Http\Requests\Discussion\StoreRequest;
 use App\Http\Requests\Discussion\UpdateRequest;
@@ -69,8 +68,8 @@ class DiscussionController extends Controller
         $path = "discussions/{$slug}";
         $stored = [];
         $discussable = match($data['type']) {
-            DiscussableType::GAME => Game::select(['id'])->where('slug', $data['slug'])->firstOrFail(),
-            DiscussableType::GENRE => Genre::select(['id'])->where('slug', $data['slug'])->firstOrFail()
+            'games' => Game::select(['id'])->where('slug', $data['slug'])->firstOrFail(),
+            'genres' => Genre::select(['id'])->where('slug', $data['slug'])->firstOrFail()
         };
 
         try {

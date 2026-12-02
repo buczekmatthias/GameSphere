@@ -13,7 +13,7 @@ class ToggleGameOnListRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return !is_null($this->user);
+        return $this->user() !== null;
     }
 
     /**

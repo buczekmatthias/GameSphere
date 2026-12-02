@@ -8,7 +8,7 @@ return [
         'files' => [
             'avatar' => [
                 'accept_type' => 'image/jpeg,image/png',
-                'max_size' => 10 * 1024 * 1024, //10MB
+                'max_size' => 10240, //10MB
             ],
             'thumbnail' => [
                 'accept_type' => 'image/jpeg,image/png,image/webp'
@@ -16,7 +16,7 @@ return [
             'media' => [
                 'accept_type' => 'image/jpeg,image/png,image/webp,video/mp4',
                 'max_files' => 6,
-                'max_size' => 10 * 1024 * 1024, //10MB
+                'max_size' => 10240, //10MB
                 'max_size_display' => '10MB'
             ]
         ]
