@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import games from '@/routes/games';
 import { Game } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { CircleCheckBig, Coins, Gamepad2, Heart, ListCheck, LucideIcon, Star } from 'lucide-vue-next';
+import { CircleCheckBig, Coins, Dot, Gamepad2, Heart, ListCheck, LucideIcon, Star } from 'lucide-vue-next';
 import { capitalize } from 'vue';
 
 defineProps<{
@@ -23,7 +23,7 @@ const formatListName = (name: string): string => capitalize(name).replace('_', '
 </script>
 
 <template>
-    <Link :href="games.show({ game: game.slug })" class="group flex flex-col" as="button">
+    <Link :href="games.show({ game: game.slug })" class="group flex flex-col gap-1" as="button">
         <div class="relative">
             <LazyAvatar
                 :src="game.thumbnail"
@@ -31,10 +31,6 @@ const formatListName = (name: string): string => capitalize(name).replace('_', '
                 class="group-hover:border-primary h-80 w-full border-2 border-solid border-transparent duration-300"
             />
             <div class="absolute top-2 left-2 flex flex-wrap gap-1.5">
-                <div class="game-floating-label" v-if="game.score">
-                    <Star class="mt-0.5 size-5" />
-                    <p>{{ game.score || 'No reviews' }}</p>
-                </div>
                 <template v-if="game.lists">
                     <template v-if="game.lists.length > 1">
                         <TooltipProvider>
@@ -62,6 +58,16 @@ const formatListName = (name: string): string => capitalize(name).replace('_', '
             </div>
         </div>
 
-        <p class="max-w-full self-start truncate">{{ game.title }}</p>
+        <div class="flex max-w-full flex-col items-start gap-1">
+            <div class="text-muted-foreground flex max-w-full items-center text-xs md:text-sm">
+                <div class="flex items-center gap-1 text-amber-400" v-if="game.score">
+                    <Star class="size-4" />
+                    <p>{{ game.score || 'No reviews' }}</p>
+                </div>
+                <Dot v-if="game.creator.name && game.score" />
+                <p class="max-w-full truncate">{{ game.creator.name }}</p>
+            </div>
+            <p class="max-w-full truncate font-medium">{{ game.title }}</p>
+        </div>
     </Link>
 </template>
