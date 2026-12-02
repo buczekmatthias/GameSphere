@@ -9,12 +9,12 @@ use Inertia\Testing\AssertableInertia;
 
 test('anyone can visit homepage', function () {
     $this
-        ->get(route("home"))
+        ->get(route("app.home"))
         ->assertStatus(200);
 
     $this
         ->actingAs(User::factory()->create())
-        ->get(route("home"))
+        ->get(route("app.home"))
         ->assertStatus(200);
 });
 
@@ -23,7 +23,7 @@ test('homepage displays only newest games (before end of today)', function () {
     Game::factory()->create(['released_at' => now()->endOfWeek()]);
 
     $this
-        ->get(route("home", ['type' => 'newest']))
+        ->get(route("app.home", ['type' => 'newest']))
         ->assertSuccessful()
         ->assertInertia(
             fn (AssertableInertia $page) => $page
@@ -47,7 +47,7 @@ test('homepage displays only most popular games (ones that were marked as favori
     $user->games()->attach($game, ['list_type' => GameCollectionType::FAVORITE->value]);
 
     $this
-        ->get(route("home", ["type" => "most_popular"]))
+        ->get(route("app.home", ["type" => "most_popular"]))
         ->assertSuccessful()
         ->assertInertia(
             fn (AssertableInertia $page) => $page
@@ -70,7 +70,7 @@ test('homepage displays only upcoming games (between tomorrow and end of next ye
     Game::factory()->create(['released_at' => now()->addMonths(8)]);
 
     $this
-        ->get(route("home", ["type" => "upcoming"]))
+        ->get(route("app.home", ["type" => "upcoming"]))
         ->assertSuccessful()
         ->assertInertia(
             fn (AssertableInertia $page) => $page

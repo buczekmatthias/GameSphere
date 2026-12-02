@@ -20,7 +20,7 @@ test('users.profile fails with not found when trying to open tab not specified i
         ->assertNotFound();
 });
 
-test('users.profile returns inertia response with user data, list of tabs and active tab', function () {
+test('users.profile returns inertia response with user data, tab content, list of tabs and active tab', function () {
     $this
         ->get(route("users.profile", ['user' => User::factory()->create()]))
         ->assertSuccessful()
@@ -30,6 +30,10 @@ test('users.profile returns inertia response with user data, list of tabs and ac
                 ->has('user')
                 ->has('tabs')
                 ->has('activeTab')
+                ->loadDeferredProps(
+                    fn (AssertableInertia $reload) => $reload
+                        ->has('content')
+                )
         );
 });
 

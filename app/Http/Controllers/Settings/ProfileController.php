@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Http\Requests\User\UpdateAvatarRequest;
 use App\Models\GameCreatorRequest;
 use App\Services\UserDeleteServices;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -67,11 +68,9 @@ class ProfileController extends Controller
         return redirect('/');
     }
 
-    public function updateAvatar(Request $request): RedirectResponse
+    public function updateAvatar(UpdateAvatarRequest $request): RedirectResponse
     {
-        $avatar = $request->validate([
-            'avatar' => ['image', 'required', "mimes:jpg,png", 'max:20000'],
-        ])['avatar'];
+        $avatar = $request->validated()['avatar'];
 
         $user = $request->user();
         $name = Str::orderedUuid().".{$avatar->extension()}";
@@ -100,9 +99,9 @@ class ProfileController extends Controller
         return to_route('settings.profile.edit');
     }
 
-    public function removeAvatar(): RedirectResponse
+    public function removeAvatar(Request $request): RedirectResponse
     {
-        $user = request()->user();
+        $user = $request->user();
         $avatar = $user->avatar;
 
         if ($avatar) {

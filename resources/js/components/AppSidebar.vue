@@ -5,7 +5,7 @@ import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { getNavigationElements } from '@/composables/useNavigation';
 import { useCurrentUser } from '@/composables/useUser';
-import { home } from '@/routes';
+import app from '@/routes/app';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 
@@ -20,7 +20,7 @@ const mainNavItems: { [key: string]: NavItem[] } = getNavigationElements();
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="home()" as="button">
+                        <Link :href="app.home()" as="button">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>

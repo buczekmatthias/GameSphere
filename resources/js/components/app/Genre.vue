@@ -11,22 +11,20 @@ defineProps<{
 </script>
 
 <template>
-    <Card class="flex flex-col gap-4">
-        <p class="truncate text-2xl">{{ genre.name }}</p>
-        <div class="flex gap-4">
-            <div class="flex items-center gap-2 text-sm">
-                <Gamepad2 class="size-5" />
-                <p>{{ genre.games_count }} game(s)</p>
-            </div>
-            <div class="flex items-center gap-2 text-sm">
-                <MessageCircle class="size-5" />
-                <p>{{ genre.discussions_count }} discussion(s)</p>
-            </div>
-            <div class="flex items-center gap-2 text-sm text-amber-300" v-if="genre.is_user_favorite">
-                <Star class="size-5" />
-                <p>Favorite</p>
-            </div>
+    <Card class="grid gap-6 md:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto_auto]">
+        <p class="truncate text-xl max-xl:col-span-full">{{ genre.name }}</p>
+        <div class="flex items-center gap-2 text-sm text-amber-300" v-if="genre.is_user_favorite">
+            <Star class="size-5" />
+            <p>Favorite</p>
         </div>
-        <TextLink :href="genres.show({ genre: genre.slug })" class="self-start">View genre</TextLink>
+        <div class="flex items-center gap-2 text-sm">
+            <Gamepad2 class="size-5" />
+            <p>{{ genre.games_count }} {{ genre.games_count === 1 ? 'game' : 'games' }}</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+            <MessageCircle class="size-5" />
+            <p>{{ genre.discussions_count }} {{ genre.discussions_count === 1 ? 'discussion' : 'discussions' }}</p>
+        </div>
+        <TextLink :href="genres.show({ genre: genre.slug })" class="justify-self-start">View genre</TextLink>
     </Card>
 </template>

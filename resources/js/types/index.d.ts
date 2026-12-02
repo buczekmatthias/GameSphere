@@ -10,10 +10,8 @@ export interface BreadcrumbItem {
 
 export interface NavItem {
     title: string;
-    href: RouteDefinition;
+    href: RouteDefinition<'get'> | string;
     icon?: LucideIcon;
-    isActive?: boolean;
-    group?: string;
 }
 
 export interface SharedData extends PageProps {
@@ -33,6 +31,7 @@ export interface User {
     username: string;
     email: string;
     avatar?: string;
+    is_verified: boolean;
     email_verified_at: string | null;
     role: string;
     created_at: string;
@@ -64,9 +63,7 @@ export interface Media {
 export interface Game {
     slug: string;
     title: string;
-    shortTitle: string;
     description: string;
-    short_description: string;
     thumbnail: string;
     media: Media[];
     media_count: number;
@@ -87,7 +84,6 @@ export interface Game {
 export interface Genre {
     slug: string;
     name: string;
-    shortName: string;
     discussions_count: number;
     games_count: number;
     is_user_favorite: boolean;
@@ -95,11 +91,10 @@ export interface Genre {
 
 export interface Review {
     slug: string;
-    shortSlug: string;
     content: string;
     ratings: ReviewRatings;
     avg_rating: number;
-    user: User & { is_email_verified: boolean };
+    user: User;
     game: Game;
     created_at: string;
     permissions: Permissions;
@@ -117,7 +112,6 @@ export interface ReviewRatings {
 
 export interface Discussion {
     slug: string;
-    shortTitle: string;
     title: string;
     author: User;
     discussable: DiscussableGame | DiscussableGenre;
@@ -131,14 +125,12 @@ export interface Discussion {
 
 export interface DiscussionComment {
     slug: string;
-    shortSlug: string;
     content: string;
     media: Media[];
     user: User;
     created_at: string;
     discussion: Discussion;
     permissions: Permissions;
-    reports: Pagination & { data: Report[] };
 }
 
 export interface DiscussableGame {

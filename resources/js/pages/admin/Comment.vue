@@ -25,7 +25,6 @@ import { Ellipsis, Eye, Trash } from 'lucide-vue-next';
 interface CommentWithReportsCount extends Omit<DiscussionComment, 'media'> {
     reports_count: number;
     media: number;
-    shortContent: string;
 }
 
 defineProps<{
@@ -55,8 +54,8 @@ const reloadOnly: string[] = ['comments'];
                         <TableCell class="min-w-56">
                             <TooltipProvider>
                                 <Tooltip>
-                                    <TooltipTrigger as-child>
-                                        <p>{{ comment.shortContent }}</p>
+                                    <TooltipTrigger as-child class="max-w-60 truncate">
+                                        <p>{{ comment.content }}</p>
                                     </TooltipTrigger>
                                     <TooltipContent class="max-w-[75vw]">
                                         <p>{{ comment.content }}</p>

@@ -3,8 +3,9 @@ import Game from '@/components/app/Game.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import TabNavigation, { TabNavigationItem } from '@/components/app/TabNavigation.vue';
 import GameSkeleton from '@/components/fallbacks/GameSkeleton.vue';
+import { Skeleton } from '@/components/ui/skeleton';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { home } from '@/routes';
+import app from '@/routes/app';
 import type { BreadcrumbItem, Game as GameType } from '@/types';
 import { Deferred, Head } from '@inertiajs/vue3';
 import { capitalize } from 'vue';
@@ -18,7 +19,7 @@ const props = defineProps<{
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: capitalize(props.activeType.replaceAll('_', ' ')),
-        href: home({ type: props.activeType }),
+        href: app.home({ type: props.activeType }),
     },
 ];
 </script>
@@ -30,17 +31,22 @@ const breadcrumbs: BreadcrumbItem[] = [
         <MainContainer>
             <Deferred data="games">
                 <template #fallback>
-                    <GameSkeleton />
+                    <div class="flex flex-col items-start gap-4">
+                        <Skeleton class="h-12 w-74" />
+                        <GameSkeleton class="self-stretch" />
+                    </div>
                 </template>
 
                 <template v-if="games">
-                    <div class="games-grid">
-                        <TabNavigation :tabs="types" :active-tab="activeType" :reload-only="['activeType', 'games']" class="col-span-full" />
+                    <div class="flex flex-col items-start gap-4">
+                        <TabNavigation :tabs="types" :active-tab="activeType" :reload-only="['activeType', 'games']" />
                         <template v-if="games.length > 0">
-                            <Game v-for="game in games" :key="game.title" :game />
+                            <div class="games-grid self-stretch">
+                                <Game v-for="game in games" :key="game.title" :game />
+                            </div>
                         </template>
                         <template v-else>
-                            <p class="col-span-full">Nothing to display here</p>
+                            <p>Nothing to display here</p>
                         </template>
                     </div>
                 </template>

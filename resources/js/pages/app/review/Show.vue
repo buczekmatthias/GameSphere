@@ -13,13 +13,14 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import games from '@/routes/games';
 import reviews from '@/routes/reviews';
 import users from '@/routes/users';
-import type { BreadcrumbItem, Review } from '@/types';
-import { Head, Link } from '@inertiajs/vue3';
+import type { BreadcrumbItem, Pagination, Report, Review } from '@/types';
+import { Deferred, Head, Link } from '@inertiajs/vue3';
 import { Calendar, CheckCircle, Star } from 'lucide-vue-next';
 import { computed } from 'vue';
 
 const props = defineProps<{
     review: Review;
+    reports?: Pagination & { data: Report[] };
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -28,7 +29,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '',
     },
     {
-        title: props.review.shortSlug,
+        title: props.review.slug,
         href: '',
     },
 ];
@@ -58,7 +59,7 @@ const avgRating = computed(() =>
                     <Calendar class="size-5" />
                     <span>{{ review.created_at }}</span>
                 </div>
-                <div class="flex items-center gap-1.5" v-if="review.user.is_email_verified">
+                <div class="flex items-center gap-1.5" v-if="review.user.is_verified">
                     <CheckCircle class="size-5" />
                     <span>Verified user</span>
                 </div>
@@ -77,12 +78,22 @@ const avgRating = computed(() =>
                 </div>
             </div>
             <div class="text-destructive flex gap-6 text-sm [&>*]:cursor-pointer">
-                <DeleteActionLink :href="reviews.destroy({ review: review.slug })" :data="{ to_route: 'home' }" v-if="review.permissions.destroy" />
+                <DeleteActionLink
+                    :href="reviews.destroy({ review: review.slug })"
+                    :data="{ to_route: 'app.home' }"
+                    v-if="review.permissions.destroy"
+                />
                 <ReportModal :reload-only="['review']" :contentId="review.slug" contentType="review" trigger-class="text-destructive text-sm" />
             </div>
             <template v-if="userHasSpecialPermissions()">
                 <Separator />
-                <ReportsTable :reports="review.reports" />
+                <Deferred data="reports">
+                    <template #fallback></template>
+
+                    <template v-if="reports">
+                        <ReportsTable :reports="reports" />
+                    </template>
+                </Deferred>
             </template>
         </MainContainer>
     </AppLayout>

@@ -86,14 +86,19 @@ class Game extends Model
     {
         return $query
             ->select(['games.*'])
-            ->selectSub($this->getScoreSubquery(), 'score');
+            ->gamesWithScore();
+    }
+
+    public function scopeGamesListContent(Builder $query): Builder
+    {
+        return $query
+            ->select(['games.title', 'games.slug', 'games.thumbnail'])
+            ->gamesWithScore();
     }
 
     public function scopeGamesWithScore(Builder $query): Builder
     {
-        return $query
-            ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.released_at'])
-            ->selectSub($this->getScoreSubquery(), 'score');
+        return $query->selectSub($this->getScoreSubquery(), 'score');
     }
 
     private function getScoreSubquery(): Closure

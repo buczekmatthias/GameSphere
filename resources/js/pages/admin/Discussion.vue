@@ -54,7 +54,6 @@ const reloadOnly: string[] = ['discussions'];
                             <FallbackContentAuthor :user="discussion.author" />
                         </TableCell>
                         <TableCell>
-                            <!-- TODO -->
                             <TextLink :href="discussion.discussable">Show {{ discussion.discussable_type }}</TextLink>
                         </TableCell>
                         <TableCell class="text-center">{{ discussion.comments_count }}</TableCell>

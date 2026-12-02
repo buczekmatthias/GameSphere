@@ -36,18 +36,17 @@ test('discussions.destroy will pass only for owner or staff', function (UserRole
 test('discussions.destroy will remove discussion and related files', function () {
     Storage::fake('public');
 
-    $slug = Str::orderedUuid();
-    $commentSlug = Str::orderedUuid();
-    $file = putFakeFile("discussions/{$slug}/{$commentSlug}");
-
     $discussion = Discussion::factory()->create();
+    $commentSlug = Str::orderedUuid();
+    $file = putFakeFile("discussions/{$discussion->slug}/{$commentSlug}");
+
     Comment::factory()->for($discussion)->create([
         'slug' => $commentSlug,
         'content' => 'Example comment content',
         'media' => [$file]
     ]);
 
-    Storage::disk('public')->assertExists("discussions/{$slug}/{$commentSlug}/{$file}");
+    Storage::disk('public')->assertExists("discussions/{$discussion->slug}/{$commentSlug}/{$file}");
 
     $this
        ->actingAs($discussion->author)

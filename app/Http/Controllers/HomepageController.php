@@ -11,36 +11,37 @@ use Inertia\Response;
 
 class HomepageController extends Controller
 {
-    public function __invoke(string $type = 'newest'): Response
+    public function __invoke(HomepageSortingType $type = HomepageSortingType::NEWEST): Response
     {
         return Inertia::render('app/Homepage', [
             'games' => Inertia::defer(
                 function () use ($type) {
-                    return Cache::flexible("homepage_$type", [180, 300], function () use ($type) {
-                        $games = $type === 'upcoming' ? Game::query() : Game::gamesWithScore();
+                    return Cache::flexible("homepage_{$type->value}", [180, 300], function () use ($type) {
+                        $games = Game::query()
+                            ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.released_at'])
+                            ->when($type !== HomepageSortingType::UPCOMING, fn ($q) => $q->gamesWithScore());
 
-                        $games = match ($type) {
-                            'newest' => $games
-                                ->orderBy('released_at', 'DESC')
-                                ->where('released_at', '<=', now()->endOfDay()),
-                            'most_popular' => $games->whereHas('favoriteUsers')
+                        match ($type) {
+                            HomepageSortingType::NEWEST => $games
+                                ->where('released_at', '<=', now()->endOfDay())
+                                ->orderBy('released_at', 'DESC'),
+                            HomepageSortingType::MOST_POPULAR => $games->whereHas('favoriteUsers')
                                 ->withCount('favoriteUsers')
                                 ->orderBy('favorite_users_count', 'DESC'),
-                            'upcoming' => $games
-                                ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.released_at'])
-                                ->orderBy('released_at', 'DESC')
-                                ->whereBetween('released_at', [now()->startOfDay()->addDay(), now()->endOfYear()->addYear()->addDay()]),
+                            HomepageSortingType::UPCOMING => $games
+                                ->whereBetween('released_at', [now()->startOfDay()->addDay(), now()->endOfYear()->addYear()->addDay()])
+                                ->orderBy('released_at', 'DESC'),
                         };
 
                         return GamesListResource::collection($games->limit(40)->get());
                     });
                 }
             ),
-            'activeType' => $type,
-            'types' => array_map(
-                fn ($t) => ['name' => $t, 'route' => route('home', ['type' => $t])],
+            'activeType' => $type->value,
+            'types' => Inertia::once(fn () => array_map(
+                fn ($t) => ['name' => $t, 'route' => route('app.home', ['type' => $t])],
                 array_column(HomepageSortingType::cases(), 'value')
-            )
+            ))
         ]);
     }
 }

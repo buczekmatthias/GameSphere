@@ -1,6 +1,5 @@
 import { userCanAddGame, userHasSpecialPermissions } from '@/composables/useCanInteract';
 import { useCurrentUser } from '@/composables/useUser';
-import { home } from '@/routes';
 import admin from '@/routes/admin';
 import discussions from '@/routes/discussions';
 import games from '@/routes/games';
@@ -29,7 +28,7 @@ export function getNavigationElements(): { [key: string]: NavItem[] } {
         app: [
             {
                 title: 'Home',
-                href: home(),
+                href: '/',
                 icon: Home,
             },
         ],
@@ -102,43 +101,36 @@ export function getAdminNavigationElements(): NavItem[] {
             title: 'Games',
             href: admin.games.index(),
             icon: Gamepad2,
-            group: 'admin.games',
         },
         {
             title: 'Reviews',
             href: admin.reviews.index(),
             icon: Star,
-            group: 'admin.reviews',
         },
         {
             title: 'Discussions',
             href: admin.discussions.index(),
             icon: Rss,
-            group: 'admin.discussions',
         },
         {
             title: 'Comments',
             href: admin.comments.index(),
             icon: MessageCircle,
-            group: 'admin.comments',
         },
         {
             title: 'Genres',
             href: admin.genres.index(),
             icon: Blocks,
-            group: 'admin.genres',
         },
         {
             title: 'Users',
             href: admin.users.index(),
             icon: UserIcon,
-            group: 'admin.users',
         },
         {
             title: 'Reports',
             href: admin.reports.index(),
             icon: MessageCircleWarning,
-            group: 'admin.reports',
         },
     ];
 }

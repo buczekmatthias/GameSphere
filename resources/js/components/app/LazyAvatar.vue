@@ -15,7 +15,6 @@ const imageLoaded = ref<boolean>(false);
 const imageError = ref<boolean>(false);
 
 const hasValidSrc = computed(() => {
-    console.log(typeof props.src, props.src);
     return props.src && props.src.trim() !== '' && props.src !== undefined;
 });
 
@@ -53,6 +52,13 @@ onMounted(() => {
     if (!hasValidSrc.value) {
         imageError.value = true;
     }
+
+    // Auto crash after 90s
+    setTimeout(() => {
+        if (!imageLoaded.value) {
+            imageError.value = true;
+        }
+    }, 90000);
 });
 
 onUnmounted(() => {

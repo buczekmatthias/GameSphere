@@ -8,11 +8,12 @@ import MainContainer from '@/components/app/MainContainer.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import discussions from '@/routes/discussions';
-import type { BreadcrumbItem, Discussion as DiscussionType } from '@/types';
-import { Head } from '@inertiajs/vue3';
+import type { BreadcrumbItem, DiscussionComment, Discussion as DiscussionType, Pagination } from '@/types';
+import { Deferred, Head } from '@inertiajs/vue3';
 
 const props = defineProps<{
     discussion: DiscussionType;
+    comments?: Pagination & { data: DiscussionComment[] };
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -21,7 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: discussions.index(),
     },
     {
-        title: props.discussion.shortTitle,
+        title: props.discussion.title,
         href: discussions.show({ discussion: props.discussion.slug }),
     },
 ];
@@ -31,13 +32,19 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head :title="discussion.title" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-6">
+        <MainContainer class="flex flex-col gap-6">
             <DiscussionBaseInformation :discussion />
 
             <div class="flex flex-col gap-4">
-                <PaginatedContent :pagination="discussion.comments" pagination-position="bottom">
-                    <Comment :comment v-for="comment in discussion.comments.data" :key="comment.slug" back-to-discussion />
-                </PaginatedContent>
+                <Deferred data="comments">
+                    <template #fallback></template>
+
+                    <template v-if="comments">
+                        <PaginatedContent :pagination="comments" pagination-position="bottom">
+                            <Comment :comment v-for="comment in comments.data" :key="comment.slug" back-to-discussion />
+                        </PaginatedContent>
+                    </template>
+                </Deferred>
                 <LoginRequired>
                     <LockedDiscussion :is-locked="discussion.is_locked && !discussion.permissions.lock">
                         <NewCommentForm :discussion-slug="discussion.slug" />

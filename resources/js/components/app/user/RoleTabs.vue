@@ -1,26 +1,23 @@
 <script setup lang="ts">
 import users from '@/routes/users';
-import { RouteQueryOptions } from '@/wayfinder';
+import { UserListSearchData } from '@/types/filters';
 import { Link } from '@inertiajs/vue3';
-import { capitalize, computed } from 'vue';
+import { capitalize } from 'vue';
 
 defineProps<{
     roles: string[];
     total: number;
     reloadOnly: string[];
+    filters: UserListSearchData;
 }>();
-
-const queryWithoutRole = computed((): RouteQueryOptions => ({ query: { contains: '' } }));
-const noRole = true;
-const r = '';
 </script>
 
 <template>
     <div class="flex gap-2.5 overflow-auto py-1.5 text-sm text-nowrap">
         <Link
-            :href="users.index(queryWithoutRole)"
+            :href="users.index({ query: { contains: filters.contains } })"
             class="rounded-md px-2 py-1.5"
-            :class="{ 'bg-primary text-background pointer-events-none': noRole, 'hover:bg-primary/20 duration-150': !noRole }"
+            :class="{ 'bg-primary text-background pointer-events-none': !filters.role, 'hover:bg-primary/20 duration-150': filters.role }"
             :only="reloadOnly"
             as="button"
         >
@@ -29,11 +26,11 @@ const r = '';
         <Link
             v-for="role in roles"
             :key="role"
-            :href="users.index({ mergeQuery: { role: r } })"
+            :href="users.index({ mergeQuery: { role } })"
             class="rounded-md px-2 py-1.5"
             :class="{
-                'bg-primary text-background pointer-events-none': r === role,
-                'hover:bg-primary/30 duration-150': r !== role,
+                'bg-primary text-background pointer-events-none': filters.role === role,
+                'hover:bg-primary/30 duration-150': filters.role !== role,
             }"
             :only="reloadOnly"
             as="button"

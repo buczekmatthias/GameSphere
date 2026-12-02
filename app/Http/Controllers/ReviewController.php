@@ -7,6 +7,7 @@ use App\Models\Game;
 use App\Http\Requests\Review\StoreRequest;
 use App\Http\Resources\Games\GamesListResource;
 use App\Http\Resources\Games\GameReviewResource;
+use App\Http\Resources\Report\UserReportsTableResource;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
@@ -24,7 +25,16 @@ class ReviewController extends Controller
         ]);
 
         return Inertia::render('app/review/Show', [
-            'review' => GameReviewResource::make($review)
+            'review' => GameReviewResource::make($review),
+            'reports' => request()->user()?->isStaff()
+                ? Inertia::defer(fn () => UserReportsTableResource::collection(
+                    $review->reports()
+                        ->select(['slug', 'status', 'reason', 'created_at', 'user_id', 'reportable_id', 'reportable_type'])
+                        ->with(['user:id,name,username'])
+                        ->orderBy('created_at', 'DESC')
+                        ->paginate(25)
+                ))
+                : []
         ]);
     }
 

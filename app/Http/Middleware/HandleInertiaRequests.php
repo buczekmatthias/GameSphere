@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Resources\User\CurrentUserResource;
+use App\Http\Resources\User\UserResource;
 use App\Services\ReportsServices;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
             parent::share($request),
             [
                 'auth' => [
-                    'user' => $request->user() ? CurrentUserResource::make($request->user()) : ['name' => 'Guest', 'avatar' => null, 'role' => 'guest'],
+                    'user' => $request->user() ? UserResource::make($request->user()) : ['name' => 'Guest', 'avatar' => null, 'role' => 'guest'],
                 ],
                 'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
                 'can_user' => [

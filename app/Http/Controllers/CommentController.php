@@ -6,6 +6,7 @@ use App\Http\Requests\Comment\StoreRequest;
 use App\Http\Requests\Comment\UpdateRequest;
 use App\Http\Resources\Comment\EditCommentResource;
 use App\Http\Resources\Comment\ShowCommentResource;
+use App\Http\Resources\Report\UserReportsTableResource;
 use App\Models\Comment;
 use App\Models\Discussion;
 use Illuminate\Http\RedirectResponse;
@@ -29,6 +30,15 @@ class CommentController extends Controller
 
         return Inertia::render('app/comment/Show', [
             'comment' => ShowCommentResource::make($comment),
+            'reports' => request()->user()?->isStaff()
+                ? Inertia::defer(fn () => UserReportsTableResource::collection(
+                    $comment->reports()
+                        ->select(['slug', 'status', 'reason', 'created_at', 'user_id', 'reportable_id', 'reportable_type'])
+                        ->with(['user:id,name,username'])
+                        ->orderBy('created_at', 'DESC')
+                        ->paginate(25)
+                ))
+                : []
         ]);
     }
 
@@ -137,7 +147,7 @@ class CommentController extends Controller
         }
 
         return request()->has('to_homepage')
-            ? to_route('home')
+            ? to_route('app.home')
             : back();
     }
 }

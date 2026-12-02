@@ -4,7 +4,7 @@ import { Method } from '@inertiajs/core';
 import { Link } from '@inertiajs/vue3';
 
 interface Props {
-    href: RouteDefinition<any>;
+    href: RouteDefinition<any> | string;
     tabindex?: number;
     method?: Method;
     as?: string;
@@ -17,7 +17,7 @@ withDefaults(defineProps<Props>(), {
 
 <template>
     <Link
-        :href="href.url"
+        :href="typeof href === 'string' ? href : href.url"
         :tabindex="tabindex"
         :method="method"
         :as="as"

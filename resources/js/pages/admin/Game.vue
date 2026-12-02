@@ -51,8 +51,8 @@ const reloadOnly: string[] = ['games'];
                         <TableCell>
                             <TooltipProvider>
                                 <Tooltip>
-                                    <TooltipTrigger as-child>
-                                        <p>{{ game.short_description }}</p>
+                                    <TooltipTrigger as-child class="max-w-80 truncate">
+                                        <p>{{ game.description }}</p>
                                     </TooltipTrigger>
                                     <TooltipContent class="max-w-[70vw] text-wrap lg:max-w-[40vw]">
                                         <p>{{ game.description }}</p>

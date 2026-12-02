@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card';
 import games from '@/routes/games';
 import reviews from '@/routes/reviews';
 import { Review } from '@/types';
+import { Link } from '@inertiajs/vue3';
 import { Star } from 'lucide-vue-next';
 
 withDefaults(
@@ -30,7 +31,10 @@ withDefaults(
         <p>{{ review.content }}</p>
         <div class="flex gap-4 text-sm">
             <p class="text-muted-foreground text-sm">{{ review.created_at }}</p>
-            <DeleteActionLink :href="reviews.destroy({ review: review.slug })" v-if="review.permissions.destroy" />
+            <template v-if="review.permissions.destroy">
+                <DeleteActionLink :href="reviews.destroy({ review: review.slug })" />
+                <Link :href="reviews.show({ review })" as="button">View</Link>
+            </template>
             <ReportModal :contentId="review.slug" contentType="review" trigger-class="text-destructive text-sm" />
             <TextLink
                 v-if="withLink && review.game"

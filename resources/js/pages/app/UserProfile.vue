@@ -18,17 +18,9 @@ import { Head, Link } from '@inertiajs/vue3';
 import { CheckCircle, Settings } from 'lucide-vue-next';
 import { capitalize } from 'vue';
 
-interface UserProfile extends User {
-    created_games: Pagination & { data: Game[] };
-    games: Pagination & { data: Game[] };
-    genres: Pagination & { data: Genre[] };
-    reviews: Pagination & { data: Review[] };
-    discussions: Pagination & { data: Discussion[] };
-    comments: Pagination & { data: DiscussionComment[] };
-}
-
 const props = defineProps<{
-    user: UserProfile;
+    user: User;
+    content: Pagination & { data: Game[] | Genre[] | Review[] | Discussion[] | DiscussionComment[] };
     tabs: TabNavigationItem[];
     activeTab: 'created_games' | 'games' | 'genres' | 'reviews' | 'discussions' | 'comments';
 }>();
@@ -55,7 +47,7 @@ const { getInitials } = useInitials();
     <Head :title="`${user.name}\'s profile | ${capitalize(activeTab)}`" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
+        <MainContainer class="flex flex-col gap-4">
             <div
                 class="grid gap-4"
                 :class="userCanInteract() ? 'ml:grid-cols-[auto_1fr_auto] grid-cols-[1fr_auto]' : 'grid-cols-1 md:grid-cols-[auto_1fr]'"
@@ -80,7 +72,7 @@ const { getInitials } = useInitials();
                         <div>
                             <div class="mb-0.5 flex items-center gap-2">
                                 <p class="text-2xl">{{ user.name }}</p>
-                                <TooltipProvider v-if="user.email_verified_at">
+                                <TooltipProvider v-if="user.is_verified">
                                     <Tooltip>
                                         <TooltipTrigger as-child>
                                             <CheckCircle class="text-primary mt-1 size-4" />
@@ -98,8 +90,8 @@ const { getInitials } = useInitials();
                     <p>Joined {{ user.created_at }}</p>
                 </div>
             </div>
-            <TabNavigation :tabs="tabs" :active-tab :reload-only="['activeTab', 'user']" />
-            <UserProfileTab :type="activeTab" :content="user[activeTab]" />
+            <TabNavigation :tabs="tabs" :active-tab :reload-only="['activeTab', 'content']" />
+            <UserProfileTab :type="activeTab" :content />
         </MainContainer>
     </AppLayout>
 </template>

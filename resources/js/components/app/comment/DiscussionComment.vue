@@ -31,6 +31,9 @@ withDefaults(
         <div class="flex w-full items-center gap-5">
             <p class="text-muted-foreground text-sm">{{ comment.created_at }}</p>
             <ReportModal :contentId="comment.slug" contentType="comment" triggerClass="text-destructive text-sm" />
+            <template v-if="comment.permissions.destroy">
+                <Link :href="comments.show({ comment })" as="button">View</Link>
+            </template>
             <Link
                 as="button"
                 :href="comments.edit({ comment: comment.slug })"

@@ -21,7 +21,7 @@ const form = useForm({
 });
 
 const submit = () => {
-    form.submit(security.login(), {
+    form.post(security.login().url, {
         onFinish: () => form.reset('password'),
     });
 };

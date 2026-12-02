@@ -2,27 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GameCreatorRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class GameCreatorRequestController extends Controller
 {
-	/**
-	 * Handle the incoming request.
-	 */
-	public function __invoke(): RedirectResponse
-	{
-		if (!GameCreatorRequest::where('user_id', request()->user()->id)->exists()) {
-			$request = GameCreatorRequest::make([
-				'slug' => Str::uuid()
-			]);
+    /**
+     * Handle the incoming request.
+     */
+    public function __invoke(Request $request): RedirectResponse
+    {
+        $request
+            ->user()
+            ->gameCreatorRequest()
+            ->firstOrCreate([], ['slug' => (string) Str::orderedUuid()]);
 
-			$request->user()->associate(request()->user());
-			$request->save();
-		}
-
-		return back();
-	}
+        return back();
+    }
 }

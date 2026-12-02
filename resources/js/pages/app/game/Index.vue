@@ -1,25 +1,16 @@
 <script setup lang="ts">
-import ContentWithFallback from '@/components/app/ContentWithFallback.vue';
 import Game from '@/components/app/Game.vue';
-import GamesListFilter, { FilterData } from '@/components/app/game/GamesListFilter.vue';
+import GamesListFilter from '@/components/app/game/GamesListFilter.vue';
 import SearchHeaderText from '@/components/app/game/SearchHeaderText.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import GameSkeleton from '@/components/fallbacks/GameSkeleton.vue';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/AppLayout.vue';
 import gamesRoutes from '@/routes/games';
 import { BreadcrumbItem, Game as GameType, Pagination } from '@/types';
-import { Deferred, Head, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
-
-export interface SearchData {
-    title?: string;
-    released_after?: string;
-    released_before?: string;
-    genre?: string;
-}
+import { GameListSearchData } from '@/types/filters';
+import { Deferred, Head } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -28,65 +19,55 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-defineProps<{
+const props = defineProps<{
     games?: Pagination & { data: GameType[] };
     genres?: string[];
+    filters: GameListSearchData;
 }>();
 
-const title = ref<string>('');
-const searchConditions = ref<FilterData>({
-    released_after: '',
-    released_before: '',
-    genre: '',
+const searchConditions = ref<GameListSearchData>({
+    title: props.filters.title || '',
+    released_after: props.filters.released_after,
+    released_before: props.filters.released_before,
+    genre: props.filters.genre || '',
 });
 
-const searchEntries = () => {
-    let data: Partial<SearchData> = {};
+const reloadOnly = ['games', 'genres', 'filters'];
 
-    if (title.value) data.title = title.value;
-
-    data = {
-        ...data,
-        ...Object.entries(searchConditions.value)
-            .filter(([, value]) => value !== null && value !== undefined && value !== '')
-            .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {}),
-    };
-
-    router.reload({ only: reloadOnly, data });
-};
-
-const reloadOnly = ['games'];
-
-// const isQueried = computed(
-//     (): boolean =>
-//         ziggy.value.query.title !== undefined ||
-//         ziggy.value.query.released_after !== undefined ||
-//         ziggy.value.query.released_before !== undefined ||
-//         ziggy.value.query.genre !== undefined,
-// );
+const isQueried = computed(
+    (): boolean =>
+        searchConditions.value.title !== undefined ||
+        searchConditions.value.released_after !== undefined ||
+        searchConditions.value.released_before !== undefined ||
+        searchConditions.value.genre !== undefined,
+);
 </script>
 
 <template>
     <Head title="Games" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
-            <div class="ml:grid-cols-[1fr_auto_auto] grid grid-cols-2 gap-2">
-                <Input type="text" v-model="title" class="max-ml:col-span-full" placeholder="Game title" @keyup.enter="searchEntries" />
-                <GamesListFilter @update-search-conditions="searchConditions = $event" :genres />
-                <Button type="submit" @click="searchEntries"> Search </Button>
-            </div>
+        <MainContainer class="flex flex-col gap-4">
+            <GamesListFilter v-model="searchConditions" :genres :reloadOnly />
+
             <Deferred data="games">
                 <template #fallback>
-                    <GameSkeleton />
+                    <GameSkeleton :has-queries="isQueried" />
                 </template>
 
-                <SearchHeaderText :total="games!.meta.total" :query="{}" />
-                <ContentWithFallback :has-value="games!.data.length > 0">
-                    <PaginatedContent container-class="games-grid" :pagination="games!" :reload-only pagination-position="bottom">
-                        <Game v-for="game in games!.data" :key="game.title" :game />
+                <template v-if="games">
+                    <SearchHeaderText :total="games.meta.total" :filters />
+                    <PaginatedContent
+                        v-if="games.data.length > 0"
+                        container-class="games-grid"
+                        :pagination="games"
+                        :reload-only
+                        pagination-position="bottom"
+                    >
+                        <Game v-for="game in games.data" :key="game.title" :game />
                     </PaginatedContent>
-                </ContentWithFallback>
+                    <p v-else>Nothing to show</p>
+                </template>
             </Deferred>
         </MainContainer>
     </AppLayout>

@@ -28,7 +28,7 @@ class StoreRequest extends FormRequest
 
         return [
             'content' => ['string', 'required'],
-            'game_slug' => ['required', 'uuid', 'exists:games,slug'],
+            'game_slug' => ['required', 'uuid', Rule::exists('games', 'slug')],
             'ratings' => ['required', Rule::array($keys), 'required_array_keys:'.implode(",", $keys)],
             'ratings.*' => ['numeric', 'required', 'between:1,5'],
         ];

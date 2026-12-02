@@ -2,32 +2,9 @@
 
 use App\Enum\UserRole;
 use App\Models\Comment;
-use App\Models\Discussion;
-use App\Models\Genre;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
-beforeEach(function () {
-    Storage::fake('public');
-
-    $user = User::factory()->create();
-
-    $discussion = Discussion::factory()
-        ->for(Genre::factory()->create(), 'discussable')
-        ->for($user, 'author')
-        ->create();
-
-    $slug = Str::orderedUuid();
-    $fileName = Str::orderedUuid().".png";
-
-    $this->comment = Comment::factory()
-        ->for($discussion)
-        ->for($user)
-        ->create(['slug' => $slug, 'media' => [$fileName]]);
-
-    Storage::disk('public')->put("discussions/{$discussion->slug}/{$slug}/{$fileName}", 'fake');
-});
 
 function validCommentUpdatePayload(Comment $comment, array $override = []): array
 {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue';
-import { home } from '@/routes';
+import app from '@/routes/app';
 import type { BreadcrumbItemType } from '@/types';
 
 interface Props {
@@ -17,7 +17,7 @@ withDefaults(defineProps<Props>(), {
         :breadcrumbs="[
             {
                 title: 'Home',
-                href: home(),
+                href: app.home(),
             },
             ...breadcrumbs,
         ]"
