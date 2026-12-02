@@ -18,7 +18,8 @@ class HomepageController extends Controller
                 function () use ($type) {
                     return Cache::flexible("homepage_{$type->value}", [180, 300], function () use ($type) {
                         $games = Game::query()
-                            ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.released_at'])
+                            ->gamesListContent()
+                            ->addSelect(['games.released_at'])
                             ->when($type !== HomepageSortingType::UPCOMING, fn ($q) => $q->gamesWithScore());
 
                         match ($type) {
