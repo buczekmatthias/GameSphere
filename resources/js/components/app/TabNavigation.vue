@@ -53,7 +53,7 @@ onMounted(() => {
             :class="
                 activeTab === tab.name
                     ? 'border-b-primary active pointer-events-none dark:text-slate-50'
-                    : 'text-muted-foreground border-transparent duration-150 hover:border-b-slate-200'
+                    : 'text-muted-foreground/70 hover:text-foreground/80 border-transparent duration-150'
             "
         >
             {{ capitalize(tab.name.replace('_', ' ')) }}

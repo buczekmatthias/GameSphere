@@ -92,7 +92,8 @@ class Game extends Model
     public function scopeGamesListContent(Builder $query): Builder
     {
         return $query
-            ->select(['games.title', 'games.slug', 'games.thumbnail'])
+            ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.user_id'])
+            ->with(['creator:id,name,username'])
             ->gamesWithScore();
     }
 
