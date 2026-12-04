@@ -51,7 +51,7 @@ const getScore = (ratings: ReviewRatings) => {
     <Head title="Reviews" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="reviews" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="review in reviews.data" :key="review.slug">

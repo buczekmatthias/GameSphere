@@ -18,9 +18,9 @@ class HomepageController extends Controller
                 function () use ($type) {
                     return Cache::flexible("homepage_{$type->value}", [180, 300], function () use ($type) {
                         $games = Game::query()
-                            ->gamesListContent()
+                            ->gameContent()
                             ->addSelect(['games.released_at'])
-                            ->when($type !== HomepageSortingType::UPCOMING, fn ($q) => $q->gamesWithScore());
+                            ->when($type !== HomepageSortingType::UPCOMING, fn($q) => $q->gamesWithScore());
 
                         match ($type) {
                             HomepageSortingType::NEWEST => $games
@@ -39,10 +39,10 @@ class HomepageController extends Controller
                 }
             ),
             'activeType' => $type->value,
-            'types' => Inertia::once(fn () => array_map(
-                fn ($t) => ['name' => $t, 'route' => route('app.home', ['type' => $t])],
+            'types' => Inertia::once(fn() => array_map(
+                fn($t) => ['name' => $t, 'route' => route('app.home', ['type' => $t])],
                 array_column(HomepageSortingType::cases(), 'value')
-            ))
+            )),
         ]);
     }
 }

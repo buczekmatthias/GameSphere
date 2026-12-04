@@ -60,7 +60,7 @@ const submitForm = () => {
     <Head title="Create review" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-3xl flex-col gap-6">
+        <MainContainer class="gap-6">
             <GoBackLink :href="games.show({ game: game.slug })" />
             <HeadingSmall title="Create new review" :description="`Game: ${game.title} (${game.slug})`" />
             <FormBox>

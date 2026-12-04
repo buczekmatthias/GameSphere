@@ -42,7 +42,7 @@ const description = computed((): string =>
     <Head :title="genre.name" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-2">
+        <MainContainer class="gap-2">
             <div class="flex items-center justify-between gap-3">
                 <Heading :title="genre.name" :description />
                 <CanInteract>

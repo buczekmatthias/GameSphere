@@ -74,7 +74,7 @@ const submitForm = (): void => {
     <Head title="Edit game" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
+        <MainContainer>
             <GoBackLink :href="games.show({ game: props.game.slug })" />
 
             <GameTitle :error="form.errors.title" v-model="form.title" />

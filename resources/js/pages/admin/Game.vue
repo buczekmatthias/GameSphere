@@ -43,7 +43,7 @@ const reloadOnly: string[] = ['games'];
     <Head title="Games" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="games" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="game in games.data" :key="game.slug">

@@ -64,7 +64,7 @@ const submitForm = () => {
     <Head title="Create discussion" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-3xl flex-col gap-5">
+        <MainContainer class="gap-5">
             <GoBackLink :href="computedItem.route" />
             <HeadingSmall title="Create new discussion" :description="`${capitalize(type)}: ${computedItem.display} (${item.slug})`" />
 

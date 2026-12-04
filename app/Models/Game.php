@@ -89,11 +89,17 @@ class Game extends Model
             ->gamesWithScore();
     }
 
-    public function scopeGamesListContent(Builder $query): Builder
+    public function scopeGameContent(Builder $query): Builder
     {
         return $query
             ->select(['games.title', 'games.slug', 'games.thumbnail', 'games.user_id'])
-            ->with(['creator:id,name,username'])
+            ->with(['creator:id,name,username']);
+    }
+
+    public function scopeGamesListContent(Builder $query): Builder
+    {
+        return $query
+            ->gameContent()
             ->gamesWithScore();
     }
 
@@ -107,12 +113,12 @@ class Game extends Model
         $keys = ReviewKey::cases();
 
         $sum = collect($keys)
-            ->map(fn (ReviewKey $key) => "CAST(ratings->>'{$key->value}' AS DECIMAL)")
+            ->map(fn(ReviewKey $key) => "CAST(ratings->>'{$key->value}' AS DECIMAL)")
             ->implode(' + ');
 
         $count = count($keys);
 
-        return fn ($q) => $q->from('reviews')
+        return fn($q) => $q->from('reviews')
             ->whereColumn('reviews.game_id', 'games.id')
             ->selectRaw("COALESCE(AVG(({$sum}) / {$count}.0), 0)");
     }

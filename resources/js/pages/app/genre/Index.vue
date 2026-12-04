@@ -33,7 +33,7 @@ const searchByName = () => router.visit(genresRoutes.index(name.value ? { query:
     <Head title="Genres" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="grid gap-4">
+        <MainContainer class="grid">
             <Deferred data="genres">
                 <template #fallback>
                     <div class="flex gap-2">

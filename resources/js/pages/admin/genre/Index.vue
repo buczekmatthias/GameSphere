@@ -53,7 +53,7 @@ const submit = () => {
     <Head title="Genres" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <div class="flex items-center justify-between gap-4">
                 <p class="text-3xl">Genres</p>
                 <Dialog v-model:open="openDialog">

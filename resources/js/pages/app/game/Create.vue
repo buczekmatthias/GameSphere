@@ -60,7 +60,7 @@ const submitForm = () => {
     <Head title="Add new game" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-6xl flex-col gap-6">
+        <MainContainer class="gap-6">
             <GameTitle :error="form.errors.title" v-model="form.title" />
 
             <GameDescription :error="form.errors.description" v-model="form.description" />
