@@ -33,7 +33,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head :title="comment.user ? `Comment by ${comment.user.name}` : 'Discussion comment'" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <Comment :comment :as-card="false" />
 
             <div class="flex flex-col gap-4">

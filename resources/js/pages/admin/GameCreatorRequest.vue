@@ -24,7 +24,7 @@ const reloadOnly: string[] = ['requests'];
     <Head title="Requests to become game creator" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <Heading title="Requests to become game creator" />
 
             <PaginatedContent :pagination="requests" :reload-only pagination-position="bottom">

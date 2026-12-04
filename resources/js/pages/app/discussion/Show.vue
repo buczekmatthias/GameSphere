@@ -32,7 +32,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head :title="discussion.title" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-6">
+        <MainContainer class="gap-6">
             <DiscussionBaseInformation :discussion />
 
             <div class="flex flex-col gap-4">

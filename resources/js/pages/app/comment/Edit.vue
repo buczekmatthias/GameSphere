@@ -75,7 +75,7 @@ const getBackLinkHref = (): RouteDefinition<'get'> =>
     <Head title="Discussion comment" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-6">
+        <MainContainer class="gap-6">
             <GoBackLink :href="getBackLinkHref()" />
             <FormBox>
                 <Label html-for="content">Content</Label>

@@ -43,7 +43,7 @@ const avgRating = computed(() =>
     <Head :title="`Review by ${review.user.name}`" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-4xl flex-col gap-6">
+        <MainContainer class="gap-6">
             <div class="flex items-center gap-3">
                 <Link class="flex gap-3" :href="users.profile({ user: review.user.username })">
                     <UserInfo :show-username="true" :user="review.user" />

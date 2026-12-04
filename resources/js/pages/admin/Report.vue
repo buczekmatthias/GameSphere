@@ -39,7 +39,7 @@ const reloadOnly: string[] = ['reports'];
     <Head title="Dashboard" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="reports" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="report in reports.data" :key="report.slug">

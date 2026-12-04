@@ -47,7 +47,7 @@ const { getInitials } = useInitials();
     <Head :title="`${user.name}\'s profile | ${capitalize(activeTab)}`" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <div
                 class="grid gap-4"
                 :class="userCanInteract() ? 'ml:grid-cols-[auto_1fr_auto] grid-cols-[1fr_auto]' : 'grid-cols-1 md:grid-cols-[auto_1fr]'"

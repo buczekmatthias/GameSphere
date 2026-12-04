@@ -47,7 +47,7 @@ const reloadOnly: string[] = ['comments'];
     <Head title="Comments" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="comments" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="comment in comments.data" :key="comment.slug">

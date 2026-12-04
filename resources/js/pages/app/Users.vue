@@ -46,7 +46,7 @@ const reloadOnly = ['users', 'filters'];
     <Head title="Users" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-3xl flex-col gap-4">
+        <MainContainer>
             <Deferred data="users">
                 <template #fallback>
                     <UsersIndexSkeleton />

@@ -47,7 +47,7 @@ const isQueried = computed(
     <Head title="Games" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <GamesListFilter v-model="searchConditions" :genres :reloadOnly />
 
             <Deferred data="games">

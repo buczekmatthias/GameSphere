@@ -60,7 +60,7 @@ const getAction = computed(
     <Head :title="game.title" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <GameDetails :game :user-lists />
 
             <template v-if="game.is_released">

@@ -69,7 +69,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
     <Head title="Users" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <div class="flex items-start space-y-1 max-md:flex-col md:items-center md:justify-between">
                 <HeadingSmall
                     title="Game creator join requests"
