@@ -137,7 +137,7 @@
     --vis-tooltip-backdrop-filter: none !important;
     --vis-text-color: 0, 0%, 70%;
 
-    --preview: hsla(0, 0%, 10%, 0.85);
+    --preview: hsla(0, 0%, 10%, 0.95);
 }
 
 .dark {

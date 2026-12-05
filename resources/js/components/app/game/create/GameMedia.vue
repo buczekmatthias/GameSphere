@@ -11,7 +11,7 @@ defineProps<{
     error?: string;
 }>();
 
-const model = defineModel<any>();
+const model = defineModel<File[]>();
 
 const inputKey = ref<number>(0);
 

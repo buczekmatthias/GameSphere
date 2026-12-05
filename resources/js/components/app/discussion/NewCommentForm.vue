@@ -31,26 +31,27 @@ const isFormValid = () => {
 };
 
 const submitForm = () => {
-    newCommentForm
-        .transform((data) => ({ ...data }))
-        .submit(comments.store(), {
-            preserveScroll: true,
-            onSuccess: () => newCommentForm.reset(),
-        });
+    newCommentForm.submit(comments.store(), {
+        only: ['comments'],
+        preserveScroll: true,
+        onSuccess: () => newCommentForm.reset(),
+    });
 };
 </script>
 
 <template>
     <form @submit.prevent="submitForm" class="flex flex-col gap-2">
-        <div class="flex items-center gap-2">
-            <LazyAvatar :src="user.avatar" :alt="user.name" class="h-8 w-8" :fallback="getInitials(user.name)" />
-            <span class="truncate font-medium">{{ user.name }}</span>
+        <div class="grid grid-cols-[1fr_auto]">
+            <div class="flex items-center gap-2">
+                <LazyAvatar :src="user.avatar" :alt="user.name" class="h-8 w-8" :fallback="getInitials(user.name)" />
+                <span class="truncate font-medium">{{ user.name }}</span>
+            </div>
+            <FormButton label="Post" :is-processing="newCommentForm.processing" :disabled="!isFormValid()" />
         </div>
         <FormBox>
             <Textarea id="description" required v-model="newCommentForm.content" class="h-48 resize-none" placeholder="Example content" />
             <InputError :message="newCommentForm.errors.content" />
         </FormBox>
         <CommentMedia :error="newCommentForm.errors.media" v-model="newCommentForm.media" />
-        <FormButton label="Post comment" :is-processing="newCommentForm.processing" :disabled="!isFormValid()" />
     </form>
 </template>
