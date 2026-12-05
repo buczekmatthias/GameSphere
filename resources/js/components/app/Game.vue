@@ -61,8 +61,8 @@ const formatListName = (name: string): string => capitalize(name).replace('_', '
         <div class="flex max-w-full flex-col items-start gap-1">
             <div class="text-muted-foreground flex max-w-full items-center text-xs md:text-sm">
                 <div class="flex items-center gap-1 text-amber-400" v-if="game.score">
-                    <Star class="size-4" />
-                    <p>{{ game.score || 'No reviews' }}</p>
+                    <Star class="size-4 fill-amber-400" />
+                    <p>{{ game.score }}</p>
                 </div>
                 <Dot v-if="game.creator.name && game.score" />
                 <p class="max-w-full truncate">{{ game.creator.name }}</p>

@@ -54,7 +54,7 @@ class GenreController extends Controller
                     ->orderBy('released_at', 'DESC')
                     ->paginate(15, pageName: 'games')
                     ->onEachSide(1)
-            ), 'games'),
+            ), 'games_page'),
             'discussions' => Inertia::defer(fn() => ListDiscussionResource::collection(
                 $genre
                     ->discussions()
@@ -63,7 +63,7 @@ class GenreController extends Controller
                     ->orderBy('created_at', 'DESC')
                     ->paginate(15, pageName: 'discussions')
                     ->onEachSide(1)
-            ), 'discussions'),
+            ), 'discussions_page'),
         ]);
     }
 

@@ -11,10 +11,13 @@ defineProps<{
 </script>
 
 <template>
-    <Card class="grid gap-6 md:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto_auto]">
+    <Card
+        class="grid gap-6 md:grid-cols-2"
+        :class="genre?.is_user_favorite ? 'xl:grid-cols-[1fr_auto_auto_auto_auto]' : 'xl:grid-cols-[1fr_auto_auto_auto]'"
+    >
         <p class="truncate text-xl max-xl:col-span-full">{{ genre.name }}</p>
-        <div class="flex items-center gap-2 text-sm text-amber-300" v-if="genre.is_user_favorite">
-            <Star class="size-5" />
+        <div class="flex items-center gap-2 text-sm text-amber-400" v-if="genre.is_user_favorite">
+            <Star class="size-5 fill-amber-400" />
             <p>Favorite</p>
         </div>
         <div class="flex items-center gap-2 text-sm">
