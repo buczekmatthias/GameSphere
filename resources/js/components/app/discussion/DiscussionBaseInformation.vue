@@ -10,7 +10,7 @@ import games from '@/routes/games';
 import genres from '@/routes/genres';
 import { DiscussableGame, DiscussableGenre, Discussion } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { Blocks, Calendar, Gamepad2, Lock, MessageCircle } from 'lucide-vue-next';
+import { Blocks, Calendar, Gamepad2 } from 'lucide-vue-next';
 
 defineProps<{
     discussion: Discussion;
@@ -22,17 +22,9 @@ defineProps<{
         <FallbackContentAuthor :user="discussion.author" />
         <p class="col-span-full mb-2 text-2xl">{{ discussion.title }}</p>
         <div class="flex flex-wrap gap-3">
-            <div class="flex flex-wrap items-center gap-1" v-if="discussion.is_locked">
-                <Lock class="size-5" />
-                <p>Discussion has been locked</p>
-            </div>
             <div class="flex flex-wrap items-center gap-1">
                 <Calendar class="size-5" />
                 <p>{{ discussion.created_at }}</p>
-            </div>
-            <div class="flex items-center gap-1">
-                <MessageCircle class="size-5" />
-                <p>{{ discussion.comments_count }}</p>
             </div>
             <div class="flex items-center gap-1">
                 <template v-if="discussion.discussable">
@@ -56,7 +48,13 @@ defineProps<{
             <ReportModal trigger-class="text-destructive text-sm" :contentId="discussion.slug" contentType="discussion" />
             <UpdateDiscussionForm v-if="discussion.permissions.update" :old-title="discussion.title" :slug="discussion.slug" />
             <DeleteActionLink :href="discussions.destroy({ discussion: discussion.slug })" v-if="discussion.permissions.destroy" />
-            <Link :href="discussions.lock.toggle({ discussion: discussion.slug })" v-if="discussion.permissions.lock" method="patch" as="button">
+            <Link
+                :href="discussions.lock.toggle({ discussion: discussion.slug })"
+                v-if="discussion.permissions.lock"
+                method="patch"
+                as="button"
+                :only="['discussion']"
+            >
                 <FormActionTap>
                     {{ discussion.is_locked ? 'Unlock' : 'Lock' }}
                 </FormActionTap>

@@ -127,14 +127,14 @@ class DiscussionController extends Controller
         $discussion->load([
             'author:id,avatar,name,username',
             'discussable',
-        ])
-            ->loadCount('comments');
+        ]);
 
         return Inertia::render('app/discussion/Show', [
             'discussion' => ShowDiscussionResource::make($discussion),
             'comments' => Inertia::defer(fn() => DiscussionCommentResource::collection(
                 $discussion
                     ->comments()
+                    ->chaperone('discussion')
                     ->select(['id', 'content', 'media', 'created_at', 'slug', 'user_id'])
                     ->with('user:id,name,username,avatar')
                     ->orderBy('created_at', 'ASC')
