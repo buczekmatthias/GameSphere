@@ -43,7 +43,7 @@ services:
         condition: service_healthy
 
   node:
-    image: node:24
+    image: node:24-alpine
     user: '1000:1000'
     working_dir: /app
     networks:
@@ -56,14 +56,14 @@ services:
       - '5173:5173'
     command: sh -c "[ node_modules/.package-lock.json -nt package-lock.json ] || npm install; until [ -f resources/js/wayfinder/index.ts ]; do sleep 1; done; npm run dev -- --host"
     healthcheck:
-      test: ['CMD-SHELL', 'curl -fs http://localhost:5173/@vite/client > /dev/null || exit 1']
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:5173/@vite/client > /dev/null || exit 1']
       interval: 5s
       timeout: 5s
       retries: 60
       start_period: 30s
 
   postgres:
-    image: postgres:18
+    image: postgres:18-alpine
     user: '1000:1000'
     container_name: gameshpere-postgres
     restart: unless-stopped
