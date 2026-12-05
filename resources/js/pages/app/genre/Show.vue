@@ -26,7 +26,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: genres.index(),
     },
     {
-        title: props.genre.shortName,
+        title: props.genre.name,
         href: genres.show({ genre: props.genre.name }),
     },
 ];
@@ -47,7 +47,7 @@ const description = computed((): string =>
                 <Heading :title="genre.name" :description />
                 <CanInteract>
                     <Link :href="genres.favorite({ genre: genre.slug })" method="post" :only="['genre']">
-                        <Star class="size-6" :class="genre.is_user_favorite ? 'text-amber-300' : 'text-slate-200'" />
+                        <Star class="size-6" :class="genre.is_user_favorite ? 'fill-amber-400 text-amber-400' : 'text-slate-200'" />
                     </Link>
                 </CanInteract>
             </div>
