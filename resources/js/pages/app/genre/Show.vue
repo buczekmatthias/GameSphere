@@ -61,7 +61,7 @@ const description = computed((): string =>
                             <Gamepad2 class="mt-1 size-7" />
                             <p class="text-2xl font-semibold">Games</p>
                         </div>
-                        <PaginatedContent :pagination="games" page-name="games" pagination-position="bottom">
+                        <PaginatedContent :pagination="games" pagination-position="bottom">
                             <div class="games-grid">
                                 <Game class="w-full shrink-0" v-for="game in games.data" :key="game.title" :game="game" />
                             </div>
@@ -87,7 +87,7 @@ const description = computed((): string =>
                                 </Link>
                             </CanInteract>
                         </div>
-                        <PaginatedContent :pagination="discussions" page-name="discussions" pagination-position="bottom">
+                        <PaginatedContent :pagination="discussions" pagination-position="bottom">
                             <div class="flex flex-col gap-2">
                                 <Discussion v-for="discussion in discussions.data" :key="discussion.title" :discussion="discussion" />
                             </div>

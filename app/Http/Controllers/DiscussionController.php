@@ -30,30 +30,31 @@ class DiscussionController extends Controller
         $filters = $request->validated();
 
         return Inertia::render('app/discussion/Index', [
-            'discussions' => Inertia::defer(fn () => ListDiscussionResource::collection(
+            'discussions' => Inertia::defer(fn() => ListDiscussionResource::collection(
                 Discussion::with([
-                    'author:id,avatar,username,name', 'discussable'
+                    'author:id,avatar,username,name', 'discussable',
                 ])
-                    ->when($filters['title'] ?? null, fn (Builder $query, string $title) => $query->whereLike('title', "%{$title}%"))
+                    ->when($filters['title'] ?? null, fn(Builder $query, string $title) => $query->whereLike('title', "%{$title}%"))
                     ->withCount('comments')
                     ->orderBy('created_at', 'DESC')
                     ->orderBy('id', 'ASC')
                     ->paginate(15)
+                    ->onEachSide(1)
             )),
-            'filters' => $filters
+            'filters' => $filters,
         ]);
     }
 
     public function create(string $type, string $slug): Response
     {
-        $item = match($type) {
+        $item = match ($type) {
             'game' => Game::select(['title', 'slug'])->where('slug', $slug)->firstOrFail(),
             'genre' => Genre::select(['slug', 'name'])->where('slug', $slug)->firstOrFail(),
         };
 
         return Inertia::render('app/discussion/Create', [
             'type' => $type,
-            'item' => $item
+            'item' => $item,
         ]);
     }
 
@@ -67,7 +68,7 @@ class DiscussionController extends Controller
         $slug = (string) Str::orderedUuid();
         $path = "discussions/{$slug}";
         $stored = [];
-        $discussable = match($data['type']) {
+        $discussable = match ($data['type']) {
             'games' => Game::select(['id'])->where('slug', $data['slug'])->firstOrFail(),
             'genres' => Genre::select(['id'])->where('slug', $data['slug'])->firstOrFail()
         };
@@ -78,7 +79,7 @@ class DiscussionController extends Controller
                     ->discussions()
                     ->make([
                         'slug' => $slug,
-                        'title' => $data['title']
+                        'title' => $data['title'],
                     ]);
                 $discussion->user_id = $userId;
                 $discussion->save();
@@ -86,7 +87,7 @@ class DiscussionController extends Controller
                 $commentSlug = (string) Str::orderedUuid();
                 $comment = $discussion->comments()->make([
                     'slug' => $commentSlug,
-                    'content' => $data['content']
+                    'content' => $data['content'],
                 ]);
                 $comment->user_id = $userId;
 
@@ -94,7 +95,7 @@ class DiscussionController extends Controller
                 $commentPath = "{$path}/{$commentSlug}";
 
                 foreach ($data['media'] ?? [] as $file) {
-                    $name = (string) Str::orderedUuid().".{$file->extension()}";
+                    $name = (string) Str::orderedUuid() . ".{$file->extension()}";
                     Storage::putFileAs($commentPath, $file, $name);
                     $stored[] = "{$commentPath}/{$name}";
                     $media[] = $name;
@@ -111,7 +112,7 @@ class DiscussionController extends Controller
             report($e);
 
             throw ValidationException::withMessages([
-                'media' => 'Media upload failed. Please try again.'
+                'media' => 'Media upload failed. Please try again.',
             ]);
         }
 
@@ -125,13 +126,13 @@ class DiscussionController extends Controller
     {
         $discussion->load([
             'author:id,avatar,name,username',
-            'discussable'
+            'discussable',
         ])
             ->loadCount('comments');
 
         return Inertia::render('app/discussion/Show', [
             'discussion' => ShowDiscussionResource::make($discussion),
-            'comments' => Inertia::defer(fn () => DiscussionCommentResource::collection(
+            'comments' => Inertia::defer(fn() => DiscussionCommentResource::collection(
                 $discussion
                     ->comments()
                     ->select(['id', 'content', 'media', 'created_at', 'slug', 'user_id'])
@@ -139,7 +140,8 @@ class DiscussionController extends Controller
                     ->orderBy('created_at', 'ASC')
                     ->orderBy('id', 'ASC')
                     ->paginate(10)
-            ))
+                    ->onEachSide(1)
+            )),
         ]);
     }
 
@@ -165,7 +167,7 @@ class DiscussionController extends Controller
         $path = "discussions/{$discussion->slug}";
 
         DB::transaction(function () use ($discussion) {
-            Report::where('reportable_type', (new Comment)->getMorphClass())
+            Report::where('reportable_type', (new Comment())->getMorphClass())
                 ->whereIn('reportable_id', $discussion->comments()->pluck('id'))
                 ->delete();
             $discussion->reports()->delete();

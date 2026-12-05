@@ -5,18 +5,16 @@ import { Pagination as PaginationType } from '@/types';
 withDefaults(
     defineProps<{
         pagination: PaginationType;
-        pageName?: string;
         reloadOnly?: string[];
-        showCounter?: boolean;
         paginationPosition?: 'top' | 'bottom';
         containerClass?: string;
+        align?: 'start' | 'center' | 'end';
     }>(),
     {
-        pageName: () => 'page',
         reloadOnly: () => [],
-        showCounter: true,
         paginationPosition: () => 'top',
         containerClass: () => 'flex flex-col gap-4',
+        align: () => 'center',
     },
 );
 </script>
@@ -24,11 +22,11 @@ withDefaults(
 <template>
     <div :class="containerClass">
         <Pagination
-            :page-name="pageName"
+            v-if="pagination?.links && pagination?.meta?.last_page !== 1"
             :pagination="pagination"
             :reload-only="reloadOnly"
-            :show-counter="showCounter"
             :class="paginationPosition === 'top' ? 'order-first' : 'order-last'"
+            :align
         />
         <slot />
     </div>

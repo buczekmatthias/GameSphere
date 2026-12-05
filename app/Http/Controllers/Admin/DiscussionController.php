@@ -29,7 +29,7 @@ class DiscussionController extends Controller
         };
 
         return Inertia::render('admin/Discussion', [
-            'discussions' => AdminListDiscussionResource::collection($entries->paginate(50)),
+            'discussions' => AdminListDiscussionResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 }

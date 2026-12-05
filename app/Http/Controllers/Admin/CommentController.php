@@ -30,7 +30,7 @@ class CommentController extends Controller
         };
 
         return Inertia::render('admin/Comment', [
-            'comments' => AdminCommentListResource::collection($entries->paginate(50)),
+            'comments' => AdminCommentListResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 }

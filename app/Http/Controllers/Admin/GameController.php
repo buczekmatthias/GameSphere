@@ -29,7 +29,7 @@ class GameController extends Controller
         };
 
         return Inertia::render('admin/Game', [
-            'games' => AdminGameListResource::collection($entries->paginate(50))
+            'games' => AdminGameListResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 }
