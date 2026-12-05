@@ -97,7 +97,7 @@ const getAction = computed(
                             </CanInteract>
                         </div>
                         <template v-if="content.data.length > 0">
-                            <PaginatedContent :page-name="`${tab}_page`" :pagination="content">
+                            <PaginatedContent :pagination="content">
                                 <template v-if="tab === 'reviews'">
                                     <Review v-for="review in reviews" :key="review.slug" :review />
                                 </template>

@@ -36,22 +36,23 @@ class GameController extends Controller
         $filters = $request->validated();
 
         return Inertia::render('app/game/Index', [
-            'games' => Inertia::defer(fn () => GamesListResource::collection(
+            'games' => Inertia::defer(fn() => GamesListResource::collection(
                 Game::query()
                     ->gamesListContent()
                     ->orderBy('title')
-                    ->when($filters['title'] ?? null, fn (Builder $q, string $title) => $q->whereLike('title', "%{$title}%"))
-                    ->when($filters['genre'] ?? null, fn (Builder $q, string $genre) => $q->whereHas('genre', fn (Builder $sq) => $sq->whereRaw('LOWER(name) = ?', [mb_strtolower($genre)])))
-                    ->when($filters['released_after'] ?? null, fn (Builder $q, string $date) => $q->whereDate('released_at', '>=', $date))
-                    ->when($filters['released_before'] ?? null, fn (Builder $q, string $date) => $q->whereDate('released_at', '<=', $date))
+                    ->when($filters['title'] ?? null, fn(Builder $q, string $title) => $q->whereLike('title', "%{$title}%"))
+                    ->when($filters['genre'] ?? null, fn(Builder $q, string $genre) => $q->whereHas('genre', fn(Builder $sq) => $sq->whereRaw('LOWER(name) = ?', [mb_strtolower($genre)])))
+                    ->when($filters['released_after'] ?? null, fn(Builder $q, string $date) => $q->whereDate('released_at', '>=', $date))
+                    ->when($filters['released_before'] ?? null, fn(Builder $q, string $date) => $q->whereDate('released_at', '<=', $date))
                     ->paginate(30)
+                    ->onEachSide(1)
             )),
-            'genres' => Inertia::defer(fn () => Cache::flexible(
+            'genres' => Inertia::defer(fn() => Cache::flexible(
                 'games_index_genres',
                 [180, 300],
-                fn () => Genre::select('name')->orderBy('name', 'ASC')->pluck('name')
+                fn() => Genre::select('name')->orderBy('name', 'ASC')->pluck('name')
             )),
-            'filters' => $filters
+            'filters' => $filters,
         ]);
     }
 
@@ -61,7 +62,7 @@ class GameController extends Controller
     public function create(): Response
     {
         return Inertia::render('app/game/Create', [
-            'genres' => Genre::select(['slug', 'name'])->orderBy('name')->get()
+            'genres' => Genre::select(['slug', 'name'])->orderBy('name')->get(),
         ]);
     }
 
@@ -86,7 +87,7 @@ class GameController extends Controller
                 $game->creator()->associate($request->user());
 
                 Storage::makeDirectory($path);
-                $name = "thumbnail-".Str::orderedUuid().".{$data['thumbnail']->extension()}";
+                $name = "thumbnail-" . Str::orderedUuid() . ".{$data['thumbnail']->extension()}";
                 Storage::putFileAs($path, $data['thumbnail'], $name);
                 $game->thumbnail = $name;
                 $stored[] = $name;
@@ -94,7 +95,7 @@ class GameController extends Controller
                 $media = [];
 
                 foreach ($data['media'] ?? [] as $file) {
-                    $name = Str::orderedUuid().".{$file->extension()}";
+                    $name = Str::orderedUuid() . ".{$file->extension()}";
                     Storage::putFileAs($path, $file, $name);
                     $media[] = $name;
                     $stored[] = "{$path}/{$name}";
@@ -107,7 +108,7 @@ class GameController extends Controller
                     $discussion = $game->discussions()->make([
                         'slug' => Str::orderedUuid(),
                         'title' => 'Game creator updates',
-                        'is_locked' => true
+                        'is_locked' => true,
                     ]);
                     $discussion->author()->associate($request->user());
                     $discussion->save();
@@ -115,7 +116,7 @@ class GameController extends Controller
                     // Game discussion, used for users to discuss about it before now() > released_at
                     $discussion = $game->discussions()->make([
                         'slug' => Str::orderedUuid(),
-                        'title' => 'Pre-release discussion'
+                        'title' => 'Pre-release discussion',
                     ]);
                     $discussion->author()->associate($request->user());
                     $discussion->save();
@@ -129,7 +130,7 @@ class GameController extends Controller
             report($e);
 
             throw ValidationException::withMessages([
-                'media' => 'Media upload failed. Please try again.'
+                'media' => 'Media upload failed. Please try again.',
             ]);
         }
 
@@ -152,13 +153,13 @@ class GameController extends Controller
 
         $tab = $g->isGameReleased() ? $tab : 'discussions';
 
-        [$resource, $query] = match($tab) {
+        [$resource, $query] = match ($tab) {
             'reviews' => [
                 GameReviewResource::class,
                 $g
                     ->reviews()
                     ->with(['user:id,username,name,avatar,role'])
-                    ->orderBy('created_at', 'DESC')
+                    ->orderBy('created_at', 'DESC'),
             ],
             'discussions' => [
                 GameDiscussionResource::class,
@@ -167,14 +168,14 @@ class GameController extends Controller
                     ->with('author:id,username,name,role,avatar')
                     ->withCount('comments')
                     ->orderBy('created_at', 'DESC')
-                    ->orderBy('id', 'DESC')
+                    ->orderBy('id', 'DESC'),
             ]
         };
 
         return Inertia::render('app/game/Show', [
             'game' => ShowGameResource::make($g),
-            'content' => Inertia::defer(fn () => $resource::collection($query->paginate(30))),
-            'userLists' => Inertia::defer(fn () => UserGameListsServices::checkIfGameIsInAnyUserGamesList($g), 'lists'),
+            'content' => Inertia::defer(fn() => $resource::collection($query->paginate(30))),
+            'userLists' => Inertia::defer(fn() => UserGameListsServices::checkIfGameIsInAnyUserGamesList($g), 'lists'),
             'tab' => $tab,
         ]);
     }
@@ -188,7 +189,7 @@ class GameController extends Controller
 
         $game->load([
             'genre:id,slug,name',
-            'creator:id,avatar,name,username'
+            'creator:id,avatar,name,username',
         ]);
 
         return Inertia::render('app/game/Edit', [
@@ -212,7 +213,7 @@ class GameController extends Controller
         try {
             DB::transaction(function () use ($data, $game, $path, &$obsolete, &$stored) {
                 if (isset($data['thumbnail'])) {
-                    $name = "thumbnail-".Str::orderedUuid().".{$data['thumbnail']->extension()}";
+                    $name = "thumbnail-" . Str::orderedUuid() . ".{$data['thumbnail']->extension()}";
                     Storage::putFileAs($path, $data['thumbnail'], $name);
                     $stored[] = "{$path}/{$name}";
                     $obsolete[] = "{$path}/{$game->thumbnail}";
@@ -234,10 +235,10 @@ class GameController extends Controller
                 $media = $game->media ?? [];
                 $toDelete = array_values(array_intersect($data['media_to_delete'] ?? [], $media));
                 $media = array_values(array_diff($media, $toDelete));
-                $obsolete = array_merge($obsolete, array_map(fn (string $file) => "{$path}/{$file}", $toDelete));
+                $obsolete = array_merge($obsolete, array_map(fn(string $file) => "{$path}/{$file}", $toDelete));
 
                 foreach ($data['media'] ?? [] as $file) {
-                    $name = Str::orderedUuid().".{$file->extension()}";
+                    $name = Str::orderedUuid() . ".{$file->extension()}";
                     Storage::putFileAs($path, $file, $name);
                     $stored[] = "{$path}/{$name}";
                     $media[] = $name;
@@ -251,7 +252,7 @@ class GameController extends Controller
             report($e);
 
             throw ValidationException::withMessages([
-                'media' => 'Media upload failed. Please try again.'
+                'media' => 'Media upload failed. Please try again.',
             ]);
         }
 

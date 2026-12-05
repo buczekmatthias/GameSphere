@@ -21,17 +21,18 @@ class UserListController extends Controller
 
         $users = User::select(['name', 'username', 'role', 'avatar'])
             ->orderBy('name', 'ASC')
-            ->when($filters['contains'] ?? null, fn (Builder $query, string $contains) => $query->where(
-                fn (Builder $q) => $q->whereLike('name', "%{$contains}%")
+            ->when($filters['contains'] ?? null, fn(Builder $query, string $contains) => $query->where(
+                fn(Builder $q) => $q->whereLike('name', "%{$contains}%")
                         ->orWhereLike('username', "%{$contains}%")
             ))
-            ->when($filters['role'] ?? null, fn (Builder $query, string $role) => $query->where('role', $role))
-            ->paginate(30);
+            ->when($filters['role'] ?? null, fn(Builder $query, string $role) => $query->where('role', $role))
+            ->paginate(30)
+            ->onEachSide(1);
 
         return Inertia::render('app/Users', [
-            'users' => Inertia::defer(fn () => SimpleProfileResource::collection($users)),
-            'roles' => Inertia::once(fn () => array_column(UserRole::cases(), 'value')),
-            'filters' => $filters
+            'users' => Inertia::defer(fn() => SimpleProfileResource::collection($users)),
+            'roles' => Inertia::once(fn() => array_column(UserRole::cases(), 'value')),
+            'filters' => $filters,
         ]);
     }
 }

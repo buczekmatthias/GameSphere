@@ -25,7 +25,8 @@ class GameCreatorJoinRequestController extends Controller
                     ->with(['user:id,username,name,avatar'])
                     ->orderBy('created_at', 'DESC')
                     ->paginate(50)
-            )
+                    ->onEachSide(1)
+            ),
         ]);
     }
 

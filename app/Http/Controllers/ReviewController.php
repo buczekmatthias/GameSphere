@@ -21,27 +21,28 @@ class ReviewController extends Controller
     {
         $review->load([
             'user:id,name,username,role,avatar,email_verified_at',
-            'game:id,slug,title,description,thumbnail'
+            'game:id,slug,title,description,thumbnail',
         ]);
 
         return Inertia::render('app/review/Show', [
             'review' => GameReviewResource::make($review),
             'reports' => request()->user()?->isStaff()
-                ? Inertia::defer(fn () => UserReportsTableResource::collection(
+                ? Inertia::defer(fn() => UserReportsTableResource::collection(
                     $review->reports()
                         ->select(['slug', 'status', 'reason', 'created_at', 'user_id', 'reportable_id', 'reportable_type'])
                         ->with(['user:id,name,username'])
                         ->orderBy('created_at', 'DESC')
                         ->paginate(25)
+                        ->onEachSide(1)
                 ))
-                : []
+                : [],
         ]);
     }
 
     public function create(Game $game): Response
     {
         return Inertia::render('app/review/Create', [
-            'game' => GamesListResource::make($game)
+            'game' => GamesListResource::make($game),
         ]);
     }
 
@@ -55,7 +56,7 @@ class ReviewController extends Controller
         $review = Game::where('slug', $data['game_slug'])->first()->reviews()->make([
             'slug' => Str::uuid(),
             'content' => $data['content'],
-            'ratings' => $data['ratings']
+            'ratings' => $data['ratings'],
         ]);
 
         $review->user_id = $request->user()->id;

@@ -25,20 +25,21 @@ class CommentController extends Controller
         $comment->load([
             'user:id,name,username,avatar',
             'discussion:id,title,created_at,slug,user_id',
-            'discussion.author:id,name,username,avatar'
+            'discussion.author:id,name,username,avatar',
         ]);
 
         return Inertia::render('app/comment/Show', [
             'comment' => ShowCommentResource::make($comment),
             'reports' => request()->user()?->isStaff()
-                ? Inertia::defer(fn () => UserReportsTableResource::collection(
+                ? Inertia::defer(fn() => UserReportsTableResource::collection(
                     $comment->reports()
                         ->select(['slug', 'status', 'reason', 'created_at', 'user_id', 'reportable_id', 'reportable_type'])
                         ->with(['user:id,name,username'])
                         ->orderBy('created_at', 'DESC')
                         ->paginate(25)
+                        ->onEachSide(1)
                 ))
-                : []
+                : [],
         ]);
     }
 
@@ -58,7 +59,7 @@ class CommentController extends Controller
 
             $media = [];
             foreach ($data['media'] ?? [] as $file) {
-                $name = Str::orderedUuid().".{$file->extension()}";
+                $name = Str::orderedUuid() . ".{$file->extension()}";
                 Storage::putFileAs($path, $file, $name);
                 $media[] = $name;
             }
@@ -70,7 +71,7 @@ class CommentController extends Controller
             report($e);
 
             throw ValidationException::withMessages([
-                'media' => 'Media upload failed. Please try again.'
+                'media' => 'Media upload failed. Please try again.',
             ]);
         }
 
@@ -82,11 +83,11 @@ class CommentController extends Controller
         Gate::authorize('update', $comment);
 
         $comment->load([
-            'discussion:id,title,slug'
+            'discussion:id,title,slug',
         ]);
 
         return Inertia::render('app/comment/Edit', [
-            'comment' => EditCommentResource::make($comment)
+            'comment' => EditCommentResource::make($comment),
         ]);
     }
 
@@ -105,11 +106,11 @@ class CommentController extends Controller
         $current = $comment->media ?? [];
         $toDelete = array_values(array_intersect($data['media_to_delete'] ?? [], $current));
         $media = array_values(array_diff($current, $toDelete));
-        $obsolete = array_map(fn (string $file) => "{$path}/{$file}", $toDelete);
+        $obsolete = array_map(fn(string $file) => "{$path}/{$file}", $toDelete);
 
         $comment->update([
             'content' => $data['content'],
-            'media' => $media
+            'media' => $media,
         ]);
 
         try {

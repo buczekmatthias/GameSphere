@@ -30,7 +30,7 @@ class ReportController extends Controller
         };
 
         return Inertia::render('admin/Report', [
-            'reports' => UserReportsTableResource::collection($entries->paginate(50))
+            'reports' => UserReportsTableResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 
@@ -40,7 +40,7 @@ class ReportController extends Controller
     public function update(UpdateReportStatusRequest $request, Report $report): RedirectResponse
     {
         $report->update([
-            'status' => $request->validated()['status']
+            'status' => $request->validated()['status'],
         ]);
 
         return back();

@@ -30,7 +30,7 @@ class ReviewController extends Controller
         };
 
         return Inertia::render('admin/Review', [
-            'reviews' => AdminReviewListResource::collection($entries->paginate(50)),
+            'reviews' => AdminReviewListResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 }

@@ -32,7 +32,7 @@ class GenreController extends Controller
         };
 
         return Inertia::render('admin/genre/Index', [
-            'genres' => GenreListResource::collection($entries->paginate(50)),
+            'genres' => GenreListResource::collection($entries->paginate(50)->onEachSide(1)),
         ]);
     }
 
@@ -43,7 +43,7 @@ class GenreController extends Controller
     {
         Genre::create([
             'slug' => Str::uuid(),
-            'name' => $request->validated()['name']
+            'name' => $request->validated()['name'],
         ]);
 
         return to_route('admin.genres.index');
@@ -55,7 +55,7 @@ class GenreController extends Controller
     public function edit(Genre $genre): Response
     {
         return Inertia::render('admin/genre/Edit', [
-            'genre' => EditGenreResource::make($genre)
+            'genre' => EditGenreResource::make($genre),
         ]);
     }
 
