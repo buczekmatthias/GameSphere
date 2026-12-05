@@ -14,10 +14,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@test.com',
-            'username' => 'admin_account',
-            'role' => UserRole::DEVELOPER
+            'name' => 'Dev',
+            'email' => 'dev@test.com',
+            'username' => 'dev_account',
+            'role' => UserRole::DEVELOPER,
         ]);
 
         User::factory(10)->create(['role' => UserRole::ADMIN]);
