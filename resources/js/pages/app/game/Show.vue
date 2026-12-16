@@ -52,7 +52,7 @@ const discussions = computed(() => props.content?.data as DiscussionType[]);
 
 const getAction = computed(
     (): RouteDefinition<any> =>
-        props.tab === 'reviews' ? reviewsRoutes.create({ game: props.game.slug }) : discussionsRoutes.create({ type: 'game', slug: props.game.slug }),
+        props.tab === 'reviews' ? reviewsRoutes.create({ game: props.game }) : discussionsRoutes.create({ type: 'game', slug: props.game.slug }),
 );
 </script>
 
@@ -62,7 +62,7 @@ const getAction = computed(
     <AppLayout :breadcrumbs="breadcrumbs">
         <MainContainer>
             <GameDetails :game :user-lists />
-
+            <Separator />
             <template v-if="game.is_released">
                 <Deferred data="content">
                     <template #fallback>
@@ -70,25 +70,27 @@ const getAction = computed(
                     </template>
 
                     <template v-if="content">
-                        <div class="flex items-center gap-4">
-                            <Link
-                                v-for="[name, icon] in Object.entries(tabs)"
-                                :key="name"
-                                :href="games.show({ game: game.slug, tab: name })"
-                                preserve-scroll
-                                :only="['content', 'tab']"
-                                class="flex items-center gap-1 border-b-4 p-2 capitalize"
-                                :class="{
-                                    'border-b-primary pointer-events-none': name === tab,
-                                    'hover:border-b-primary/50 border-b-transparent duration-150': name !== tab,
-                                }"
-                                as="button"
-                            >
-                                <component :is="icon" class="mr-1"></component>
-                                {{ name }}
-                            </Link>
+                        <div class="flex gap-4 max-lg:flex-col lg:items-center">
+                            <div class="flex items-center gap-4">
+                                <Link
+                                    v-for="[name, icon] in Object.entries(tabs)"
+                                    :key="name"
+                                    :href="games.show({ game: game.slug, tab: name })"
+                                    preserve-scroll
+                                    :only="['content', 'tab']"
+                                    class="flex items-center gap-1 border-b-4 p-2 capitalize"
+                                    :class="{
+                                        'border-b-primary pointer-events-none': name === tab,
+                                        'hover:border-b-primary/50 border-b-transparent duration-150': name !== tab,
+                                    }"
+                                    as="button"
+                                >
+                                    <component :is="icon" class="mr-1"></component>
+                                    {{ name }}
+                                </Link>
+                            </div>
                             <CanInteract>
-                                <Link :href="getAction.url" class="mb-2 ml-auto">
+                                <Link :href="getAction.url" class="lg:mb-2 lg:ml-auto">
                                     <FormActionTap>
                                         <Plus class="size-4" />
                                         Create {{ tab === 'reviews' ? 'review' : 'discussion' }}
@@ -96,8 +98,15 @@ const getAction = computed(
                                 </Link>
                             </CanInteract>
                         </div>
+                        <Separator />
                         <template v-if="content.data.length > 0">
-                            <PaginatedContent :pagination="content">
+                            <PaginatedContent
+                                :pagination="content"
+                                :container-class="{
+                                    'grid grid-cols-[repeat(auto-fill,minmax(400px,1fr))] gap-4': tab === 'reviews',
+                                }"
+                                paginator-class="col-span-full"
+                            >
                                 <template v-if="tab === 'reviews'">
                                     <Review v-for="review in reviews" :key="review.slug" :review />
                                 </template>
@@ -114,7 +123,6 @@ const getAction = computed(
             </template>
             <template v-else>
                 <template v-if="discussions?.length > 0">
-                    <Separator />
                     <Heading
                         title="Game unreleased"
                         description="No reviews can be posted nor discussions created until release date listed above."

@@ -44,12 +44,12 @@ withDefaults(
                 </template>
                 <template v-else>
                     <Blocks class="h-5" />
-                    <TextLink :href="genres.show({ genre: discussion.discussable.slug })">
+                    <TextLink :href="genres.show({ genre: discussion.discussable })">
                         {{ (discussion.discussable as DiscussableGenre).name }}
                     </TextLink>
                 </template>
             </div>
         </div>
-        <TextLink :href="discussions.show({ discussion: discussion.slug })" class="self-start">Read discussion</TextLink>
+        <TextLink :href="discussions.show({ discussion })" class="self-start">Read discussion</TextLink>
     </div>
 </template>

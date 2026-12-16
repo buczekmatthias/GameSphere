@@ -33,7 +33,8 @@ class GenreController extends Controller
                         ->when($filter['name'] ?? null, fn(Builder $query, string $contains) => $query->whereLike('name', "%{$contains}%"))
                         ->orderBy('name', 'ASC')
                         ->paginate(30)
-                        ->onEachSide(1),
+                        ->onEachSide(1)
+                        ->appends($filter),
                 )
             ),
             'filters' => $filter,

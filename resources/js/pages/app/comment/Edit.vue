@@ -28,7 +28,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: props.comment.discussion.title,
-        href: discussions.show({ discussion: props.comment.discussion.slug }),
+        href: discussions.show({ discussion: props.comment.discussion }),
     },
     {
         title: 'Comments',
@@ -36,7 +36,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: props.comment.slug,
-        href: comments.show({ comment: props.comment.slug }),
+        href: comments.show({ comment: props.comment }),
     },
 ];
 
@@ -50,7 +50,7 @@ const isFormValid = computed(() => updateCommentForm.content.length > 0);
 
 const submitForm = () => {
     if (isFormValid.value) {
-        updateCommentForm.submit(comments.update({ comment: props.comment.slug, ...{} }), {
+        updateCommentForm.submit(comments.update({ comment: props.comment, ...{} }), {
             preserveState: false,
             preserveScroll: true,
         });
@@ -67,8 +67,8 @@ const toggleItem = (filename: string) => {
 
 const getBackLinkHref = (): RouteDefinition<'get'> =>
     Object.keys({}).includes('back_to_discussion')
-        ? discussions.show({ discussion: props.comment.discussion.slug })
-        : comments.show({ comment: props.comment.slug });
+        ? discussions.show({ discussion: props.comment.discussion })
+        : comments.show({ comment: props.comment });
 </script>
 
 <template>

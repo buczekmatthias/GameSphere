@@ -40,6 +40,7 @@ class DiscussionController extends Controller
                     ->orderBy('id', 'ASC')
                     ->paginate(15)
                     ->onEachSide(1)
+                    ->appends($filters)
             )),
             'filters' => $filters,
         ]);

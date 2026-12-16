@@ -32,7 +32,7 @@ const handleFileChange = (event: any): void => {
         return;
     }
 
-    if (files.some((file) => file.size > constants.value.form.files.media.max_size)) {
+    if (files.some((file) => file.size > constants.value.form.files.media.max_size * 1024)) {
         alert(`At least one file exceeds ${constants.value.form.files.media.max_size_display}.`);
         event.target.value = '';
 

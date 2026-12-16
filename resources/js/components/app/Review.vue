@@ -3,6 +3,7 @@ p
 import DeleteActionLink from '@/components/app/DeleteActionLink.vue';
 import FallbackContentAuthor from '@/components/app/FallbackContentAuthor.vue';
 import ReportModal from '@/components/app/ReportModal.vue';
+import ScoreDetail from '@/components/app/review/ScoreDetail.vue';
 import TextLink from '@/components/TextLink.vue';
 import { Card } from '@/components/ui/card';
 import { userCanInteract } from '@/composables/useCanInteract';
@@ -48,24 +49,10 @@ withDefaults(
             <ReportModal v-if="userCanInteract()" :contentId="review.slug" contentType="review" :showText="false" show-icon />
         </div>
         <p class="max-md:text-sm">{{ review.content }}</p>
-        <div class="grid grid-cols-2 gap-4">
-            <div class="flex flex-col gap-2" v-for="[k, v] in Object.entries(review.ratings)" :key="k">
-                <p class="dark:text-muted-foreground text-xs uppercase">{{ k.replaceAll('_', ' ') }}</p>
-                <div class="flex items-center gap-1">
-                    <Star
-                        class="size-4"
-                        v-for="i in 5"
-                        :key="i"
-                        :class="{
-                            'fill-amber-400 text-amber-400': i <= v,
-                        }"
-                    />
-                </div>
-            </div>
-        </div>
+        <ScoreDetail :ratings="review.ratings" />
         <div class="flex gap-4 text-sm">
             <template v-if="review.permissions.destroy">
-                <DeleteActionLink :href="reviews.destroy({ review: review.slug })" />
+                <DeleteActionLink :href="reviews.destroy({ review })" />
                 <Link :href="reviews.show({ review })" as="button">View</Link>
             </template>
         </div>

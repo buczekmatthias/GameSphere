@@ -46,6 +46,7 @@ class GameController extends Controller
                     ->when($filters['released_before'] ?? null, fn(Builder $q, string $date) => $q->whereDate('released_at', '<=', $date))
                     ->paginate(30)
                     ->onEachSide(1)
+                    ->appends($filters)
             )),
             'genres' => Inertia::defer(fn() => Cache::flexible(
                 'games_index_genres',

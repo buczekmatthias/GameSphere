@@ -25,7 +25,7 @@ const isGameType = computed(() => props.type === 'game');
 const computedItem = computed(() =>
     isGameType.value
         ? { display: (props.item as Game).title, route: games.show({ game: props.item.slug }) }
-        : { display: (props.item as Genre).name, route: genres.show({ genre: props.item.slug }) },
+        : { display: (props.item as Genre).name, route: genres.show({ genre: props.item }) },
 );
 
 const breadcrumbs: BreadcrumbItem[] = [

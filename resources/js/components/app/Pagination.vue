@@ -7,10 +7,9 @@ const props = withDefaults(
     defineProps<{
         pagination: Pagination;
         reloadOnly?: string[];
-        align: 'start' | 'center' | 'end';
     }>(),
     {
-        reloadOnly: () => [],
+        reloadOnly: () => ['flash'],
     },
 );
 
@@ -18,7 +17,7 @@ const links = computed((): PaginationMetaLink[] => props.pagination.meta?.links.
 </script>
 
 <template>
-    <div class="flex items-center gap-4" :class="{ 'self-start': align === 'start', 'self-center': align === 'center', 'self-end': align === 'end' }">
+    <div class="flex items-center gap-4">
         <template v-for="(link, i) in links" :key="i">
             <template v-if="link.active || link.label === '...'">
                 <p

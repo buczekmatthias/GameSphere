@@ -47,9 +47,9 @@ defineProps<{
         <div class="flex gap-5">
             <ReportModal trigger-class="text-destructive text-sm" :contentId="discussion.slug" contentType="discussion" />
             <UpdateDiscussionForm v-if="discussion.permissions.update" :old-title="discussion.title" :slug="discussion.slug" />
-            <DeleteActionLink :href="discussions.destroy({ discussion: discussion.slug })" v-if="discussion.permissions.destroy" />
+            <DeleteActionLink :href="discussions.destroy({ discussion })" v-if="discussion.permissions.destroy" />
             <Link
-                :href="discussions.lock.toggle({ discussion: discussion.slug })"
+                :href="discussions.lock.toggle({ discussion })"
                 v-if="discussion.permissions.lock"
                 method="patch"
                 as="button"
