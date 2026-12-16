@@ -62,7 +62,7 @@ const pageErrors = computed(() => usePage().props.errors);
     <div class="grid grid-cols-1 gap-3 lg:grid-cols-2 xl:grid-cols-[2fr_2fr_1fr]">
         <div class="flex flex-col gap-2 xl:col-span-full">
             <Label for="title" class="text-sm">Game title</Label>
-            <Input type="text" v-model="model!.title" id="title" class="max-ml:col-span-full" placeholder="Game title" @keyup.enter="searchEntries" />
+            <Input type="text" v-model="model!.title" id="title" placeholder="Game title" @keyup.enter="searchEntries" />
         </div>
         <Deferred data="genres">
             <template #fallback>

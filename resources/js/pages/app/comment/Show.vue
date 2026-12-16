@@ -45,7 +45,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                             <Calendar class="mt-0.5 size-4" />
                             <p>{{ comment.discussion.created_at }}</p>
                         </div>
-                        <TextLink :href="discussions.show({ discussion: comment.discussion.slug })" v-if="'discussion' in comment" class="text-sm">
+                        <TextLink :href="discussions.show({ discussion: comment.discussion })" v-if="'discussion' in comment" class="text-sm">
                             View discussion
                         </TextLink>
                     </div>

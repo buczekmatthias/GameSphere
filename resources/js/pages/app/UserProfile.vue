@@ -58,7 +58,7 @@ const { getInitials } = useInitials();
                     class="h-56 w-44 lg:w-60 xl:h-72"
                 />
                 <div class="flex flex-col items-start gap-4 self-start">
-                    <UserRole :role="user.role" class="ml:order-first my-auto" v-if="user.role !== 'user'" />
+                    <UserRole :role="user.role" v-if="user.role !== 'user'" />
                     <Heading :title="user.name" :description="`@${user.username}`" />
                     <div class="flex items-center gap-2 text-sm" v-if="user.is_verified">
                         <CheckCircle class="text-primary size-4" />

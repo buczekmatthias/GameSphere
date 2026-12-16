@@ -46,7 +46,7 @@ const description = computed((): string =>
             <div class="flex items-center justify-between gap-3">
                 <Heading :title="genre.name" :description />
                 <CanInteract>
-                    <Link :href="genres.favorite({ genre: genre.slug })" method="post" :only="['genre']">
+                    <Link :href="genres.favorite({ genre })" method="post" :only="['genre']">
                         <Star class="size-6" :class="genre.is_user_favorite ? 'fill-amber-400 text-amber-400' : 'text-slate-200'" />
                     </Link>
                 </CanInteract>

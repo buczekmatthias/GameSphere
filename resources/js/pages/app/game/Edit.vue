@@ -65,7 +65,7 @@ const submitForm = (): void => {
         form.transform((data) => ({
             ...data,
             released_at: data.released_at.toString(),
-        })).submit(games.update({ game: props.game.slug }));
+        })).submit(games.update({ game: props.game }));
     }
 };
 </script>

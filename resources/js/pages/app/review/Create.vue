@@ -30,7 +30,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Create review',
-        href: reviews.create({ game: props.game.slug }),
+        href: reviews.create({ game: props.game }),
     },
 ];
 
@@ -79,7 +79,7 @@ const submitForm = () => {
                             @click="newReviewForm.ratings[k as keyof ReviewRatings] = i"
                             class="size-5 cursor-pointer"
                             :class="{
-                                'text-amber-400': i <= newReviewForm.ratings[k as keyof ReviewRatings],
+                                'fill-amber-400 text-amber-400': i <= newReviewForm.ratings[k as keyof ReviewRatings],
                             }"
                         />
                     </div>

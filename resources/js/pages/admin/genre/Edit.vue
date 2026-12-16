@@ -26,7 +26,7 @@ const updateForm = useForm({
     <AdminLayout>
         <MainContainer>
             <GoBackLink :href="admin.genres.index()" />
-            <form @submit.prevent="updateForm.submit(admin.genres.update({ genre: genre.slug }))" class="flex flex-col gap-4">
+            <form @submit.prevent="updateForm.submit(admin.genres.update({ genre }))" class="flex flex-col gap-4">
                 <p class="text-4xl">Edit genre</p>
                 <p class="text-foreground/60 text-sm">#{{ genre.slug }}</p>
                 <FormBox>

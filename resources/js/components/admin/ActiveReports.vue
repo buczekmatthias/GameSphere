@@ -71,7 +71,7 @@ defineProps<{
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="admin.reports.update({ report: report.slug })"
+                                            :href="admin.reports.update({ report })"
                                             :data="{ status: 'closed' }"
                                             method="patch"
                                             as="button"
@@ -83,7 +83,7 @@ defineProps<{
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="admin.reports.update({ report: report.slug })"
+                                            :href="admin.reports.update({ report })"
                                             :data="{ status: 'rejected' }"
                                             method="patch"
                                             as="button"

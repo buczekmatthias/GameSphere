@@ -32,7 +32,7 @@ class GenreController extends Controller
         };
 
         return Inertia::render('admin/genre/Index', [
-            'genres' => GenreListResource::collection($entries->paginate(50)->onEachSide(1)),
+            'genres' => GenreListResource::collection($entries->paginate(50)->onEachSide(1)->appends($filter)),
         ]);
     }
 

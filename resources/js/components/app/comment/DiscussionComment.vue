@@ -39,7 +39,7 @@ withDefaults(
         <div class="flex w-full items-center gap-4">
             <Link
                 as="button"
-                :href="comments.edit({ comment: comment.slug })"
+                :href="comments.edit({ comment })"
                 :data="backToDiscussion ? { back_to_discussion: true } : {}"
                 v-if="comment.permissions.update"
             >
@@ -47,7 +47,7 @@ withDefaults(
             </Link>
             <template v-if="comment.permissions.destroy">
                 <Link :href="comments.show({ comment })" as="button" class="text-sm">View</Link>
-                <DeleteActionLink :href="comments.destroy({ comment: comment.slug })" />
+                <DeleteActionLink :href="comments.destroy({ comment })" />
             </template>
         </div>
     </div>

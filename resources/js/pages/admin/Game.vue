@@ -62,7 +62,7 @@ const reloadOnly: string[] = ['games'];
                         </TableCell>
                         <TableCell class="text-center">{{ game.media_count }}</TableCell>
                         <TableCell>
-                            <TextLink :href="genres.show({ genre: game.genre.slug })" v-if="game.genre"> {{ game.genre.name }} </TextLink>
+                            <TextLink :href="genres.show({ genre: game.genre })" v-if="game.genre"> {{ game.genre.name }} </TextLink>
                             <p class="text-sm italic" v-else>Deleted genre</p>
                         </TableCell>
                         <TableCell class="min-w-56">

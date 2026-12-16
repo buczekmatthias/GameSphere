@@ -23,7 +23,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: props.discussion.title,
-        href: discussions.show({ discussion: props.discussion.slug }),
+        href: discussions.show({ discussion: props.discussion }),
     },
 ];
 </script>
@@ -45,7 +45,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                     <template #fallback></template>
 
                     <template v-if="comments">
-                        <PaginatedContent :pagination="comments" pagination-position="bottom" align="start">
+                        <PaginatedContent :pagination="comments" pagination-position="bottom">
                             <Comment :comment v-for="comment in comments.data" :key="comment.slug" back-to-discussion />
                         </PaginatedContent>
                     </template>

@@ -3,7 +3,9 @@ import CanInteract from '@/components/app/CanInteract.vue';
 import FormButton from '@/components/app/FormButton.vue';
 import { buttonVariants } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import reports from '@/routes/reports';
 import { ReportableType, SharedData } from '@/types';
 import { useForm, usePage } from '@inertiajs/vue3';
@@ -25,7 +27,7 @@ const props = withDefaults(
         showIcon: false,
         showText: true,
         triggerClass: () => buttonVariants({ variant: 'destructive' }),
-        reloadOnly: () => [],
+        reloadOnly: () => ['flash'],
     },
 );
 
@@ -40,7 +42,7 @@ const handleSubmit = (e: Event) => {
     reportForm.submit(reports.store(), {
         preserveScroll: true,
         onFinish: () => {
-            reportForm.reason = '';
+            reportForm.reset();
             isOpen.value = false;
         },
         only: props.reloadOnly,
@@ -63,14 +65,16 @@ const isOpen = ref<boolean>(false);
                     <DialogDescription>Choose the reason and let us know something's wrong</DialogDescription>
                 </DialogHeader>
 
-                <Select v-model="reportForm.reason">
-                    <SelectTrigger class="w-full">
-                        <SelectValue placeholder="Select report reason" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem v-for="reason in reportReasons" :key="reason" :value="reason"> {{ reason }} </SelectItem>
-                    </SelectContent>
-                </Select>
+                <RadioGroup v-model="reportForm.reason">
+                    <ScrollArea>
+                        <div class="grid max-h-[75vh] justify-items-start gap-3">
+                            <div class="flex items-center space-x-2 [&>*]:cursor-pointer" v-for="(reason, i) in reportReasons" :key="reason">
+                                <RadioGroupItem :id="`reason_${i}`" :value="reason" />
+                                <Label :for="`reason_${i}`">{{ reason }}</Label>
+                            </div>
+                        </div>
+                    </ScrollArea>
+                </RadioGroup>
 
                 <DialogFooter>
                     <FormButton

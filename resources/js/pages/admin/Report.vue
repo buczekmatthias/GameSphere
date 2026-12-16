@@ -72,7 +72,7 @@ const reloadOnly: string[] = ['reports'];
                                     <template v-if="report.status !== 'open'">
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="admin.reports.update({ report: report.slug })"
+                                                :href="admin.reports.update({ report })"
                                                 :data="{ status: 'open' }"
                                                 method="patch"
                                                 as="button"
@@ -83,12 +83,7 @@ const reloadOnly: string[] = ['reports'];
                                             </Link>
                                         </DropdownMenuItem>
                                         <DropdownMenuItem as-child>
-                                            <Link
-                                                :href="admin.reports.destroy({ report: report.slug })"
-                                                method="delete"
-                                                as="button"
-                                                class="w-full cursor-pointer"
-                                            >
+                                            <Link :href="admin.reports.destroy({ report })" method="delete" as="button" class="w-full cursor-pointer">
                                                 <Trash class="size-4" />
                                                 Delete
                                             </Link>
@@ -97,7 +92,7 @@ const reloadOnly: string[] = ['reports'];
                                     <template v-else>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="admin.reports.update({ report: report.slug })"
+                                                :href="admin.reports.update({ report })"
                                                 :data="{ status: 'closed' }"
                                                 method="patch"
                                                 as="button"
@@ -109,7 +104,7 @@ const reloadOnly: string[] = ['reports'];
                                         </DropdownMenuItem>
                                         <DropdownMenuItem as-child>
                                             <Link
-                                                :href="admin.reports.update({ report: report.slug })"
+                                                :href="admin.reports.update({ report })"
                                                 :data="{ status: 'rejected' }"
                                                 method="patch"
                                                 as="button"

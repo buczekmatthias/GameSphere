@@ -27,7 +27,8 @@ class UserListController extends Controller
             ))
             ->when($filters['role'] ?? null, fn(Builder $query, string $role) => $query->where('role', $role))
             ->paginate(30)
-            ->onEachSide(1);
+            ->onEachSide(1)
+            ->appends($filters);
 
         return Inertia::render('app/Users', [
             'users' => Inertia::defer(fn() => SimpleProfileResource::collection($users)),

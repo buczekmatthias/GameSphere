@@ -67,7 +67,7 @@ const reloadOnly: string[] = ['comments'];
                             <FallbackContentAuthor :user="comment.user" />
                         </TableCell>
                         <TableCell>
-                            <TextLink :href="discussions.show({ discussion: comment.discussion.slug })">
+                            <TextLink :href="discussions.show({ discussion: comment.discussion })">
                                 {{ comment.discussion.title }}
                             </TextLink>
                         </TableCell>
@@ -85,14 +85,14 @@ const reloadOnly: string[] = ['comments'];
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="commentsRoutes.show({ comment: comment.slug })" class="w-full cursor-pointer">
+                                        <Link :href="commentsRoutes.show({ comment })" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="commentsRoutes.destroy({ comment: comment.slug })"
+                                            :href="commentsRoutes.destroy({ comment })"
                                             :data="{ return_back: true }"
                                             method="delete"
                                             class="w-full cursor-pointer"

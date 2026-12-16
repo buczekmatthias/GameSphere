@@ -30,7 +30,7 @@ class ReportController extends Controller
         };
 
         return Inertia::render('admin/Report', [
-            'reports' => UserReportsTableResource::collection($entries->paginate(50)->onEachSide(1)),
+            'reports' => UserReportsTableResource::collection($entries->paginate(50)->onEachSide(1)->appends($filter)),
         ]);
     }
 
