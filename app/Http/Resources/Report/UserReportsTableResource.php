@@ -25,7 +25,7 @@ class UserReportsTableResource extends JsonResource
             'status' => $this->status,
             'reportable' => $this->whenLoaded(
                 'reportable',
-                fn () => match ($s) {
+                fn() => match ($s) {
                     ReportableType::DISCUSSION => route('discussions.show', ['discussion' => $this->reportable->slug]),
                     ReportableType::COMMENT => route('comments.show', ['comment' => $this->reportable->slug]),
                     ReportableType::GAME => route('games.show', ['game' => $this->reportable->slug]),
@@ -35,13 +35,13 @@ class UserReportsTableResource extends JsonResource
             ),
             'reportable_type' => $this->whenLoaded(
                 'reportable',
-                fn () => $s->value
+                fn() => $s->value
             ),
             'user' => $this->whenLoaded(
                 'user',
-                fn () => SimpleProfileResource::make($this->user)->toArray($request),
+                fn() => SimpleProfileResource::make($this->user)->toArray($request),
             ),
-            'created_at' => $this->created_at->format('Y-m-d')
+            'created_at' => $this->created_at->format('Y-m-d H:i'),
         ];
     }
 }

@@ -26,7 +26,7 @@ defineProps<{
     <Head title="My reports" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-4">
+        <MainContainer>
             <Heading title="My reports" />
             <PaginatedContent :pagination="reports" pagination-position="bottom">
                 <Table>
@@ -35,19 +35,24 @@ defineProps<{
                             <TableHead class="w-36">Entry type</TableHead>
                             <TableHead>Reason</TableHead>
                             <TableHead class="w-36">Status</TableHead>
-                            <TableHead class="w-36">Created at</TableHead>
+                            <TableHead class="w-50">Created at</TableHead>
                             <TableHead class="w-6"></TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        <TableRow v-for="report in reports.data" :key="report.slug">
-                            <TableCell>{{ capitalize(report.reportable_type) }}</TableCell>
-                            <TableCell>{{ report.reason }}</TableCell>
-                            <TableCell class="capitalize">{{ report.status }}</TableCell>
-                            <TableCell>{{ report.created_at }}</TableCell>
-                            <TableCell class="text-center">
-                                <TextLink :href="report.reportable">View</TextLink>
-                            </TableCell>
+                        <template v-if="reports.data.length > 0">
+                            <TableRow v-for="report in reports.data" :key="report.slug">
+                                <TableCell>{{ capitalize(report.reportable_type) }}</TableCell>
+                                <TableCell>{{ report.reason }}</TableCell>
+                                <TableCell class="capitalize">{{ report.status }}</TableCell>
+                                <TableCell>{{ report.created_at }}</TableCell>
+                                <TableCell class="text-center">
+                                    <TextLink :href="report.reportable">View</TextLink>
+                                </TableCell>
+                            </TableRow>
+                        </template>
+                        <TableRow v-else>
+                            <TableCell :colspan="6">Nothing to show</TableCell>
                         </TableRow>
                     </TableBody>
                 </Table>

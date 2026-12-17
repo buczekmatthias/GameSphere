@@ -34,7 +34,7 @@ const searchByTitle = () =>
     <Head title="Discussions" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <Deferred data="discussions">
                 <template #fallback>
                     <div class="flex gap-2">

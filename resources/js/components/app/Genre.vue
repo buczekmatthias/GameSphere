@@ -11,10 +11,13 @@ defineProps<{
 </script>
 
 <template>
-    <Card class="grid gap-6 md:grid-cols-2 xl:grid-cols-[1fr_auto_auto_auto_auto]">
-        <p class="truncate text-xl max-xl:col-span-full">{{ genre.name }}</p>
-        <div class="flex items-center gap-2 text-sm text-amber-300" v-if="genre.is_user_favorite">
-            <Star class="size-5" />
+    <Card
+        class="flex-row flex-wrap gap-6 xl:grid"
+        :class="genre?.is_user_favorite ? 'xl:grid-cols-[1fr_auto_auto_auto_auto]' : 'xl:grid-cols-[1fr_auto_auto_auto]'"
+    >
+        <p class="truncate text-xl max-xl:w-full">{{ genre.name }}</p>
+        <div class="flex items-center gap-2 text-sm text-amber-400" v-if="genre.is_user_favorite">
+            <Star class="size-5 fill-amber-400" />
             <p>Favorite</p>
         </div>
         <div class="flex items-center gap-2 text-sm">
@@ -25,6 +28,6 @@ defineProps<{
             <MessageCircle class="size-5" />
             <p>{{ genre.discussions_count }} {{ genre.discussions_count === 1 ? 'discussion' : 'discussions' }}</p>
         </div>
-        <TextLink :href="genres.show({ genre: genre.slug })" class="justify-self-start">View genre</TextLink>
+        <TextLink :href="genres.show({ genre })" class="justify-self-start">View genre</TextLink>
     </Card>
 </template>

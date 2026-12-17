@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import Game from '@/components/app/Game.vue';
 import GamesListFilter from '@/components/app/game/GamesListFilter.vue';
-import SearchHeaderText from '@/components/app/game/SearchHeaderText.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import PaginatedContent from '@/components/app/PaginatedContent.vue';
 import GameSkeleton from '@/components/fallbacks/GameSkeleton.vue';
@@ -34,29 +33,21 @@ const searchConditions = ref<GameListSearchData>({
 
 const reloadOnly = ['games', 'genres', 'filters'];
 
-const isQueried = computed(
-    (): boolean =>
-        searchConditions.value.title !== undefined ||
-        searchConditions.value.released_after !== undefined ||
-        searchConditions.value.released_before !== undefined ||
-        searchConditions.value.genre !== undefined,
-);
+const isQueried = computed((): boolean => Object.keys(props.filters).length > 0);
 </script>
 
 <template>
     <Head title="Games" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
-            <GamesListFilter v-model="searchConditions" :genres :reloadOnly />
-
+        <MainContainer>
             <Deferred data="games">
                 <template #fallback>
                     <GameSkeleton :has-queries="isQueried" />
                 </template>
 
                 <template v-if="games">
-                    <SearchHeaderText :total="games.meta.total" :filters />
+                    <GamesListFilter v-model="searchConditions" :genres :reloadOnly :is-queried />
                     <PaginatedContent
                         v-if="games.data.length > 0"
                         container-class="games-grid"

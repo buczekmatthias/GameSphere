@@ -53,7 +53,7 @@ const submit = () => {
     <Head title="Genres" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <div class="flex items-center justify-between gap-4">
                 <p class="text-3xl">Genres</p>
                 <Dialog v-model:open="openDialog">
@@ -98,19 +98,19 @@ const submit = () => {
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="genresRoutes.show({ genre: genre.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="genresRoutes.show({ genre })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="admin.genres.edit({ genre: genre.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="admin.genres.edit({ genre })" as="button" class="w-full cursor-pointer">
                                             <Pen class="size-4" />
                                             Edit
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="admin.genres.destroy({ genre: genre.slug })" method="delete" class="w-full cursor-pointer">
+                                        <Link :href="admin.genres.destroy({ genre })" method="delete" class="w-full cursor-pointer">
                                             <Trash class="size-4" />
                                             Delete
                                         </Link>

@@ -45,7 +45,7 @@ const reloadOnly: string[] = ['discussions'];
     <Head title="Discussions" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="discussions" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="discussion in discussions.data" :key="discussion.slug">
@@ -70,18 +70,14 @@ const reloadOnly: string[] = ['discussions'];
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link
-                                            :href="discussionsRoutes.show({ discussion: discussion.slug })"
-                                            as="button"
-                                            class="w-full cursor-pointer"
-                                        >
+                                        <Link :href="discussionsRoutes.show({ discussion })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
                                         <Link
-                                            :href="discussionsRoutes.destroy({ discussion: discussion.slug })"
+                                            :href="discussionsRoutes.destroy({ discussion })"
                                             :data="{ return_back: true }"
                                             method="delete"
                                             class="w-full cursor-pointer"

@@ -1,20 +1,19 @@
 <script setup lang="ts">
 import Pagination from '@/components/app/Pagination.vue';
+import { cn } from '@/lib/utils';
 import { Pagination as PaginationType } from '@/types';
+import { HTMLAttributes } from 'vue';
 
 withDefaults(
     defineProps<{
         pagination: PaginationType;
-        pageName?: string;
         reloadOnly?: string[];
-        showCounter?: boolean;
         paginationPosition?: 'top' | 'bottom';
-        containerClass?: string;
+        containerClass?: HTMLAttributes['class'];
+        paginatorClass?: HTMLAttributes['class'];
     }>(),
     {
-        pageName: () => 'page',
-        reloadOnly: () => [],
-        showCounter: true,
+        reloadOnly: () => ['flash'],
         paginationPosition: () => 'top',
         containerClass: () => 'flex flex-col gap-4',
     },
@@ -24,11 +23,10 @@ withDefaults(
 <template>
     <div :class="containerClass">
         <Pagination
-            :page-name="pageName"
+            v-if="pagination?.links && pagination?.meta?.last_page !== 1"
             :pagination="pagination"
             :reload-only="reloadOnly"
-            :show-counter="showCounter"
-            :class="paginationPosition === 'top' ? 'order-first' : 'order-last'"
+            :class="cn(paginatorClass, paginationPosition === 'top' ? 'order-first' : 'order-last')"
         />
         <slot />
     </div>

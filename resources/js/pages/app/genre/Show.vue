@@ -26,7 +26,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: genres.index(),
     },
     {
-        title: props.genre.shortName,
+        title: props.genre.name,
         href: genres.show({ genre: props.genre.name }),
     },
 ];
@@ -42,12 +42,12 @@ const description = computed((): string =>
     <Head :title="genre.name" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="mx-auto flex max-w-5xl flex-col gap-2">
+        <MainContainer class="gap-2">
             <div class="flex items-center justify-between gap-3">
                 <Heading :title="genre.name" :description />
                 <CanInteract>
-                    <Link :href="genres.favorite({ genre: genre.slug })" method="post" :only="['genre']">
-                        <Star class="size-6" :class="genre.is_user_favorite ? 'text-amber-300' : 'text-slate-200'" />
+                    <Link :href="genres.favorite({ genre })" method="post" :only="['genre']">
+                        <Star class="size-6" :class="genre.is_user_favorite ? 'fill-amber-400 text-amber-400' : 'text-slate-200'" />
                     </Link>
                 </CanInteract>
             </div>
@@ -61,7 +61,7 @@ const description = computed((): string =>
                             <Gamepad2 class="mt-1 size-7" />
                             <p class="text-2xl font-semibold">Games</p>
                         </div>
-                        <PaginatedContent :pagination="games" page-name="games" pagination-position="bottom">
+                        <PaginatedContent :pagination="games" pagination-position="bottom">
                             <div class="games-grid">
                                 <Game class="w-full shrink-0" v-for="game in games.data" :key="game.title" :game="game" />
                             </div>
@@ -87,7 +87,7 @@ const description = computed((): string =>
                                 </Link>
                             </CanInteract>
                         </div>
-                        <PaginatedContent :pagination="discussions" page-name="discussions" pagination-position="bottom">
+                        <PaginatedContent :pagination="discussions" pagination-position="bottom">
                             <div class="flex flex-col gap-2">
                                 <Discussion v-for="discussion in discussions.data" :key="discussion.title" :discussion="discussion" />
                             </div>

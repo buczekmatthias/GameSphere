@@ -18,7 +18,7 @@ const isPreviewOpen = ref<boolean>(false);
 </script>
 
 <template>
-    <button @click="isPreviewOpen = !isPreviewOpen">
+    <button @click="isPreviewOpen = !isPreviewOpen" class="rounded-md border border-slate-400/50 duration-150 hover:border-slate-200">
         <slot>
             <template v-if="item.type === 'image'">
                 <LazyAvatar :src="item.path" :alt="item.filename" :class="imgSize" />

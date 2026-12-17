@@ -14,7 +14,7 @@ class ReviewSeeder extends Seeder
      */
     public function run(): void
     {
-        $games = Game::select('id')->get();
+        $games = Game::select('id')->where('released_at', '<=', now()->endOfDay())->get();
         $users = User::select('id')->get();
 
         Review::factory(5000)

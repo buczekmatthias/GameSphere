@@ -17,7 +17,8 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory;
+    use Notifiable;
 
     public function getRouteKeyName(): string
     {
@@ -58,7 +59,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'role' => UserRole::class
+            'role' => UserRole::class,
         ];
     }
 
@@ -107,11 +108,6 @@ class User extends Authenticatable
         return $this->hasOne(GameCreatorRequest::class);
     }
 
-    public function isGameCreator(): bool
-    {
-        return $this->role === UserRole::GAME_CREATOR;
-    }
-
     public function isStaff(): bool
     {
         return in_array(
@@ -119,7 +115,7 @@ class User extends Authenticatable
             [
                 UserRole::MODERATOR,
                 UserRole::ADMIN,
-                UserRole::DEVELOPER
+                UserRole::DEVELOPER,
             ]
         );
     }
@@ -129,13 +125,8 @@ class User extends Authenticatable
         return $this->role !== UserRole::USER;
     }
 
-    public function scopePermittedToOwnGame(Builder $query): Builder
-    {
-        return $query->select(['name', 'username', 'avatar'])->whereNot('role', UserRole::USER)->orderBy('name', 'ASC');
-    }
-
     public function scopeOrderInRoleHierarchy(Builder $query, string $order = 'asc'): Builder
     {
-        return $query->orderByRaw("array_position("."'{" . implode(',', array_reverse(array_column(UserRole::cases(), 'value'))) . "}'"."::text[],role) {$order}");
+        return $query->orderByRaw("array_position(" . "'{" . implode(',', array_reverse(array_column(UserRole::cases(), 'value'))) . "}'" . "::text[],role) {$order}");
     }
 }

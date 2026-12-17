@@ -28,7 +28,7 @@ defineProps<{
         </CanInteract>
     </div>
 
-    <PaginatedContent v-if="pagination!.data.length > 0" :page-name="`${data}s_page`" :pagination="pagination!">
+    <PaginatedContent v-if="pagination!.data.length > 0" :pagination="pagination!">
         <slot />
     </PaginatedContent>
     <p v-else>Nothing to show</p>

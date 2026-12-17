@@ -47,11 +47,22 @@ export interface Pagination {
         last_page: number;
         to: number;
         total: number;
+        per_page: number;
+        path: string;
+        links: PaginationMetaLink[];
     };
     links: {
+        first: string;
+        last: string;
         prev: string;
         next: string;
     };
+}
+
+export interface PaginationMetaLink {
+    url: string;
+    label: string;
+    active: boolean;
 }
 
 export interface Media {

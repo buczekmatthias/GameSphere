@@ -19,14 +19,14 @@ class UserProfileController extends Controller
 {
     public function __invoke(User $user, UserProfileTab $tab = UserProfileTab::CREATED_GAMES): Response
     {
-        [$query, $perPage, $resource] = match($tab) {
+        [$query, $perPage, $resource] = match ($tab) {
             UserProfileTab::CREATED_GAMES => [
                 Game::query()
                     ->gamesListContent()
                     ->where('games.user_id', $user->id)
                     ->orderBy('title', 'ASC'),
                 30,
-                GamesListResource::class
+                GamesListResource::class,
             ],
             UserProfileTab::GAMES => [
                 Game::query()
@@ -34,14 +34,14 @@ class UserProfileController extends Controller
                     ->withLists($user)
                     ->orderBy('title', 'DESC'),
                 30,
-                GamesWithListTypeListResource::class
+                GamesWithListTypeListResource::class,
             ],
             UserProfileTab::GENRES => [
                 $user->genres()
                     ->withCount(['games', 'discussions'])
                     ->orderBy('name', 'ASC'),
                 15,
-                GenreListResource::class
+                GenreListResource::class,
             ],
             UserProfileTab::REVIEWS => [
                 $user->reviews()
@@ -49,7 +49,7 @@ class UserProfileController extends Controller
                     ->with(['game:id,title,slug'])
                     ->orderBy('created_at', 'DESC'),
                 15,
-                GameReviewResource::class
+                GameReviewResource::class,
             ],
             UserProfileTab::DISCUSSIONS => [
                 $user->discussions()
@@ -58,28 +58,28 @@ class UserProfileController extends Controller
                     ->withCount(['comments'])
                     ->orderBy('created_at', 'DESC'),
                 10,
-                ListDiscussionResource::class
+                ListDiscussionResource::class,
             ],
             UserProfileTab::COMMENTS => [
                 $user->comments()
-                    ->with('discussion:id,slug')
+                    ->with('discussion:id,slug,title')
                     ->orderBy('created_at', 'DESC'),
                 20,
-                UserProfileCommentResource::class
+                UserProfileCommentResource::class,
             ],
         };
 
         return Inertia::render('app/UserProfile', [
             'user' => UserResource::make($user),
-            'content' => Inertia::defer(fn () => $resource::collection($query->paginate($perPage))),
-            'tabs' => Inertia::once(fn () => array_map(
-                fn (UserProfileTab $t) => [
+            'content' => Inertia::defer(fn() => $resource::collection($query->paginate($perPage))->onEachSide(1)),
+            'tabs' => Inertia::once(fn() => array_map(
+                fn(UserProfileTab $t) => [
                     'name'  => $t->value,
                     'route' => route('users.profile', ['user' => $user, 'tab' => $t]),
                 ],
                 UserProfileTab::cases()
             )),
-            'activeTab' => $tab->value
+            'activeTab' => $tab->value,
         ]);
     }
 }

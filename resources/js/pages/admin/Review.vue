@@ -51,7 +51,7 @@ const getScore = (ratings: ReviewRatings) => {
     <Head title="Reviews" />
 
     <AdminLayout>
-        <MainContainer class="flex flex-col gap-4">
+        <MainContainer>
             <PaginatedContent :pagination="reviews" :reload-only pagination-position="bottom">
                 <Table :reload-only :headers="tableHeaders">
                     <TableRow v-for="review in reviews.data" :key="review.slug">
@@ -76,13 +76,13 @@ const getScore = (ratings: ReviewRatings) => {
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
-                                        <Link :href="reviewsRoutes.show({ review: review.slug })" as="button" class="w-full cursor-pointer">
+                                        <Link :href="reviewsRoutes.show({ review })" as="button" class="w-full cursor-pointer">
                                             <Eye class="size-4" />
                                             View
                                         </Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem as-child>
-                                        <Link :href="reviewsRoutes.destroy({ review: review.slug })" method="delete" class="w-full cursor-pointer">
+                                        <Link :href="reviewsRoutes.destroy({ review })" method="delete" class="w-full cursor-pointer">
                                             <Trash class="size-4" />
                                             Delete
                                         </Link>

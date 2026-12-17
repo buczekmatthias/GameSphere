@@ -33,8 +33,8 @@ const breadcrumbs: BreadcrumbItem[] = [
     <Head :title="comment.user ? `Comment by ${comment.user.name}` : 'Discussion comment'" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="flex flex-col gap-4">
-            <Comment :comment :as-card="false" />
+        <MainContainer>
+            <Comment :comment :as-card="false" back-to-comment />
 
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-4 rounded-md border p-3">
@@ -45,7 +45,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                             <Calendar class="mt-0.5 size-4" />
                             <p>{{ comment.discussion.created_at }}</p>
                         </div>
-                        <TextLink :href="discussions.show({ discussion: comment.discussion.slug })" v-if="'discussion' in comment" class="text-sm">
+                        <TextLink :href="discussions.show({ discussion: comment.discussion })" v-if="'discussion' in comment" class="text-sm">
                             View discussion
                         </TextLink>
                     </div>

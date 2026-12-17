@@ -27,15 +27,19 @@ class UserProfileCommentResource extends JsonResource
                             return [
                                 'filename' => $file,
                                 'path' => asset(Storage::url($path)),
-                                'type' => str_starts_with(Storage::mimeType($path), "image/") ? 'image' : 'video'
+                                'type' => str_starts_with(Storage::mimeType($path), "image/") ? 'image' : 'video',
                             ];
                         }
                     )->all(),
+            'discussion' => $this->whenLoaded('discussion', fn() => [
+                'slug' => $this->discussion->slug,
+                'title' => $this->discussion->title,
+            ]),
             'permissions' => [
                 'update' => UserPermissions::checkPermissions('update', $this->resource),
                 'destroy' => UserPermissions::checkPermissions('delete', $this->resource),
             ],
-            'created_at' => $this->created_at->format("Y-m-d H:i")
+            'created_at' => $this->created_at->format("Y-m-d H:i"),
         ];
     }
 }

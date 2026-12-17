@@ -27,15 +27,17 @@ class GenreController extends Controller
 
         return Inertia::render('app/genre/Index', [
             'genres' => Inertia::defer(
-                fn () => GenreListResource::collection(
+                fn() => GenreListResource::collection(
                     Genre::select(['name', 'slug'])
                         ->withCount(['discussions', 'games'])
-                        ->when($filter['name'] ?? null, fn (Builder $query, string $contains) => $query->whereLike('name', "%{$contains}%"))
+                        ->when($filter['name'] ?? null, fn(Builder $query, string $contains) => $query->whereLike('name', "%{$contains}%"))
                         ->orderBy('name', 'ASC')
-                        ->paginate(30),
+                        ->paginate(30)
+                        ->onEachSide(1)
+                        ->appends($filter),
                 )
             ),
-            'filters' => $filter
+            'filters' => $filter,
         ]);
     }
 
@@ -46,21 +48,23 @@ class GenreController extends Controller
     {
         return Inertia::render('app/genre/Show', [
             'genre' => BaseGenreResource::make($genre),
-            'games' => Inertia::defer(fn () => GamesListResource::collection(
+            'games' => Inertia::defer(fn() => GamesListResource::collection(
                 Game::query()
                     ->gamesListContent()
                     ->where('games.genre_id', $genre->id)
                     ->orderBy('released_at', 'DESC')
                     ->paginate(15, pageName: 'games')
-            ), 'games'),
-            'discussions' => Inertia::defer(fn () => ListDiscussionResource::collection(
+                    ->onEachSide(1)
+            ), 'games_page'),
+            'discussions' => Inertia::defer(fn() => ListDiscussionResource::collection(
                 $genre
                     ->discussions()
                     ->with('author')
                     ->withCount('comments')
                     ->orderBy('created_at', 'DESC')
                     ->paginate(15, pageName: 'discussions')
-            ), 'discussions')
+                    ->onEachSide(1)
+            ), 'discussions_page'),
         ]);
     }
 

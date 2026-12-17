@@ -25,27 +25,26 @@ class ShowDiscussionResource extends JsonResource
             'title' => $this->title,
             'author' => $this->whenLoaded(
                 'author',
-                fn () => SimpleProfileResource::make($this->author)->toArray($request)
+                fn() => SimpleProfileResource::make($this->author)->toArray($request)
             ),
             'discussable' => $this->whenLoaded(
                 'discussable',
-                fn () => match($s) {
+                fn() => match ($s) {
                     DiscussableType::GAME => ['slug' => $this->discussable->slug, 'title' => $this->discussable->title],
                     DiscussableType::GENRE => ['slug' => $this->discussable->slug, 'name' => $this->discussable->name]
                 }
             ),
             'discussable_type' => $this->whenLoaded(
                 'discussable',
-                fn () => $s
+                fn() => $s
             ),
-            'comments_count' => $this->whenCounted('comments'),
             'created_at' => $this->created_at->format('Y-m-d'),
             'permissions' => [
                 'update' => UserPermissions::checkPermissions('update', $this->resource),
                 'destroy' => UserPermissions::checkPermissions('delete', $this->resource),
-                'lock' => UserPermissions::checkPermissions('lock', $this->resource)
+                'lock' => UserPermissions::checkPermissions('lock', $this->resource),
             ],
-            'is_locked' => $this->is_locked
+            'is_locked' => $this->is_locked,
         ];
     }
 }
