@@ -36,7 +36,7 @@ class UserController extends Controller
         return Inertia::render('admin/User', [
             'users' => AdminUserListResource::collection($entries->paginate(50)->onEachSide(1)->appends($filter)),
             'roles' => array_values(array_filter(array_reverse(array_column(UserRole::cases(), 'value')), fn($i) => $i !== UserRole::DEVELOPER)),
-            'roles_user_can_manage' => UserPermissions::getRolesListUserCanManage(request()->user()),
+            'roles_user_can_manage' => UserPermissions::getRolesListUserCanManage($request->user()),
             'game_creator_requests_count' => GameCreatorRequest::count(),
         ]);
     }
