@@ -10,28 +10,35 @@ use App\Models\Genre;
 use App\Models\Report;
 use App\Models\Review;
 use App\Models\User;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 final class UserPermissions
 {
-	public static function checkPermissions(string $permission, Comment|Discussion|Game|Genre|Report|Review|User $resource): bool
-	{
-		if (!Auth::check()) {
-			return false;
-		}
+    public static function checkPermissions(string $permission, Comment|Discussion|Game|Genre|Report|Review|User $resource): bool
+    {
+        if (!Auth::check()) {
+            return false;
+        }
 
-		/** @var User */
-		$user = Auth::user();
+        /** @var User */
+        $user = Auth::user();
 
-		return $user->can($permission, $resource);
-	}
+        return $user->can($permission, $resource);
+    }
 
-	public static function getRolesListUserCanManage(User $user): array
-	{
-		$roles = array_column(UserRole::cases(), 'value');
+    public static function getRolesListUserCanManage(User $user): Collection
+    {
+        $roles = self::getRolesWeight();
 
-		array_splice($roles, array_search($user->role, $roles));
+        return $roles
+            ->filter(fn(int $weight, string $role) => $weight < $roles[$user->role->value])
+            ->keys();
+    }
 
-		return array_reverse($roles);
-	}
+    public static function getRolesWeight(): Collection
+    {
+        return collect(array_column(UserRole::cases(), 'value'))
+            ->mapWithKeys(fn(string $role, int $key) => [$role => $key + 1]);
+    }
 }

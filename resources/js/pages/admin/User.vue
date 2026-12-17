@@ -77,7 +77,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                 />
 
                 <Button as-child class="max-md:mt-4">
-                    <Link :href="admin.games.creator.join()">View requests</Link>
+                    <Link :href="admin.games.creator.join.index()">View requests</Link>
                 </Button>
             </div>
             <Separator />
@@ -108,7 +108,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                         <Ellipsis class="size-4" />
                                     </Button>
                                 </DropdownMenuTrigger>
-                                <DropdownMenuContent class="w-56">
+                                <DropdownMenuContent side="left">
                                     <DropdownMenuLabel>Actions</DropdownMenuLabel>
                                     <DropdownMenuSeparator />
                                     <DropdownMenuItem as-child>
@@ -140,7 +140,7 @@ const canCurrentUserManageUser = (user: User) => props.roles_user_can_manage.inc
                                                 preserve-scroll
                                             >
                                                 <Trash class="size-4" />
-                                                Delete with relations
+                                                Delete with related content
                                             </Link>
                                         </DropdownMenuItem>
                                         <DropdownMenuSeparator v-if="getRolesAbove(user.role).length > 0" />
