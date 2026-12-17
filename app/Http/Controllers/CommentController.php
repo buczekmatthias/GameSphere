@@ -88,6 +88,7 @@ class CommentController extends Controller
 
         return Inertia::render('app/comment/Edit', [
             'comment' => EditCommentResource::make($comment),
+            'back_to_comment' => request()->get('back_to_comment', false),
         ]);
     }
 
@@ -122,7 +123,7 @@ class CommentController extends Controller
             report($e);
         }
 
-        return $request->has('back_to_discussion')
+        return $request->has('back_to_comment')
             ? to_route('discussions.show', ['discussion' => $comment->discussion->slug])
             : to_route('comments.show', ['comment' => $comment->slug]);
     }

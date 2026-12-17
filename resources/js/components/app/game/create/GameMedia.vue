@@ -46,11 +46,11 @@ const handleFileChange = (event: any): void => {
 <template>
     <FormBox :label="ID" :id="ID">
         <Input id="media" type="file" multiple @change="handleFileChange" :accept="constants.form.files.media.accept_type" :key="inputKey" />
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex justify-between gap-2 max-lg:flex-col lg:items-center">
             <InputInfo
                 :message="`Up to ${constants.form.files.media.max_files} files can be uploaded. Max file size: ${constants.form.files.media.max_size_display}`"
             />
-            <FormActionTap v-if="model.length > 0" @click="discardNewFiles" class="self-end">Discard files</FormActionTap>
+            <FormActionTap v-if="model!.length > 0" @click="discardNewFiles" class="self-end text-nowrap">Discard files</FormActionTap>
         </div>
         <InputError :message="error" />
     </FormBox>

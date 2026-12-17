@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FormBlock from '@/components/app/FormBlock.vue';
 import FormButton from '@/components/app/FormButton.vue';
 import GameGenre from '@/components/app/game/create/GameGenre.vue';
 import GameMedia from '@/components/app/game/create/GameMedia.vue';
@@ -7,6 +8,7 @@ import GameThumbnail from '@/components/app/game/create/GameThumbnail.vue';
 import GameDescription from '@/components/app/game/edit/GameDescription.vue';
 import GameTitle from '@/components/app/game/edit/GameTitle.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
+import HeadingSmall from '@/components/HeadingSmall.vue';
 import { constants } from '@/constants';
 import AppLayout from '@/layouts/AppLayout.vue';
 import games from '@/routes/games';
@@ -60,24 +62,29 @@ const submitForm = () => {
     <Head title="Add new game" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="gap-6">
-            <GameTitle :error="form.errors.title" v-model="form.title" />
-
-            <GameDescription :error="form.errors.description" v-model="form.description" />
-
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <GameThumbnail :error="form.errors.thumbnail" v-model="form.thumbnail" />
-
-                <GameMedia :error="form.errors.media" v-model="form.media" />
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <GameReleasedAt :error="form.errors.released_at" v-model="form.released_at" />
-
-                <GameGenre :error="form.errors.genre" v-model="form.genre" :genres />
-            </div>
-
-            <FormButton label="Create game" :is-processing="form.processing" :disabled="!isFormValid()" @click="submitForm" />
+        <MainContainer>
+            <FormBlock without-cancel>
+                <template #header>
+                    <HeadingSmall title="Create new game" />
+                </template>
+                <template #body>
+                    <div class="grid gap-5">
+                        <GameTitle :error="form.errors.title" v-model="form.title" />
+                        <GameDescription :error="form.errors.description" v-model="form.description" />
+                        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                            <GameThumbnail :error="form.errors.thumbnail" v-model="form.thumbnail" />
+                            <GameMedia :error="form.errors.media" v-model="form.media" />
+                        </div>
+                        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                            <GameReleasedAt :error="form.errors.released_at" v-model="form.released_at" />
+                            <GameGenre :error="form.errors.genre" v-model="form.genre" :genres />
+                        </div>
+                    </div>
+                </template>
+                <template #footer>
+                    <FormButton label="Create game" :is-processing="form.processing" :disabled="!isFormValid()" @click="submitForm" />
+                </template>
+            </FormBlock>
         </MainContainer>
     </AppLayout>
 </template>

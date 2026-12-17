@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import FormBlock from '@/components/app/FormBlock.vue';
 import FormBox from '@/components/app/FormBox.vue';
 import FormButton from '@/components/app/FormButton.vue';
-import GoBackLink from '@/components/app/GoBackLink.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import HeadingSmall from '@/components/HeadingSmall.vue';
 import InputError from '@/components/InputError.vue';
@@ -60,34 +60,44 @@ const submitForm = () => {
     <Head title="Create review" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="gap-6">
-            <GoBackLink :href="games.show({ game: game.slug })" />
-            <HeadingSmall title="Create new review" :description="`Game: ${game.title} (${game.slug})`" />
-            <FormBox>
-                <Label html-for="content">Content</Label>
-                <Textarea id="content" v-model="newReviewForm.content" class="h-48 resize-none" />
-                <InputError :message="newReviewForm.errors.content" />
-            </FormBox>
-            <div class="flex flex-col gap-6">
-                <p class="text-lg">Ratings</p>
-                <div class="grid grid-cols-[1fr_auto] gap-2" v-for="(k, ind) in Object.keys(newReviewForm.ratings)" :key="k">
-                    <p class="text-sm">{{ capitalize(k.replaceAll('_', ' ')) }}</p>
-                    <div class="flex gap-3">
-                        <Star
-                            v-for="i in 5"
-                            :key="i"
-                            @click="newReviewForm.ratings[k as keyof ReviewRatings] = i"
-                            class="size-5 cursor-pointer"
-                            :class="{
-                                'fill-amber-400 text-amber-400': i <= newReviewForm.ratings[k as keyof ReviewRatings],
-                            }"
-                        />
+        <MainContainer>
+            <FormBlock :cancelRoute="games.show({ game: game.slug })">
+                <template #header>
+                    <HeadingSmall title="Create new review" />
+                </template>
+                <template #body>
+                    <div class="grid gap-5">
+                        <FormBox>
+                            <Label html-for="content">Content</Label>
+                            <Textarea id="content" v-model="newReviewForm.content" class="h-48 resize-none" />
+                            <InputError :message="newReviewForm.errors.content" />
+                        </FormBox>
+                        <div class="flex flex-col gap-6">
+                            <p class="text-lg">Ratings</p>
+                            <div class="grid gap-6" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))">
+                                <div class="flex flex-col gap-4" v-for="(k, ind) in Object.keys(newReviewForm.ratings)" :key="k">
+                                    <p class="text-sm">{{ capitalize(k.replaceAll('_', ' ')) }}</p>
+                                    <div class="flex gap-3">
+                                        <Star
+                                            v-for="i in 5"
+                                            :key="i"
+                                            @click="newReviewForm.ratings[k as keyof ReviewRatings] = i"
+                                            class="size-5 cursor-pointer"
+                                            :class="{
+                                                'fill-amber-400 text-amber-400': i <= newReviewForm.ratings[k as keyof ReviewRatings],
+                                            }"
+                                        />
+                                    </div>
+                                    <InputError :message="newReviewForm.errors.ratings?.[ind]" />
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <InputError :message="newReviewForm.errors.ratings?.[ind]" />
-                </div>
-            </div>
-
-            <FormButton label="Add review" :is-processing="newReviewForm.processing" :disabled="!isFormValid" @click="submitForm" />
+                </template>
+                <template #footer>
+                    <FormButton label="Add review" :is-processing="newReviewForm.processing" :disabled="!isFormValid" @click="submitForm" />
+                </template>
+            </FormBlock>
         </MainContainer>
     </AppLayout>
 </template>

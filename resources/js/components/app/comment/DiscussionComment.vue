@@ -14,11 +14,11 @@ withDefaults(
     defineProps<{
         comment: DiscussionComment;
         asCard?: boolean;
-        backToDiscussion?: boolean;
+        backToComment?: boolean;
     }>(),
     {
         asCard: true,
-        backToDiscussion: false,
+        backToComment: false,
     },
 );
 </script>
@@ -40,7 +40,7 @@ withDefaults(
             <Link
                 as="button"
                 :href="comments.edit({ comment })"
-                :data="backToDiscussion ? { back_to_discussion: true } : {}"
+                :data="backToComment ? { back_to_comment: true } : {}"
                 v-if="comment.permissions.update"
             >
                 <FormActionTap>Edit</FormActionTap>
