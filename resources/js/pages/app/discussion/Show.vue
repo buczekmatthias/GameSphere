@@ -46,7 +46,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
                     <template v-if="comments">
                         <PaginatedContent :pagination="comments" pagination-position="bottom">
-                            <Comment :comment v-for="comment in comments.data" :key="comment.slug" back-to-discussion />
+                            <Comment :comment v-for="comment in comments.data" :key="comment.slug" />
                         </PaginatedContent>
                     </template>
                 </Deferred>

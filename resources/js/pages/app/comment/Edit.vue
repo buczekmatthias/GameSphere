@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import FormBlock from '@/components/app/FormBlock.vue';
 import FormBox from '@/components/app/FormBox.vue';
 import FormButton from '@/components/app/FormButton.vue';
-import GoBackLink from '@/components/app/GoBackLink.vue';
 import MainContainer from '@/components/app/MainContainer.vue';
 import Preview from '@/components/app/Preview.vue';
 import HeadingSmall from '@/components/HeadingSmall.vue';
@@ -19,6 +19,7 @@ import { computed } from 'vue';
 
 const props = defineProps<{
     comment: DiscussionComment;
+    backToComment: boolean;
 }>();
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -66,43 +67,49 @@ const toggleItem = (filename: string) => {
 };
 
 const getBackLinkHref = (): RouteDefinition<'get'> =>
-    Object.keys({}).includes('back_to_discussion')
-        ? discussions.show({ discussion: props.comment.discussion })
-        : comments.show({ comment: props.comment });
+    props.backToComment ? comments.show({ comment: props.comment }) : discussions.show({ discussion: props.comment.discussion });
 </script>
 
 <template>
     <Head title="Discussion comment" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <MainContainer class="gap-6">
-            <GoBackLink :href="getBackLinkHref()" />
-            <FormBox>
-                <Label html-for="content">Content</Label>
-                <Textarea id="content" v-model="updateCommentForm.content" :default-value="comment.content" class="h-64 resize-none" />
-                <InputError :message="updateCommentForm.errors.content" />
-            </FormBox>
-            <template v-if="comment.media.length > 0">
-                <div class="flex flex-col justify-between gap-4">
-                    <HeadingSmall title="Media to delete" :description="`${updateCommentForm.media_to_delete.length} selected`" />
-                    <div v-for="item in comment.media" :key="item.path" class="flex items-center justify-between gap-3">
-                        <Preview :item />
-                        <div class="flex items-center gap-2">
-                            <p class="text-sm">Remove this item</p>
-                            <Switch
-                                @update:model-value="toggleItem(item.filename)"
-                                :model-value="updateCommentForm.media_to_delete.includes(item.filename)"
-                            />
+        <MainContainer>
+            <FormBlock :cancel-route="getBackLinkHref()">
+                <template #header>
+                    <HeadingSmall title="Update comment contents" />
+                </template>
+                <template #body>
+                    <FormBox>
+                        <Label html-for="content">Content</Label>
+                        <Textarea id="content" v-model="updateCommentForm.content" :default-value="comment.content" class="h-64 resize-none" />
+                        <InputError :message="updateCommentForm.errors.content" />
+                    </FormBox>
+                    <template v-if="comment.media.length > 0">
+                        <div class="flex flex-col justify-between gap-4">
+                            <HeadingSmall title="Media to delete" :description="`${updateCommentForm.media_to_delete.length} selected`" />
+                            <div v-for="item in comment.media" :key="item.path" class="flex items-center justify-between gap-3">
+                                <Preview :item />
+                                <div class="flex items-center gap-2">
+                                    <p class="text-sm">Remove this item</p>
+                                    <Switch
+                                        @update:model-value="toggleItem(item.filename)"
+                                        :model-value="updateCommentForm.media_to_delete.includes(item.filename)"
+                                    />
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </template>
-            <FormButton
-                label="Update comment"
-                :is-processing="updateCommentForm.processing"
-                :disabled="!isFormValid || !hasFormChanged"
-                @click="submitForm"
-            />
+                    </template>
+                </template>
+                <template #footer>
+                    <FormButton
+                        label="Update comment"
+                        :is-processing="updateCommentForm.processing"
+                        :disabled="!isFormValid || !hasFormChanged"
+                        @click="submitForm"
+                    />
+                </template>
+            </FormBlock>
         </MainContainer>
     </AppLayout>
 </template>

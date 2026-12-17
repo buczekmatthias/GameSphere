@@ -34,7 +34,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <MainContainer>
-            <Comment :comment :as-card="false" />
+            <Comment :comment :as-card="false" back-to-comment />
 
             <div class="flex flex-col gap-4">
                 <div class="flex flex-col gap-4 rounded-md border p-3">
