@@ -49,9 +49,10 @@ const searchByTitle = () =>
                         <Input v-model="title" placeholder="Search by title..." @keydown.enter="searchByTitle" />
                         <Button @click="searchByTitle">Search</Button>
                     </div>
-                    <PaginatedContent :pagination="discussions" pagination-position="bottom">
+                    <PaginatedContent :pagination="discussions" pagination-position="bottom" v-if="discussions.data.length > 0">
                         <Discussion :discussion v-for="discussion in discussions.data" :key="discussion.slug" />
                     </PaginatedContent>
+                    <p v-else>Nothing to show</p>
                 </template>
             </Deferred>
         </MainContainer>

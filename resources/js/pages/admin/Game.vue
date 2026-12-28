@@ -102,6 +102,9 @@ const reloadOnly: string[] = ['games'];
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
+                    <TableRow v-if="games.data.length === 0">
+                        <TableCell :colspan="8" class="text-center">Nothing to show</TableCell>
+                    </TableRow>
                 </Table>
             </PaginatedContent>
         </MainContainer>

@@ -48,9 +48,10 @@ const searchByName = () => router.visit(genresRoutes.index(name.value ? { query:
                         <Input v-model="name" placeholder="Search by name..." @keydown.enter="searchByName" autofocus />
                         <Button @click="searchByName">Search</Button>
                     </div>
-                    <PaginatedContent :pagination="genres" pagination-position="bottom">
+                    <PaginatedContent :pagination="genres" pagination-position="bottom" v-if="genres.data.length > 0">
                         <Genre v-for="genre in genres.data" :key="genre.name" :genre />
                     </PaginatedContent>
+                    <p v-else>Nothing to show</p>
                 </template>
             </Deferred>
         </MainContainer>

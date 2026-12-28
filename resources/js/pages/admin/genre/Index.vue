@@ -119,6 +119,9 @@ const submit = () => {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
+                    <TableRow v-if="genres.data.length === 0">
+                        <TableCell :colspan="4" class="text-center">Nothing to show</TableCell>
+                    </TableRow>
                 </Table>
             </PaginatedContent>
         </MainContainer>

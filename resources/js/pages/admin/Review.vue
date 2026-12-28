@@ -91,6 +91,9 @@ const getScore = (ratings: ReviewRatings) => {
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
+                    <TableRow v-if="reviews.data.length === 0">
+                        <TableCell :colspan="7" class="text-center">Nothing to show</TableCell>
+                    </TableRow>
                 </Table>
             </PaginatedContent>
         </MainContainer>
