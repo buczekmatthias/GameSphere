@@ -90,6 +90,9 @@ const reloadOnly: string[] = ['discussions'];
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
+                    <TableRow v-if="discussions.data.length === 0">
+                        <TableCell :colspan="7" class="text-center">Nothing to show</TableCell>
+                    </TableRow>
                 </Table>
             </PaginatedContent>
         </MainContainer>

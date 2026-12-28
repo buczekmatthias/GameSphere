@@ -119,6 +119,9 @@ const reloadOnly: string[] = ['reports'];
                             </DropdownMenu>
                         </TableCell>
                     </TableRow>
+                    <TableRow v-if="reports.data.length === 0">
+                        <TableCell :colspan="6" class="text-center">Nothing to show</TableCell>
+                    </TableRow>
                 </Table>
             </PaginatedContent>
         </MainContainer>
